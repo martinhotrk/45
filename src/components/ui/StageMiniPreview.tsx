@@ -82,7 +82,7 @@ export const StageMiniPreview: React.FC<StageMiniPreviewProps> = ({
   return (
     <svg
       viewBox={`0 0 ${gridLayout.cols * 10} ${gridLayout.rows * 10}`}
-      className={`rounded-lg border border-white/15 bg-slate-950/70 shrink-0 ${className}`}
+      className={`rounded-lg border border-[#30204E]/45 bg-[#201336] shrink-0 ${className}`}
       aria-hidden="true"
     >
       {gridLayout.cells.map((cell) => {
@@ -109,23 +109,34 @@ export const StageMiniPreview: React.FC<StageMiniPreviewProps> = ({
         );
       })}
       {pathPoints && (
-        <polyline
-          points={pathPoints}
-          fill="none"
-          stroke="#fef08a"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          opacity={0.9}
-        />
+        <>
+          <polyline
+            points={pathPoints}
+            fill="none"
+            stroke="#30204E"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity={0.55}
+          />
+          <polyline
+            points={pathPoints}
+            fill="none"
+            stroke="#F3E9D2"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            opacity={0.95}
+          />
+        </>
       )}
       <circle
         cx={(gridLayout.startCell.col + 0.5) * 10}
         cy={(gridLayout.startCell.row + 0.5) * 10}
-        r={3.4}
-        fill="#d946ef"
-        stroke="#0f172a"
-        strokeWidth="1"
+        r={3.5}
+        fill="#5B3A92"
+        stroke="#F3E9D2"
+        strokeWidth="1.1"
       />
       <rect
         x={(gridLayout.endCell.col + 0.5) * 10 - 3.3}
@@ -133,9 +144,9 @@ export const StageMiniPreview: React.FC<StageMiniPreviewProps> = ({
         width={6.6}
         height={6.6}
         rx={1.5}
-        fill="#38bdf8"
-        stroke="#0f172a"
-        strokeWidth="1"
+        fill="#E8A317"
+        stroke="#30204E"
+        strokeWidth="1.1"
       />
     </svg>
   );

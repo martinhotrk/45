@@ -58,6 +58,7 @@ export function createInitialSimState(
     availableContractOffer: null,
     activeContract: null,
     lastContractResult: null,
+    victoryHandled: false,
     nextUid: 100,
   };
 }

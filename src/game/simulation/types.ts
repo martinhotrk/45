@@ -61,6 +61,7 @@ export interface SimState {
   availableContractOffer?: ContractOffer | null;
   activeContract?: ActiveContract | null;
   lastContractResult?: ContractResolutionResult | null;
+  victoryHandled?: boolean;
   nextUid: number;
 }
 

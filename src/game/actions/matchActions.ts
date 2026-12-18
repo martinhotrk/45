@@ -70,10 +70,43 @@ export function placeTowerAtAction(
   x: number,
   z: number,
   alreadyTriggeredSynergyOrEvolve: boolean,
+  teamPools?: {
+    normalTeamUnitIds: string[];
+    specialTeamUnitIds: string[];
+  },
 ): PlaceTowerResult {
   if (!selectedTeamUnitId) return { placed: false, sfx: 'none' };
   if (s.placedTowers.some((t) => t.unitInstanceId === selectedTeamUnitId)) {
     return { placed: false, sfx: 'none' };
+  }
+
+  const unit = s.ownedUnits.find((u) => u.instanceId === selectedTeamUnitId);
+  if (!unit) return { placed: false, sfx: 'none' };
+  const def = getCharacterDef(unit.characterId);
+  if (teamPools) {
+    const isSpecial = isSpecialUnitCategory(getUnitCategory(def));
+    if (isSpecial && !teamPools.specialTeamUnitIds.includes(unit.instanceId)) {
+      return {
+        placed: false,
+        sfx: 'error',
+        mentor: {
+          title: 'Espaço Especial Necessário',
+          text: `${def.name} só pode ser posicionado a partir de um dos ${MAX_SPECIAL_TEAM_SLOTS} espaços especiais do time.`,
+          expression: 'alert',
+        },
+      };
+    }
+    if (!isSpecial && !teamPools.normalTeamUnitIds.includes(unit.instanceId)) {
+      return {
+        placed: false,
+        sfx: 'error',
+        mentor: {
+          title: 'Fora do Time Ativo',
+          text: `${def.name} precisa estar escalado no time normal para entrar em campo.`,
+          expression: 'alert',
+        },
+      };
+    }
   }
 
   const check = isValidTowerPlacement(x, z, s.placedTowers, s.stageId);
@@ -94,9 +127,6 @@ export function placeTowerAtAction(
     };
   }
 
-  const unit = s.ownedUnits.find((u) => u.instanceId === selectedTeamUnitId);
-  if (!unit) return { placed: false, sfx: 'none' };
-  const def = getCharacterDef(unit.characterId);
   const healthRecord = getOrInitGuardianHealth(
     s,
     unit.instanceId,
@@ -667,18 +697,22 @@ export function sendToTeamFromStudioAction(
     };
   }
 
-  if (
-    specialTeamUnitIds !== undefined &&
-    isSpecialUnitCategory(getUnitCategory(def)) &&
-    activeSpecialIds.length < MAX_SPECIAL_TEAM_SLOTS
-  ) {
+  if (isSpecialUnitCategory(getUnitCategory(def))) {
+    if (activeSpecialIds.length < MAX_SPECIAL_TEAM_SLOTS) {
+      return {
+        ok: true,
+        message: `${def.name} entrou em um espaço especial do time! Volte para Jogar para posicioná-lo.`,
+        addedOwnedUnit,
+        nextSpecialTeamUnitIds: [...activeSpecialIds, unit.instanceId],
+        selectedUnitId: unit.instanceId,
+        sfx: 'place',
+      };
+    }
     return {
-      ok: true,
-      message: `${def.name} entrou em um espaço especial do time! Volte para Jogar para posicioná-lo.`,
+      ok: false,
+      message: `Os ${MAX_SPECIAL_TEAM_SLOTS} espaços especiais já estão ocupados. Remova um Elemental ou Herói no Elenco para escalar ${def.name}.`,
       addedOwnedUnit,
-      nextSpecialTeamUnitIds: [...activeSpecialIds, unit.instanceId],
-      selectedUnitId: unit.instanceId,
-      sfx: 'place',
+      sfx: 'error',
     };
   }
 

@@ -475,22 +475,25 @@ export function stepEnemiesAndParticles(
     }
     const stageWaves = STAGES[s.stageId].waves;
     if (s.waveIndex + 1 >= stageWaves.length) {
-      const currentIdx = STAGE_ORDER.indexOf(s.stageId);
-      const nextIdx = currentIdx + 1;
-      const unlock = nextIdx < STAGE_ORDER.length ? nextIdx : null;
-      for (const tower of s.placedTowers.slice(0, 4)) {
-        pushParticleBurst(s, {
-          idPrefix: 'pt-vic',
-          x: tower.x,
-          y: tower.y + 0.65,
-          z: tower.z,
-          color: '#facc15',
-          duration: 0.9,
-          scale: 1.6,
-          kind: 'victory',
-        });
+      if (!s.victoryHandled) {
+        s.victoryHandled = true;
+        const currentIdx = STAGE_ORDER.indexOf(s.stageId);
+        const nextIdx = currentIdx + 1;
+        const unlock = nextIdx < STAGE_ORDER.length ? nextIdx : null;
+        for (const tower of s.placedTowers.slice(0, 4)) {
+          pushParticleBurst(s, {
+            idPrefix: 'pt-vic',
+            x: tower.x,
+            y: tower.y + 0.65,
+            z: tower.z,
+            color: '#facc15',
+            duration: 0.9,
+            scale: 1.6,
+            kind: 'victory',
+          });
+        }
+        callbacks.onVictory?.(unlock);
       }
-      callbacks.onVictory?.(unlock);
       return { waveCompleted: true, victory: true, gameOver };
     }
     s.waveIndex += 1;

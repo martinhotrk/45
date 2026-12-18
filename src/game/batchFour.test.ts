@@ -436,7 +436,7 @@ test('Penumbrim: Target Mark (+30% dmg), Camuflagem & Crit vs evolved Fio de Pri
   assert.ok((e2.targetMarkTimer ?? 0) > 0 && (e3.targetMarkTimer ?? 0) > 0, 'Fio de Prisma marks chained enemies');
 });
 
-test('Persistence preserves evolvedPowerId and safely migrates legacy V1 saves', () => {
+test('Persistence omits evolvedPowerId as power evolutions are run-temporary', () => {
   const mem = new Map<string, string>();
   const storage = {
     getItem: (k: string) => mem.get(k) ?? null,
@@ -478,8 +478,8 @@ test('Persistence preserves evolvedPowerId and safely migrates legacy V1 saves',
   const reloaded = migrateRawSaveData(mem.get('monstrinhos_td_save_v1') ?? null, null);
   const mel = reloaded.savedCollection?.ownedUnits.find((u) => u.instanceId === 'u-mel');
   const mar = reloaded.savedCollection?.ownedUnits.find((u) => u.instanceId === 'u-mar');
-  assert.strictEqual(mel?.evolvedPowerId, 'escudo_cera_protetora');
-  assert.strictEqual(mar?.evolvedPowerId, undefined, 'Invalid evolution IDs are sanitized');
+  assert.strictEqual(mel?.evolvedPowerId, undefined, 'evolvedPowerId is run-temporary and omitted from persistent saves');
+  assert.strictEqual(mar?.evolvedPowerId, undefined, 'Invalid/evolved evolution IDs are omitted');
 
   // Legacy V1 save compatibility
   const v1Migrated = migrateRawSaveData(

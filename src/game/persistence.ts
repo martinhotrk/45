@@ -9,6 +9,10 @@ import {
 } from './constants';
 import { getXpThresholdForStar } from './rules/progressionRules';
 import {
+  INITIAL_CENTELHAS,
+  clampStageStars,
+} from './rules/stageRewardsRules';
+import {
   CIPOALHO_CHARACTER_ID,
   CIPOALHO_V2_EVOLUTION_ID,
 } from './data/cipoalhoV2Config';
@@ -16,11 +20,11 @@ import {
   LAMPARIM_CHARACTER_ID,
   LAMPARIM_V2_EVOLUTION_ID,
 } from './data/lamparimV2Config';
-import type { OwnedUnit } from '../types/game';
+import type { OwnedUnit, StageProgressRecord } from '../types/game';
 
 export const SAVE_STORAGE_KEY = 'monstrinhos_td_save_v1';
 export const LEGACY_UNLOCK_KEY = 'bastion_max_unlocked_index';
-export const CURRENT_SAVE_SCHEMA_VERSION = 4;
+export const CURRENT_SAVE_SCHEMA_VERSION = 5;
 
 export interface SavedUnitCollectionSnapshot {
   ownedUnits: OwnedUnit[];
@@ -62,7 +66,19 @@ export interface SaveProgressV4 {
   updatedAt: number;
 }
 
-export type SaveProgress = SaveProgressV4;
+export interface SaveProgressV5 {
+  schemaVersion: 5;
+  maxUnlockedIndex: number;
+  selectedStageId?: string;
+  savedCollection?: SavedUnitCollectionSnapshot;
+  centelhas?: number;
+  unlockedForms?: Record<string, number[]>;
+  activeForms?: Record<string, number>;
+  stageProgress?: Record<string, StageProgressRecord>;
+  updatedAt: number;
+}
+
+export type SaveProgress = SaveProgressV5;
 
 export interface StorageLike {
   getItem: (key: string) => string | null;
@@ -129,6 +145,30 @@ function sanitizeActiveForms(raw: unknown): Record<string, number> {
   return result;
 }
 
+function sanitizeStageProgress(
+  raw: unknown,
+): Record<string, StageProgressRecord> {
+  const result: Record<string, StageProgressRecord> = {};
+  if (!raw || typeof raw !== 'object') return result;
+  const record = raw as Record<string, unknown>;
+  for (const [stageId, entry] of Object.entries(record)) {
+    if (!STAGE_ORDER.includes(stageId) || !entry || typeof entry !== 'object') {
+      continue;
+    }
+    const item = entry as Record<string, unknown>;
+    const bestStars = clampStageStars(item.bestStars);
+    const cleared = Boolean(item.cleared) || bestStars > 0;
+    const bossBonusClaimed = Boolean(item.bossBonusClaimed);
+    if (!cleared && bestStars === 0 && !bossBonusClaimed) continue;
+    result[stageId] = {
+      cleared,
+      bestStars,
+      bossBonusClaimed,
+    };
+  }
+  return result;
+}
+
 const ROSTER_BY_ID = new Map(CHARACTER_ROSTER.map((c) => [c.id, c]));
 
 export function sanitizeSavedUnitCollection(
@@ -190,7 +230,6 @@ export function sanitizeSavedUnitCollection(
       xp,
       xpToNext,
       ...(capturedFromWave !== undefined ? { capturedFromWave } : {}),
-      ...(evolvedPowerId !== undefined ? { evolvedPowerId } : {}),
     });
   }
 
@@ -200,14 +239,23 @@ export function sanitizeSavedUnitCollection(
   const teamSpeciesCounts = new Map<string, number>();
   const usedActiveIds = new Set<string>();
   const sanitizedTeamIds: string[] = [];
+  const migratedSpecialCandidates: string[] = [];
 
   if (Array.isArray(record.teamUnitIds)) {
     for (const rawId of record.teamUnitIds) {
       if (typeof rawId !== 'string') continue;
-      if (sanitizedTeamIds.length >= MAX_TEAM_SLOTS) break;
       if (usedActiveIds.has(rawId)) continue;
       const u = unitById.get(rawId);
       if (!u) continue;
+      const def = ROSTER_BY_ID.get(u.characterId);
+      const category = def?.unitCategory ?? 'Padrão';
+      if (isSpecialUnitCategory(category)) {
+        if (!migratedSpecialCandidates.includes(rawId)) {
+          migratedSpecialCandidates.push(rawId);
+        }
+        continue;
+      }
+      if (sanitizedTeamIds.length >= MAX_TEAM_SLOTS) continue;
       const spCount = teamSpeciesCounts.get(u.characterId) ?? 0;
       if (spCount >= MAX_SPECIES_COPIES_IN_TEAM) continue;
       teamSpeciesCounts.set(u.characterId, spCount + 1);
@@ -235,6 +283,18 @@ export function sanitizeSavedUnitCollection(
     }
   }
 
+  for (const rawId of migratedSpecialCandidates) {
+    if (sanitizedSpecialIds.length >= MAX_SPECIAL_TEAM_SLOTS) break;
+    if (usedActiveIds.has(rawId)) continue;
+    const u = unitById.get(rawId);
+    if (!u) continue;
+    const spCount = teamSpeciesCounts.get(u.characterId) ?? 0;
+    if (spCount >= MAX_SPECIES_COPIES_IN_TEAM) continue;
+    teamSpeciesCounts.set(u.characterId, spCount + 1);
+    usedActiveIds.add(rawId);
+    sanitizedSpecialIds.push(rawId);
+  }
+
   return {
     ownedUnits: sanitizedUnits,
     teamUnitIds: sanitizedTeamIds,
@@ -245,7 +305,7 @@ export function sanitizeSavedUnitCollection(
 export function migrateRawSaveData(
   rawJson: string | null,
   legacyMaxUnlockedRaw: string | null,
-): SaveProgressV4 {
+): SaveProgressV5 {
   if (rawJson) {
     try {
       const parsed: unknown = JSON.parse(rawJson);
@@ -257,9 +317,10 @@ export function migrateRawSaveData(
         const centelhas =
           typeof record.centelhas === 'number' && Number.isFinite(record.centelhas)
             ? Math.max(0, Math.floor(record.centelhas))
-            : 500;
+            : INITIAL_CENTELHAS;
         const unlockedForms = sanitizeUnlockedForms(record.unlockedForms);
         const activeForms = sanitizeActiveForms(record.activeForms);
+        const stageProgress = sanitizeStageProgress(record.stageProgress);
         const updatedAt =
           typeof record.updatedAt === 'number' && Number.isFinite(record.updatedAt)
             ? record.updatedAt
@@ -272,6 +333,7 @@ export function migrateRawSaveData(
           centelhas,
           unlockedForms,
           activeForms,
+          stageProgress,
           updatedAt,
         };
       }
@@ -286,9 +348,10 @@ export function migrateRawSaveData(
       return {
         schemaVersion: CURRENT_SAVE_SCHEMA_VERSION,
         maxUnlockedIndex: clampUnlockedIndex(parsedLegacy),
-        centelhas: 500,
+        centelhas: INITIAL_CENTELHAS,
         unlockedForms: { cipoalho: [1], lamparim: [1] },
         activeForms: { cipoalho: 1, lamparim: 1 },
+        stageProgress: {},
         updatedAt: Date.now(),
       };
     }
@@ -297,24 +360,26 @@ export function migrateRawSaveData(
   return {
     schemaVersion: CURRENT_SAVE_SCHEMA_VERSION,
     maxUnlockedIndex: 0,
-    centelhas: 500,
+    centelhas: INITIAL_CENTELHAS,
     unlockedForms: { cipoalho: [1], lamparim: [1] },
     activeForms: { cipoalho: 1, lamparim: 1 },
+    stageProgress: {},
     updatedAt: 0,
   };
 }
 
 export function loadProgressSave(
   customStorage?: StorageLike | null,
-): SaveProgressV4 {
+): SaveProgressV5 {
   const storage = resolveStorage(customStorage);
   if (!storage) {
     return {
       schemaVersion: CURRENT_SAVE_SCHEMA_VERSION,
       maxUnlockedIndex: 0,
-      centelhas: 500,
+      centelhas: INITIAL_CENTELHAS,
       unlockedForms: { cipoalho: [1], lamparim: [1] },
       activeForms: { cipoalho: 1, lamparim: 1 },
+      stageProgress: {},
       updatedAt: 0,
     };
   }
@@ -328,9 +393,10 @@ export function loadProgressSave(
     return {
       schemaVersion: CURRENT_SAVE_SCHEMA_VERSION,
       maxUnlockedIndex: 0,
-      centelhas: 500,
+      centelhas: INITIAL_CENTELHAS,
       unlockedForms: { cipoalho: [1], lamparim: [1] },
       activeForms: { cipoalho: 1, lamparim: 1 },
+      stageProgress: {},
       updatedAt: 0,
     };
   }
@@ -352,7 +418,7 @@ export function loadProgressSave(
 }
 
 export function persistProgressSave(
-  save: Omit<SaveProgressV4, 'schemaVersion' | 'updatedAt'> & {
+  save: Omit<SaveProgressV5, 'schemaVersion' | 'updatedAt'> & {
     updatedAt?: number;
   },
   customStorage?: StorageLike | null,
@@ -365,11 +431,12 @@ export function persistProgressSave(
   const centelhas =
     typeof save.centelhas === 'number' && Number.isFinite(save.centelhas)
       ? Math.max(0, Math.floor(save.centelhas))
-      : 500;
+      : INITIAL_CENTELHAS;
   const unlockedForms = sanitizeUnlockedForms(save.unlockedForms);
   const activeForms = sanitizeActiveForms(save.activeForms);
+  const stageProgress = sanitizeStageProgress(save.stageProgress);
 
-  const payload: SaveProgressV4 = {
+  const payload: SaveProgressV5 = {
     schemaVersion: CURRENT_SAVE_SCHEMA_VERSION,
     maxUnlockedIndex: clampUnlockedIndex(save.maxUnlockedIndex),
     ...(selectedStageId ? { selectedStageId } : {}),
@@ -377,6 +444,7 @@ export function persistProgressSave(
     centelhas,
     unlockedForms,
     activeForms,
+    stageProgress,
     updatedAt: save.updatedAt ?? Date.now(),
   };
 

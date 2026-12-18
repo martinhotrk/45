@@ -192,48 +192,48 @@ export const TowerFieldOverlays: React.FC<TowerFieldOverlaysProps> = ({
                 ))}
               </div>
               {gravityReady && (
-                <span className="px-1 rounded bg-sky-500 text-slate-950 text-[8.5px] font-display font-bold border border-[#232038] leading-tight">
+                <span className="px-1 rounded bg-sky-500 text-[#201336] text-[8.5px] font-display font-bold border border-[#30204E] leading-tight">
                   {activatableKind === 'lunar_anchor' ? 'Âncora!' : 'Pulso!'}
                 </span>
               )}
               {lassoReady && (
-                <span className="px-1 rounded bg-teal-400 text-slate-950 text-[8.5px] font-display font-bold border border-[#232038] leading-tight">
+                <span className="px-1 rounded bg-teal-400 text-[#201336] text-[8.5px] font-display font-bold border border-[#30204E] leading-tight">
                   {activatableKind === 'impulse_ribbon' ? 'Impulso!' : 'Laço!'}
                 </span>
               )}
               {evadeFlash && (
-                <span className="px-1 rounded bg-teal-300 text-slate-950 text-[8.5px] font-display font-bold border border-[#232038] leading-tight animate-bounce">
+                <span className="px-1 rounded bg-teal-300 text-[#201336] text-[8.5px] font-display font-bold border border-[#30204E] leading-tight animate-bounce">
                   Desvio!
                 </span>
               )}
               {isCamouflaged && (
-                <span className="px-1 rounded bg-indigo-500/90 text-white text-[8px] font-display font-bold border border-[#232038] leading-tight">
+                <span className="px-1 rounded bg-indigo-500/90 text-white text-[8px] font-display font-bold border border-[#30204E] leading-tight">
                   Camuflado
                 </span>
               )}
               {hasCatalystBuff && (
-                <span className="px-1 rounded bg-teal-400/90 text-slate-950 text-[8px] font-display font-bold border border-[#232038] leading-tight">
+                <span className="px-1 rounded bg-teal-400/90 text-[#201336] text-[8px] font-display font-bold border border-[#30204E] leading-tight">
                   Catalisador
                 </span>
               )}
               {hasImpulseBuff && (
-                <span className="px-1 rounded bg-rose-400/95 text-slate-950 text-[8px] font-display font-bold border border-[#232038] leading-tight">
+                <span className="px-1 rounded bg-rose-400/95 text-[#201336] text-[8px] font-display font-bold border border-[#30204E] leading-tight">
                   Impulso
                 </span>
               )}
               {hasBreezeShield && (
-                <span className="px-1 rounded bg-emerald-400/90 text-slate-950 text-[8px] font-display font-bold border border-[#232038] leading-tight">
+                <span className="px-1 rounded bg-emerald-400/90 text-[#201336] text-[8px] font-display font-bold border border-[#30204E] leading-tight">
                   Brisa
                 </span>
               )}
               {hasDewMist && (
-                <span className="px-1 rounded bg-sky-200/95 text-slate-950 text-[8px] font-display font-bold border border-[#232038] leading-tight">
+                <span className="px-1 rounded bg-sky-200/95 text-[#201336] text-[8px] font-display font-bold border border-[#30204E] leading-tight">
                   Orvalho
                 </span>
               )}
               {hasCadenceDebuff && (
                 <span
-                  className="px-1 rounded bg-purple-900/90 text-amber-300 text-[8px] font-mono font-bold border border-amber-400/70 leading-tight"
+                  className="px-1 rounded bg-[#30204E]/95 text-amber-300 text-[8px] font-mono-num font-bold border border-amber-400/70 leading-tight"
                   title="Pulso de Ruído: cadência reduzida"
                 >
                   -20% Cad.
@@ -241,14 +241,14 @@ export const TowerFieldOverlays: React.FC<TowerFieldOverlaysProps> = ({
               )}
               {hasAuraInterference && (
                 <span
-                  className="px-1 rounded bg-violet-950/90 text-violet-200 text-[8px] font-mono font-bold border border-violet-400/70 leading-tight"
+                  className="px-1 rounded bg-[#30204E]/95 text-violet-200 text-[8px] font-mono-num font-bold border border-violet-400/70 leading-tight"
                   title="Ruptura de Aura: bônus passivos locais reduzidos"
                 >
                   Aura -40%
                 </span>
               )}
               {isLowHp && (
-                <span className="px-1 rounded bg-rose-600 text-white text-[9px] font-bold border border-[#232038] leading-tight">
+                <span className="px-1 rounded bg-rose-600 text-white text-[9px] font-bold border border-[#30204E] leading-tight">
                   !
                 </span>
               )}
@@ -258,7 +258,7 @@ export const TowerFieldOverlays: React.FC<TowerFieldOverlaysProps> = ({
           {/* Shield Bar (Lunar or Golden Wax Shield) */}
           {shield > 0 && !tower.incapacitated && (
             <div
-              className={`w-10 h-1 rounded-full bg-slate-950/95 overflow-hidden border ${
+              className={`w-10 h-1 rounded-full bg-[#201336]/95 overflow-hidden border ${
                 isWaxShield ? 'border-amber-200/80' : 'border-sky-200/70'
               }`}
             >
@@ -272,7 +272,7 @@ export const TowerFieldOverlays: React.FC<TowerFieldOverlaysProps> = ({
           )}
 
           {/* Guardian HP Bar (~4px thickness: h-1) */}
-          <div className="w-10 h-1 rounded-full bg-slate-950/95 overflow-hidden border border-white/30">
+          <div className="w-10 h-1 rounded-full bg-[#201336]/95 overflow-hidden border border-[#B9A5E8]/35">
             <div
               className={`h-full transition-all duration-150 ${
                 towerHpRatio > 0.55
@@ -287,7 +287,7 @@ export const TowerFieldOverlays: React.FC<TowerFieldOverlaysProps> = ({
 
           {/* Guardian Special Energy Bar (only for guardians with special energy) */}
           {effectiveMaxEnergy > 0 && (
-            <div className="w-9 h-1 rounded-full bg-slate-950/90 overflow-hidden border border-white/20">
+            <div className="w-9 h-1 rounded-full bg-[#201336]/95 overflow-hidden border border-[#B9A5E8]/25">
               <div
                 className="h-full bg-cyan-400"
                 style={{

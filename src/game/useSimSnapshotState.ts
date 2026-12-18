@@ -1,10 +1,11 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import {
   CHARACTER_ROSTER,
-  COFRELO_ID,
   INITIAL_CAPTURE_CHARGES,
   INITIAL_GOLD,
   INITIAL_LIVES,
+  MAX_SPECIAL_TEAM_SLOTS,
+  isSpecialUnitCategory,
 } from './constants';
 import type { SavedUnitCollectionSnapshot } from './persistence';
 import {
@@ -60,20 +61,33 @@ export function useSimSnapshotState(
     // Initial snapshot resolved once on mount
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-  const initialTeamIds = useMemo(
-    () => savedCollection?.teamUnitIds ?? createInitialTeamIds(initialUnits),
+  const initialTeamIds = useMemo(() => {
+    const rawIds =
+      savedCollection?.teamUnitIds ?? createInitialTeamIds(initialUnits);
+    return rawIds.filter((id) => {
+      const unit = initialUnits.find((u) => u.instanceId === id);
+      if (!unit) return false;
+      const def = CHARACTER_ROSTER.find((c) => c.id === unit.characterId);
+      return !isSpecialUnitCategory(def?.unitCategory ?? 'Padrão');
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [initialUnits],
-  );
+  }, [initialUnits]);
   const initialSpecialIds = useMemo(() => {
-    const existing = savedCollection?.specialTeamUnitIds ? [...savedCollection.specialTeamUnitIds] : [];
-    if (existing.length < 3) {
+    const existing = savedCollection?.specialTeamUnitIds
+      ? savedCollection.specialTeamUnitIds.filter((id) => {
+          const unit = initialUnits.find((u) => u.instanceId === id);
+          if (!unit) return false;
+          const def = CHARACTER_ROSTER.find((c) => c.id === unit.characterId);
+          return isSpecialUnitCategory(def?.unitCategory ?? 'Padrão');
+        })
+      : [];
+    if (!savedCollection && existing.length < MAX_SPECIAL_TEAM_SLOTS) {
       const usedIds = new Set([...initialTeamIds, ...existing]);
       for (const u of initialUnits) {
-        if (existing.length >= 3) break;
+        if (existing.length >= MAX_SPECIAL_TEAM_SLOTS) break;
         if (usedIds.has(u.instanceId)) continue;
         const def = CHARACTER_ROSTER.find((c) => c.id === u.characterId);
-        if (def && (def.unitCategory === 'Heróis' || def.unitCategory === 'Elementares')) {
+        if (def && isSpecialUnitCategory(def.unitCategory ?? 'Padrão')) {
           existing.push(u.instanceId);
           usedIds.add(u.instanceId);
         }

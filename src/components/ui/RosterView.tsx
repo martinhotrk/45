@@ -1,5 +1,9 @@
 import React, { useMemo, useState } from 'react';
-import { AlertCircle, ArrowLeft, Box, Search, X } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Search, X } from 'lucide-react';
+import {
+  FieldCoinIcon,
+  FieldStudioModelIcon,
+} from './icons/FieldNotebookIcons';
 import {
   MAX_SPECIAL_TEAM_SLOTS,
   MAX_TEAM_SLOTS,
@@ -122,7 +126,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
   const seenSpeciesInGrid = new Set<string>();
 
   return (
-    <div className="fixed inset-0 z-35 overflow-y-auto overflow-x-hidden overscroll-contain custom-scroll bg-[#F6F4EF] text-[#30204E] pt-[max(0.75rem,env(safe-area-inset-top,0px))] pb-[max(1rem,env(safe-area-inset-bottom,0px))] pl-[max(0.75rem,env(safe-area-inset-left,0px))] pr-[max(0.75rem,env(safe-area-inset-right,0px))] sm:p-5 md:p-6">
+    <div className="fixed inset-0 z-35 overflow-y-auto overflow-x-hidden overscroll-contain custom-scroll bg-[#F6F4EF] text-[#30204E] btd-safe-screen">
       <div className="max-w-[1440px] mx-auto space-y-4 min-w-0">
         {/* Top Bar */}
         <header className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#E5E0D5] pb-3 min-w-0">
@@ -140,10 +144,15 @@ export const RosterView: React.FC<RosterViewProps> = ({
               <h2 className="font-display text-xl sm:text-2xl md:text-3xl font-extrabold text-[#30204E] leading-tight">
                 Elenco e Equipe
               </h2>
-              <p className="font-mono text-[11px] sm:text-xs text-[#5E5370]">
-                {teamUnitIds.length}/{MAX_TEAM_SLOTS} TIME ·{' '}
-                {specialTeamUnitIds.length}/{MAX_SPECIAL_TEAM_SLOTS} ESPECIAIS · MÁX. 2 CÓPIAS/ESPÉCIE ·{' '}
-                <strong className="text-[#E8A317]">{gold}₽</strong> OURO
+              <p className="font-mono-num text-[11px] sm:text-xs text-[#5E5370] flex flex-wrap items-center gap-x-1.5">
+                <span>
+                  {teamUnitIds.length}/{MAX_TEAM_SLOTS} TIME ·{' '}
+                  {specialTeamUnitIds.length}/{MAX_SPECIAL_TEAM_SLOTS} ESPECIAIS · MÁX. 2 CÓPIAS/ESPÉCIE ·
+                </span>
+                <span className="inline-flex items-center gap-1 font-bold text-[#9E6B09]">
+                  <FieldCoinIcon className="w-3.5 h-3.5 shrink-0" />
+                  <span>{gold} OURO</span>
+                </span>
               </p>
             </div>
           </div>
@@ -155,7 +164,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
                 onClick={onOpenStudio}
                 className="min-h-[44px] px-3 rounded-xl bg-[#F3E9D2] hover:bg-[#FAF2E3] text-[#30204E] border-2 border-[#30204E] font-display font-bold text-xs flex items-center gap-1.5 cursor-pointer shrink-0"
               >
-                <Box className="w-4 h-4 text-[#5B3A92]" />
+                <FieldStudioModelIcon className="w-4 h-4 text-[#5B3A92]" />
                 <span>Estúdio .GLB</span>
               </button>
             )}
@@ -188,7 +197,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
                 type="button"
                 onClick={onDismissNotice}
                 aria-label="Fechar aviso"
-                className="min-h-[32px] min-w-[32px] rounded-lg bg-[#FFFFFF] border border-[#30204E] flex items-center justify-center cursor-pointer shrink-0"
+                className="min-h-[44px] min-w-[44px] rounded-xl bg-[#FFFFFF] border border-[#30204E] flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -207,7 +216,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
                 key={cat}
                 type="button"
                 onClick={() => setCategoryFilter(cat)}
-                className={`min-h-[38px] px-3 rounded-xl text-xs font-bold whitespace-nowrap transition-colors cursor-pointer border shrink-0 ${
+                className={`min-h-[44px] px-3 rounded-xl text-xs font-bold whitespace-nowrap transition-colors cursor-pointer border shrink-0 ${
                   categoryFilter === cat
                     ? cat === 'Heróis'
                       ? 'bg-[#0F766E] text-[#FFFFFF] border-[#30204E]'
@@ -240,7 +249,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
                   key={cls}
                   type="button"
                   onClick={() => setClassFilter(cls)}
-                  className={`min-h-[38px] px-3 rounded-xl text-xs font-bold whitespace-nowrap transition-colors cursor-pointer border shrink-0 ${
+                  className={`min-h-[44px] px-3 rounded-xl text-xs font-bold whitespace-nowrap transition-colors cursor-pointer border shrink-0 ${
                     classFilter === cls
                       ? 'bg-[#5B3A92] text-[#F3E9D2] border-[#30204E]'
                       : 'bg-[#F6F4EF] text-[#30204E] border-[#E5E0D5] hover:border-[#30204E]'
@@ -260,7 +269,7 @@ export const RosterView: React.FC<RosterViewProps> = ({
                   key={fac}
                   type="button"
                   onClick={() => setFactionFilter(fac)}
-                  className={`min-h-[38px] px-3 rounded-xl text-xs font-bold whitespace-nowrap transition-colors cursor-pointer border shrink-0 ${
+                  className={`min-h-[44px] px-3 rounded-xl text-xs font-bold whitespace-nowrap transition-colors cursor-pointer border shrink-0 ${
                     factionFilter === fac
                       ? 'bg-[#5B3A92] text-[#F3E9D2] border-[#30204E]'
                       : 'bg-[#F6F4EF] text-[#30204E] border-[#E5E0D5] hover:border-[#30204E]'

@@ -110,15 +110,23 @@ export function canAddUnitToTeam(
       reason: 'Esta unidade já ocupa um espaço especial do time.',
     };
   }
+  const unit = ownedUnits.find((u) => u.instanceId === instanceId);
+  if (!unit) {
+    return { allowed: false, reason: 'Unidade não encontrada na coleção.' };
+  }
+  const def = getCharacterDef(unit.characterId);
+  const category = getUnitCategory(def);
+  if (isSpecialUnitCategory(category)) {
+    return {
+      allowed: false,
+      reason: `${def.name} (${category}) só pode ser escalado nos espaços especiais da equipe.`,
+    };
+  }
   if (teamUnitIds.length >= MAX_TEAM_SLOTS) {
     return {
       allowed: false,
       reason: `O time ativo já possui o máximo de ${MAX_TEAM_SLOTS} guardiões.`,
     };
-  }
-  const unit = ownedUnits.find((u) => u.instanceId === instanceId);
-  if (!unit) {
-    return { allowed: false, reason: 'Unidade não encontrada na coleção.' };
   }
   const speciesCount = countSpeciesInActiveTeam(
     ownedUnits,
@@ -127,7 +135,6 @@ export function canAddUnitToTeam(
     unit.characterId,
   );
   if (speciesCount >= MAX_SPECIES_COPIES_IN_TEAM) {
-    const def = getCharacterDef(unit.characterId);
     return {
       allowed: false,
       reason: `Máximo de ${MAX_SPECIES_COPIES_IN_TEAM} cópias de ${def.name} no time ativo (incluindo espaços especiais).`,
@@ -409,14 +416,14 @@ export function getStageUnlockReward(mapIndex: number): StageUnlockReward | null
     return {
       characterId: 'dobrim',
       name: 'Dobrim',
-      message: 'Dobrim resgatado! Novo Herói disponível para os espaços especiais da equipe.',
+      message: 'Dobrim resgatado! Novo Herói liberado para os espaços especiais da equipe.',
     };
   }
   if (mapIndex === 10) {
     return {
       characterId: 'lamparim',
       name: 'Lamparim',
-      message: 'Capítulo 1 concluído! Lamparim agora está disponível na sua equipe.',
+      message: 'Capítulo 1 concluído! Lamparim agora faz parte da sua equipe.',
     };
   }
   return null;

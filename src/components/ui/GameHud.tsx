@@ -88,6 +88,7 @@ interface GameHudProps {
   onRemoveTower: (slotId: string) => void;
   onFocusTower?: (slotId: string) => void;
   onClearSlotSelection: () => void;
+  onResetCamera?: () => void;
 }
 
 export const GameHud: React.FC<GameHudProps> = ({
@@ -150,6 +151,7 @@ export const GameHud: React.FC<GameHudProps> = ({
   onRemoveTower,
   onFocusTower,
   onClearSlotSelection,
+  onResetCamera,
 }) => {
   const stageWaves = STAGES[stageId].waves;
   const allWavesStarted = waveIndex >= stageWaves.length && !waveActive;
@@ -240,7 +242,7 @@ export const GameHud: React.FC<GameHudProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between pt-[max(0.5rem,env(safe-area-inset-top,0px))] pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] pl-[max(0.5rem,env(safe-area-inset-left,0px))] pr-[max(0.5rem,env(safe-area-inset-right,0px))] sm:p-3 md:p-4 overflow-hidden">
+    <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between btd-safe-hud overflow-hidden">
       {/* TOP ZONE: Corner Resources + Action Icons */}
       <div className="flex flex-col gap-1.5 w-full min-w-0">
         <TopStatusBar
@@ -266,6 +268,7 @@ export const GameHud: React.FC<GameHudProps> = ({
           onPause={onPause}
           onOpenRoster={onOpenRoster}
           onOpenStudio={onOpenStudio}
+          onResetCamera={onResetCamera}
         />
 
         {onEvolveUnitByXp && onDeferXpUpgrade && (
@@ -316,7 +319,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                 type="button"
                 onClick={onDismissContractResult}
                 aria-label="Fechar resumo do contrato"
-                className="w-8 h-8 rounded-lg bg-black/25 hover:bg-black/40 flex items-center justify-center shrink-0 cursor-pointer"
+                className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl bg-black/25 hover:bg-black/40 flex items-center justify-center shrink-0 cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -380,7 +383,7 @@ export const GameHud: React.FC<GameHudProps> = ({
               aria-pressed={autoWave}
               aria-label="Alternar início automático de ondas"
               title="Auto-Onda"
-              className={`w-full min-h-[38px] px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 cursor-pointer border transition-colors ${
+              className={`w-full min-h-[44px] px-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1 cursor-pointer border transition-colors ${
                 autoWave
                   ? 'bg-[#E8A317] text-[#30204E] border-[#F3E9D2]'
                   : 'bg-[#30204E] hover:bg-[#5B3A92]/40 text-[#F3E9D2] border-[#5B3A92]'
@@ -400,7 +403,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                 aria-pressed={recruitMode}
                 aria-label={`Modo captura (${captureCharges} cargas)`}
                 title="Recrutar inimigo (<25% HP)"
-                className={`w-full min-h-[40px] px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer border-2 transition-colors ${
+                className={`w-full min-h-[44px] px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer border-2 transition-colors ${
                   recruitMode
                     ? 'bg-[#E8A317] text-[#30204E] border-[#F3E9D2] ring-2 ring-white/60'
                     : capturableEnemyCount > 0
@@ -488,7 +491,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                   }`}
                 >
                   <FieldCaptureSealIcon className="w-4 h-4 shrink-0" />
-                  <span className="font-mono font-bold">
+                  <span className="font-mono-num font-bold">
                     {capturableEnemyCount > 0 ? capturableEnemyCount : captureCharges}
                   </span>
                 </button>

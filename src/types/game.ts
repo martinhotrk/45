@@ -732,3 +732,27 @@ export interface ContractResolutionResult {
   failureReason?: string;
   summaryText: string;
 }
+
+export type StageStarRating = 0 | 1 | 2 | 3;
+
+export interface StageProgressRecord {
+  cleared: boolean;
+  bestStars: StageStarRating;
+  bossBonusClaimed: boolean;
+}
+
+export interface StageVictoryRewardBreakdown {
+  stageId: StageId;
+  starsEarned: 1 | 2 | 3;
+  previousBestStars: StageStarRating;
+  isFirstClear: boolean;
+  firstClearBonus: number;
+  newStarsCount: number;
+  newStarsBonus: number;
+  isBossStage: boolean;
+  bossFirstWinBonus: number;
+  replayBonus: number;
+  totalCentelhasEarned: number;
+  nextBalance: number;
+}
+

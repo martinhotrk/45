@@ -28,20 +28,18 @@ export const FieldHeartIcon: React.FC<FieldIconProps> = ({ className = 'w-4 h-4'
   </svg>
 );
 
-/** Moeda de Ouro cunhada (HUD, Contratos) */
+/** Moeda de Ouro cunhada — ficha octogonal de latão (HUD, Contratos) */
 export const FieldCoinIcon: React.FC<FieldIconProps> = ({ className = 'w-4 h-4' }) => (
   <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-    <circle
-      cx="12"
-      cy="12"
-      r="8.5"
-      fill="currentColor"
-      fillOpacity={0.2}
-      stroke="currentColor"
+    <polygon
+      points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8"
+      fill="#E8A317"
+      stroke="#30204E"
       strokeWidth={2}
+      strokeLinejoin="round"
     />
-    <circle cx="12" cy="12" r="5.2" {...STROKE_PROPS} strokeWidth={1.5} />
-    <path d="M12 9V15" {...STROKE_PROPS} />
+    <polygon points="9,5 15,5 19,9 15,11 9,11 5,9" fill="#F3E9D2" />
+    <polygon points="12,8 16,12 12,16 8,12" fill="#30204E" />
   </svg>
 );
 

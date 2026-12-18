@@ -5,7 +5,7 @@ import { buildProceduralModel } from './proceduralModels';
 import type { ModelArchetype } from '../types/game';
 
 /**
- * Gera em memória um arquivo .GLB para qualquer criatura ou inimigo de Altaluz
+ * Gera em memória um arquivo .GLB para qualquer criatura ou inimigo de Bibitopia
  * a partir do modelo procedural correspondente com os 6 clipes padrão de animação.
  */
 export async function generateSampleCreatureGlb(
@@ -16,7 +16,7 @@ export async function generateSampleCreatureGlb(
 ): Promise<ArrayBuffer> {
   const rig = buildProceduralModel(archetype, primaryColor, accentColor);
   const exportRoot = rig.root;
-  exportRoot.name = `${characterId}_Altaluz`;
+  exportRoot.name = `${characterId}_Bibitopia`;
 
   const body = rig.body;
   const crest = rig.bulbOrBack;

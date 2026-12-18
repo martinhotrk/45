@@ -1,6 +1,6 @@
 import React from 'react';
 import { Check } from 'lucide-react';
-import { FieldStarIcon } from '../icons/FieldNotebookIcons';
+import { FieldCoinIcon, FieldStarIcon } from '../icons/FieldNotebookIcons';
 import {
   LOW_HP_ALERT_RATIO,
   MAX_SPECIAL_TEAM_SLOTS,
@@ -164,7 +164,7 @@ export const TeamDock: React.FC<TeamDockProps> = ({
             ? 'incapacitado'
             : isPlaced
               ? 'em campo'
-              : `${def.cost}₽`
+              : `${def.cost} Ouro`
         }${xpUpgradeReady ? ', evolução por XP disponível' : ''}`}
         className={`relative rounded-xl border-2 flex flex-col items-center justify-between text-center transition-all cursor-pointer ${
           newlyReadyUnitIds[unit.instanceId] ? 'btd-flash-gold' : ''
@@ -270,7 +270,7 @@ export const TeamDock: React.FC<TeamDockProps> = ({
             {def.name.split(' ')[0]}
           </div>
           <div
-            className={`text-[10px] sm:text-[11.5px] font-mono ${
+            className={`text-[10px] sm:text-[11.5px] font-mono-num flex items-center justify-center gap-0.5 ${
               isIncapacitated
                 ? 'text-rose-400 font-bold'
                 : isPlaced
@@ -278,7 +278,16 @@ export const TeamDock: React.FC<TeamDockProps> = ({
                   : 'text-[#E8A317] font-bold'
             }`}
           >
-            {isIncapacitated ? 'Caído' : isPlaced ? 'Em jogo' : `${def.cost}₽`}
+            {isIncapacitated ? (
+              'Caído'
+            ) : isPlaced ? (
+              'Em jogo'
+            ) : (
+              <>
+                <FieldCoinIcon className="w-2.5 h-2.5 shrink-0" />
+                <span>{def.cost}</span>
+              </>
+            )}
           </div>
         </div>
       </button>
@@ -305,7 +314,7 @@ export const TeamDock: React.FC<TeamDockProps> = ({
         className={
           isVertical
             ? 'pt-1.5 border-t border-[#5B3A92]/80 space-y-1'
-            : 'pointer-events-auto bg-[#233247]/92 border-2 border-[#2DD4BF]/55 shadow-[2px_3px_0_#201336] rounded-xl px-1.5 py-1 space-y-1'
+            : 'pointer-events-auto bg-[#30204E]/95 border-2 border-[#2DD4BF]/65 shadow-[2px_3px_0_#201336] rounded-xl px-1.5 py-1 space-y-1'
         }
         aria-label="Espaços especiais do time ativo"
       >

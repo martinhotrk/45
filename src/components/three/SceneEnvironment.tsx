@@ -136,10 +136,10 @@ export const SceneEnvironment: React.FC<SceneEnvironmentProps> = ({
 
   return (
     <>
-      <color attach="background" args={['#09111f']} />
-      <fog attach="fog" args={['#09111f', 15, 34]} />
+      <color attach="background" args={['#201336']} />
+      <fog attach="fog" args={['#201336', 15, 34]} />
 
-      <hemisphereLight args={['#93c5fd', '#1e293b', 0.85]} />
+      <hemisphereLight args={['#B9A5E8', '#30204E', 0.85]} />
       <directionalLight
         position={[7, 12, 6]}
         intensity={2.1}
@@ -158,7 +158,7 @@ export const SceneEnvironment: React.FC<SceneEnvironmentProps> = ({
       <directionalLight
         position={[-7, 6, -6]}
         intensity={0.75}
-        color="#38bdf8"
+        color="#B9A5E8"
       />
     </>
   );

@@ -589,10 +589,17 @@ export function buildStageFromBlueprint(bp: StageBlueprint): StageDef {
         rotYDeg = 0;
       } else {
         kind = 'blocked';
-        const blocked = resolveBlockedCell(ch, bp.theme, c, r);
-        model = blocked.model;
-        rotYDeg = blocked.rot;
-        propModel = propOverrideMap.get(`${c},${r}`) ?? blocked.propModel;
+        const overrideProp = propOverrideMap.get(`${c},${r}`);
+        if (overrideProp !== undefined) {
+          model = baseBuildModel;
+          rotYDeg = 0;
+          propModel = overrideProp;
+        } else {
+          const blocked = resolveBlockedCell(ch, bp.theme, c, r);
+          model = blocked.model;
+          rotYDeg = blocked.rot;
+          propModel = blocked.propModel;
+        }
       }
 
       usedModelSet.add(model);

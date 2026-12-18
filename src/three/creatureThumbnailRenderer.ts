@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { getCharacterDef } from '../game/rules';
-import type { GlbCustomAsset } from '../types/game';
+import type { GlbCustomAsset, ModelArchetype } from '../types/game';
 import { disposeObject3D } from './disposeObject3D';
 import {
   cloneParsedGlbScene,
@@ -57,6 +57,24 @@ export const ENEMY_ORTHO_THUMBNAIL_IDS: ReadonlySet<string> = new Set([
   'lajota-cap',
 ]);
 
+interface EnemyPreviewSpec {
+  archetype: ModelArchetype;
+  primaryColor: string;
+  accentColor: string;
+}
+
+export const ENEMY_PREVIEW_MAP: Readonly<Record<string, EnemyPreviewSpec>> = {
+  bordao: { archetype: 'enemy_boss', primaryColor: '#16a34a', accentColor: '#14532d' },
+  sussurio: { archetype: 'enemy_healer', primaryColor: '#10b981', accentColor: '#065f46' },
+  cascalho: { archetype: 'enemy_splitter', primaryColor: '#d97706', accentColor: '#78350f' },
+  'cascalho-frag': { archetype: 'enemy_fragment', primaryColor: '#f59e0b', accentColor: '#92400e' },
+  berranteiro: { archetype: 'enemy_berranteiro', primaryColor: '#4a306d', accentColor: '#d9a441' },
+  escudeco: { archetype: 'enemy_escudeco', primaryColor: '#55606e', accentColor: '#f5b935' },
+  desatador: { archetype: 'enemy_desatador', primaryColor: '#6b7d72', accentColor: '#9f95c4' },
+  quebra_selo: { archetype: 'enemy_quebra_selo', primaryColor: '#5c4b82', accentColor: '#f5b935' },
+  rastreiro: { archetype: 'enemy_rastreiro', primaryColor: '#3f6e4e', accentColor: '#d9a441' },
+};
+
 const THUMB_SIZE = 192;
 const THUMB_FOV_DEG = 30;
 const THUMB_AZIMUTH_RAD = 0.34;
@@ -71,6 +89,7 @@ export function shouldUse3DModelThumbnail(
   return (
     MODEL_THUMBNAIL_CREATURE_IDS.has(characterId) ||
     ENEMY_ORTHO_THUMBNAIL_IDS.has(characterId) ||
+    Boolean(ENEMY_PREVIEW_MAP[characterId]) ||
     hasCustomGlb
   );
 }
@@ -309,14 +328,25 @@ async function generateThumbnailTask(task: ThumbnailQueueTask): Promise<void> {
       }
       modelRoot = cloned.scene;
     } else {
-      const def = getCharacterDef(characterId);
-      const procRig = buildProceduralModel(
-        def.archetype,
-        def.primaryColor,
-        def.accentColor,
-        0,
-        formLevel,
-      );
+      const enemySpec = ENEMY_PREVIEW_MAP[characterId];
+      const procRig = enemySpec
+        ? buildProceduralModel(
+            enemySpec.archetype,
+            enemySpec.primaryColor,
+            enemySpec.accentColor,
+            0,
+            1,
+          )
+        : (() => {
+            const def = getCharacterDef(characterId);
+            return buildProceduralModel(
+              def.archetype,
+              def.primaryColor,
+              def.accentColor,
+              0,
+              formLevel,
+            );
+          })();
       applyProceduralAnimation(procRig, 'Idle', 0.15, 0, 1, 1, 0);
       modelRoot = procRig.root;
     }

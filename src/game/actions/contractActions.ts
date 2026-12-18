@@ -455,11 +455,11 @@ export function resolveContractOnWaveEnd(
     totalPayout = contract.potentialReward;
     netGain = bonusPaid;
     sim.gold += totalPayout;
-    summaryText = `Contrato Cumprido! +${bonusPaid}₽ de lucro (+${totalPayout}₽ recebidos no total).`;
+    summaryText = `Contrato Cumprido! +${bonusPaid} Ouro de lucro (+${totalPayout} Ouro recebidos no total).`;
   } else if (expired) {
     summaryText = `Contrato Expirado! ${failureReason}`;
   } else {
-    summaryText = `Contrato Falhou! Perda da aposta de ${contract.bet}₽. ${failureReason}`;
+    summaryText = `Contrato Falhou! Perda da aposta de ${contract.bet} Ouro. ${failureReason}`;
   }
 
   const result: ContractResolutionResult = {

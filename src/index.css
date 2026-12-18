@@ -17,9 +17,117 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .font-hud {
+  .font-hud,
+  .font-label {
     font-family: 'Recursive', system-ui, sans-serif;
   }
+}
+
+.btd-safe-hud {
+  padding-top: max(0.5rem, env(safe-area-inset-top, 0px));
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 640px) {
+  .btd-safe-hud {
+    padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+    padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (min-width: 768px) {
+  .btd-safe-hud {
+    padding-top: max(1rem, env(safe-area-inset-top, 0px));
+    padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+.btd-safe-screen {
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 640px) {
+  .btd-safe-screen {
+    padding-top: max(1.25rem, env(safe-area-inset-top, 0px));
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom, 0px));
+    padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (min-width: 768px) {
+  .btd-safe-screen {
+    padding-top: max(1.5rem, env(safe-area-inset-top, 0px));
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+.btd-safe-modal {
+  padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 640px) {
+  .btd-safe-modal {
+    padding-top: max(1.5rem, env(safe-area-inset-top, 0px));
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+.hud-pill-cream {
+  box-shadow: 0 3px 0 #30204E, inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.hud-pill-dark {
+  box-shadow: 0 3px 0 #1C1130, inset 0 1px 0 rgba(185, 165, 232, 0.25);
+}
+
+.dock-shell {
+  box-shadow: 0 5px 0 #1C1130, inset 0 1px 0 rgba(185, 165, 232, 0.28);
+}
+
+.dock-btn {
+  box-shadow: 0 3px 0 #1C1130, inset 0 1px 0 rgba(185, 165, 232, 0.16);
+}
+
+.dock-btn:hover {
+  box-shadow: 0 4px 0 #1C1130, inset 0 1px 0 rgba(243, 233, 210, 0.25);
+}
+
+.dock-btn:active {
+  box-shadow: 0 1px 0 #1C1130;
+}
+
+.dock-play-btn {
+  box-shadow: 0 4px 0 #30204E, inset 0 0 0 2px #E8A317;
+}
+
+.dock-play-btn:hover {
+  box-shadow: 0 5px 0 #30204E, inset 0 0 0 2px #30204E;
+}
+
+.dock-play-btn:active {
+  box-shadow: 0 1px 0 #30204E, inset 0 0 0 2px #E8A317;
+}
+
+.notebook-paper-dots {
+  background-image: radial-gradient(rgba(48, 32, 78, 0.07) 1px, transparent 1px);
+  background-size: 20px 20px;
 }
 
 .btd-hud-pill {

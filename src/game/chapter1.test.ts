@@ -6,7 +6,7 @@ import {
 } from './constants';
 import { getStageUnlockReward } from './rules';
 import { createEnemyForWave } from './rules/combatRules';
-import { createInitialSimState } from './simulation';
+import { buildWaveSpawnQueue, createInitialSimState } from './simulation';
 import { stepEnemiesAndParticles } from './simulation/stepEnemies';
 
 test('1. Capítulo 1 aplica curva de ondas C2 rigorosamente (Fases 1-2: 4, Fases 3-4: 5, Fases 5-6: 6, Fases 7-10: 8)', () => {
@@ -156,4 +156,64 @@ test('5. Fases 11 a 50 mantêm 8 ondas base e introduzem os novos inimigos nas f
     if (mapIdx < 30) assert.equal(hasKindInStage(stageId, 'rastreiro'), false);
     if (mapIdx >= 30) assert.equal(hasKindInStage(stageId, 'rastreiro'), true);
   }
+});
+
+test('6. Ornamentos visuais das Fases 2 a 10 usam apenas células blocked planas e mantêm borda sul baixa', () => {
+  for (let mapIdx = 2; mapIdx <= 10; mapIdx++) {
+    const stageId = STAGE_ORDER[mapIdx - 1];
+    const stage = STAGES[stageId];
+    const layout = stage.gridLayout;
+    const customProps = layout.cells.filter(
+      (c) =>
+        c.propModel?.startsWith('v2:') ||
+        c.propModel?.startsWith('kenney/castle:'),
+    );
+    assert.ok(
+      customProps.length >= 6,
+      `Fase ${mapIdx} (${stageId}) deve ter >= 6 ornamentos visuais, obteve ${customProps.length}`,
+    );
+
+    for (const cell of customProps) {
+      assert.equal(
+        cell.kind,
+        'blocked',
+        `Fase ${mapIdx}: ornamento em (${cell.col},${cell.row}) deve ficar em célula blocked`,
+      );
+      assert.equal(
+        cell.model,
+        'tile',
+        `Fase ${mapIdx}: ornamento em (${cell.col},${cell.row}) deve usar base plana 'tile' sem sobrepor árvore/rocha`,
+      );
+      if (cell.row === layout.rows - 1) {
+        assert.equal(
+          cell.propModel?.includes('Tree') || cell.propModel?.includes('tower'),
+          false,
+          `Fase ${mapIdx}: borda sul (${cell.col},${cell.row}) não deve ter árvore/torre alta (${cell.propModel})`,
+        );
+      }
+    }
+  }
+
+  const stage10Assets = STAGES['v1-valley-citadel'].usedAssets ?? [];
+  assert.ok(stage10Assets.includes('kenney/castle:tower-square'));
+  assert.ok(stage10Assets.includes('kenney/castle:gate'));
+  assert.ok(stage10Assets.includes('kenney/castle:flag-banner-long'));
+});
+
+test('7. Fase 3 reflete suas 3 pontes no título e Fase 10 Onda 8 posiciona Bordão na retaguarda da fila', () => {
+  const stage3 = STAGES['v1-river-crossings'];
+  assert.equal(stage3.name, 'Três Pontes do Vale');
+  const stage3Bridges = stage3.gridLayout.cells.filter((c) =>
+    c.model.includes('bridge'),
+  );
+  assert.equal(stage3Bridges.length, 3);
+
+  const queue = buildWaveSpawnQueue('v1-valley-citadel', 7);
+  assert.equal(queue.length, 17);
+  assert.equal(queue[0].kind, 'scout');
+  assert.equal(
+    queue[queue.length - 1].kind,
+    'boss',
+    'Bordão deve entrar por último na fila de spawn, na retaguarda da onda',
+  );
 });

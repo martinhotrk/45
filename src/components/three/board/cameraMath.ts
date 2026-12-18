@@ -24,12 +24,12 @@ export interface CameraFocusRequest {
 }
 
 export const CAMERA_FOV_DEG = 44;
-export const CAMERA_MIN_DISTANCE = 7.5;
-export const CAMERA_MAX_DISTANCE = 46;
+export const CAMERA_MIN_DISTANCE = 2.5;
+export const CAMERA_MAX_DISTANCE = 50;
 export const CAMERA_DRAG_THRESHOLD_PX = 4;
-export const CAMERA_PAN_MARGIN = 2.0;
-export const CAMERA_TARGET_MIN_Y = 0.0;
-export const CAMERA_TARGET_MAX_Y = 1.6;
+export const CAMERA_PAN_MARGIN = 4.5;
+export const CAMERA_TARGET_MIN_Y = -0.5;
+export const CAMERA_TARGET_MAX_Y = 3.0;
 export const CAMERA_RIGHT_DRAG_ZOOM_SPEED = 0.0055;
 export const CAMERA_WHEEL_ZOOM_SPEED = 0.0012;
 export const CAMERA_PAN_SPEED_FACTOR = 0.0018;
@@ -37,6 +37,10 @@ export const CAMERA_FOCUS_MAX_DISTANCE = 17.5;
 export const CAMERA_FOCUS_LERP_SPEED = 5.5;
 export const CAMERA_TAP_SUPPRESS_MS = 180;
 export const CAMERA_CONTEXT_SUPPRESS_MS = 140;
+
+export const CAMERA_KEYBOARD_PAN_SPEED = 14.0;
+export const CAMERA_KEYBOARD_FAST_MULTIPLIER = 1.8;
+export const CAMERA_KEYBOARD_ZOOM_SPEED = 10.0;
 
 const DEG_TO_RAD = Math.PI / 180;
 const TAN_HALF_V_FOV = Math.tan(CAMERA_FOV_DEG * 0.5 * DEG_TO_RAD);
@@ -278,3 +282,119 @@ export function computeFocusPoseForPoint(params: {
     },
   };
 }
+
+export function computeKeyboardPanPose(params: {
+  position: CameraVec3;
+  target: CameraVec3;
+  moveX: number;
+  moveZ: number;
+  bounds: CameraStageBounds;
+  speed?: number;
+  dt: number;
+}): CameraPose {
+  const {
+    position,
+    target,
+    moveX,
+    moveZ,
+    bounds,
+    speed = CAMERA_KEYBOARD_PAN_SPEED,
+    dt,
+  } = params;
+
+  if (moveX === 0 && moveZ === 0) {
+    return {
+      position: { ...position },
+      target: { ...target },
+    };
+  }
+
+  const offsetX = position.x - target.x;
+  const offsetY = position.y - target.y;
+  const offsetZ = position.z - target.z;
+
+  let fwdX = target.x - position.x;
+  let fwdZ = target.z - position.z;
+  const fwdLen = Math.hypot(fwdX, fwdZ);
+  if (fwdLen > 1e-4) {
+    fwdX /= fwdLen;
+    fwdZ /= fwdLen;
+  } else {
+    fwdX = 0;
+    fwdZ = -1;
+  }
+
+  const rightX = -fwdZ;
+  const rightZ = fwdX;
+
+  let dirX = rightX * moveX + fwdX * moveZ;
+  let dirZ = rightZ * moveX + fwdZ * moveZ;
+  const dirLen = Math.hypot(dirX, dirZ);
+  if (dirLen > 1e-4) {
+    dirX /= dirLen;
+    dirZ /= dirLen;
+  }
+
+  const distanceToMove = speed * Math.min(dt, 0.1);
+  const rawTarget: CameraVec3 = {
+    x: target.x + dirX * distanceToMove,
+    y: target.y,
+    z: target.z + dirZ * distanceToMove,
+  };
+
+  const nextTarget = clampCameraTargetToBounds(rawTarget, bounds);
+
+  return {
+    target: nextTarget,
+    position: {
+      x: nextTarget.x + offsetX,
+      y: nextTarget.y + offsetY,
+      z: nextTarget.z + offsetZ,
+    },
+  };
+}
+
+export function computeKeyboardZoomPose(params: {
+  position: CameraVec3;
+  target: CameraVec3;
+  zoomDelta: number;
+  speed?: number;
+  dt: number;
+  minDist?: number;
+  maxDist?: number;
+}): CameraPose {
+  const {
+    position,
+    target,
+    zoomDelta,
+    speed = CAMERA_KEYBOARD_ZOOM_SPEED,
+    dt,
+    minDist = CAMERA_MIN_DISTANCE,
+    maxDist = CAMERA_MAX_DISTANCE,
+  } = params;
+
+  if (zoomDelta === 0) {
+    return {
+      position: { ...position },
+      target: { ...target },
+    };
+  }
+
+  const dx = position.x - target.x;
+  const dy = position.y - target.y;
+  const dz = position.z - target.z;
+  const currentDist = Math.max(0.001, Math.hypot(dx, dy, dz));
+  const change = Math.sign(zoomDelta) * speed * Math.min(dt, 0.1);
+  const nextDist = clamp(currentDist + change, minDist, maxDist);
+  const ratio = nextDist / currentDist;
+
+  return {
+    target: { ...target },
+    position: {
+      x: target.x + dx * ratio,
+      y: target.y + dy * ratio,
+      z: target.z + dz * ratio,
+    },
+  };
+}
+

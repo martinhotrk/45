@@ -816,12 +816,9 @@ export const TowersAndEnemiesLayer: React.FC<TowersAndEnemiesLayerProps> = ({
                       </div>
                     )}
 
-                  {/* Classic Ink-Bordered HP Bar (~4px thickness: h-1) */}
-                  <div className="flex items-center gap-1 bg-[#232038] px-1.5 py-0.5 rounded-full border-2 border-[#232038] shadow-md">
-                    <span className="font-display text-xs text-amber-300 font-bold leading-none select-none">
-                      HP
-                    </span>
-                    <div className="w-12 h-1 rounded-full bg-slate-950/90 border border-white/20 overflow-hidden">
+                  {/* Compact Ink-Bordered HP Bar */}
+                  <div className="bg-[#30204E]/95 p-0.5 rounded-full border-2 border-[#201336] shadow-md">
+                    <div className="w-12 h-1.5 rounded-full bg-[#201336]/95 border border-[#B9A5E8]/25 overflow-hidden">
                       <div
                         className={`h-full transition-all duration-150 ${
                           hpRatio > 0.5

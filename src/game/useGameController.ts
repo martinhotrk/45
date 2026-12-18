@@ -32,6 +32,7 @@ import {
 import { STAGE_ORDER, STAGES } from './constants';
 import { loadProgressSave, persistProgressSave } from './persistence';
 import {
+  INITIAL_CENTELHAS,
   canAddUnitToSpecialTeam,
   canAddUnitToTeam,
   canCaptureEnemy,
@@ -43,6 +44,7 @@ import {
   getStageUnlockReward,
   isPowerEvolutionActive,
   isUnitXpUpgradeReady,
+  resolveStageVictoryRewards,
 } from './rules';
 import { createInitialSimState, stepSimulation } from './simulation';
 import { useMatchEffects } from './useMatchEffects';
@@ -53,6 +55,8 @@ import type {
   GameStatus,
   OwnedUnit,
   StageId,
+  StageProgressRecord,
+  StageVictoryRewardBreakdown,
   TargetingMode,
 } from '../types/game';
 
@@ -97,9 +101,20 @@ export function useGameController() {
   const [maxUnlockedIndex, setMaxUnlockedIndex] = useState<number>(
     () => initialSave.maxUnlockedIndex,
   );
+  const maxUnlockedRef = useRef<number>(initialSave.maxUnlockedIndex);
   const [centelhas, setCentelhas] = useState<number>(
-    () => initialSave.centelhas ?? 500,
+    () => initialSave.centelhas ?? INITIAL_CENTELHAS,
   );
+  const centelhasRef = useRef<number>(initialSave.centelhas ?? INITIAL_CENTELHAS);
+  const [stageProgress, setStageProgress] = useState<
+    Record<string, StageProgressRecord>
+  >(() => initialSave.stageProgress ?? {});
+  const stageProgressRef = useRef<Record<string, StageProgressRecord>>(
+    initialSave.stageProgress ?? {},
+  );
+  const [lastVictoryReward, setLastVictoryReward] =
+    useState<StageVictoryRewardBreakdown | null>(null);
+  const victoryAwardedThisRunRef = useRef(false);
   const [unlockedForms, setUnlockedForms] = useState<Record<string, number[]>>(
     () => initialSave.unlockedForms ?? { cipoalho: [1], lamparim: [1] },
   );
@@ -164,27 +179,27 @@ export function useGameController() {
       nextCentelhas?: number;
       nextUnlockedForms?: Record<string, number[]>;
       nextActiveForms?: Record<string, number>;
+      nextStageProgress?: Record<string, StageProgressRecord>;
     }) => {
       persistProgressSave({
-        maxUnlockedIndex: params?.maxUnlocked ?? maxUnlockedIndex,
+        maxUnlockedIndex: params?.maxUnlocked ?? maxUnlockedRef.current,
         selectedStageId: params?.nextStageId ?? stageId,
         savedCollection: {
           ownedUnits: params?.nextOwnedUnits ?? simRef.current.ownedUnits,
           teamUnitIds: params?.nextTeamIds ?? teamUnitIds,
           specialTeamUnitIds: params?.nextSpecialIds ?? specialTeamUnitIds,
         },
-        centelhas: params?.nextCentelhas ?? centelhas,
+        centelhas: params?.nextCentelhas ?? centelhasRef.current,
         unlockedForms: params?.nextUnlockedForms ?? unlockedForms,
         activeForms: params?.nextActiveForms ?? activeForms,
+        stageProgress: params?.nextStageProgress ?? stageProgressRef.current,
       });
     },
     [
-      maxUnlockedIndex,
       stageId,
       simRef,
       teamUnitIds,
       specialTeamUnitIds,
-      centelhas,
       unlockedForms,
       activeForms,
     ],
@@ -192,12 +207,14 @@ export function useGameController() {
 
   const handleUnlockForm = useCallback(
     (characterId: string, starLevel: number, cost: number) => {
-      if (centelhas < cost) return;
-      const nextCentelhas = centelhas - cost;
+      if (centelhasRef.current < cost) return;
+      const nextCentelhas = centelhasRef.current - cost;
       const currentUnlocked = unlockedForms[characterId] || [1];
       if (currentUnlocked.includes(starLevel)) {
         const nextActive = { ...activeForms, [characterId]: starLevel };
         simRef.current.activeForms = { ...nextActive };
+        centelhasRef.current = nextCentelhas;
+        setCentelhas(nextCentelhas);
         setActiveForms(nextActive);
         saveSnapshot({ nextCentelhas, nextActiveForms: nextActive });
         return;
@@ -208,6 +225,7 @@ export function useGameController() {
       };
       const nextActive = { ...activeForms, [characterId]: starLevel };
       simRef.current.activeForms = { ...nextActive };
+      centelhasRef.current = nextCentelhas;
       setCentelhas(nextCentelhas);
       setUnlockedForms(nextUnlocked);
       setActiveForms(nextActive);
@@ -218,7 +236,7 @@ export function useGameController() {
       });
       soundEngine.playVictory();
     },
-    [centelhas, unlockedForms, activeForms, simRef, saveSnapshot],
+    [unlockedForms, activeForms, simRef, saveSnapshot],
   );
 
   const handleSelectForm = useCallback(
@@ -251,6 +269,8 @@ export function useGameController() {
       spawnPointsRef.current = {};
       simRef.current = createInitialSimState(safeStageId, preservedUnits, activeForms);
       mentorTriggeredRef.current = createMentorTriggerState(true);
+      victoryAwardedThisRunRef.current = false;
+      setLastVictoryReward(null);
       setStageId(safeStageId);
       setOwnedUnits(preservedUnits);
       setSelectedTeamUnitId(teamUnitIds[0] ?? specialTeamUnitIds[0] ?? null);
@@ -294,6 +314,8 @@ export function useGameController() {
       spawnPointsRef.current = {};
       simRef.current = createInitialSimState(targetStageId, preservedUnits, activeForms);
       mentorTriggeredRef.current = createMentorTriggerState(false);
+      victoryAwardedThisRunRef.current = false;
+      setLastVictoryReward(null);
       setStageId(targetStageId);
       setOwnedUnits(preservedUnits);
       setSelectedTeamUnitId(teamUnitIds[0] ?? specialTeamUnitIds[0] ?? null);
@@ -618,6 +640,10 @@ export function useGameController() {
         x,
         z,
         mentorTriggeredRef.current.firstSynergyOrEvolve,
+        {
+          normalTeamUnitIds: teamUnitIds,
+          specialTeamUnitIds,
+        },
       );
       if (res.sfx === 'error') soundEngine.playError();
       if (res.sfx === 'place') soundEngine.playPlace();
@@ -1052,6 +1078,9 @@ export function useGameController() {
           onGameOver: () => setStatus('gameover'),
           onVictory: (nextUnlockIndex) => {
             setStatus('victory');
+            if (victoryAwardedThisRunRef.current) return;
+            victoryAwardedThisRunRef.current = true;
+
             const currentStageDef = STAGES[simRef.current.stageId];
             if (currentStageDef) {
               const reward = getStageUnlockReward(currentStageDef.mapIndex);
@@ -1077,16 +1106,34 @@ export function useGameController() {
                 setRosterNotice(reward.message);
               }
             }
-            if (nextUnlockIndex !== null) {
-              setMaxUnlockedIndex((prev) => {
-                const nextMax = Math.max(prev, nextUnlockIndex);
-                saveSnapshot({
-                  maxUnlocked: nextMax,
-                  nextOwnedUnits: [...simRef.current.ownedUnits],
-                });
-                return nextMax;
+
+            const { breakdown, nextStageProgress, nextCentelhas } =
+              resolveStageVictoryRewards({
+                stageId: simRef.current.stageId,
+                lives: simRef.current.lives,
+                leakedCount: simRef.current.leakedCount,
+                currentCentelhas: centelhasRef.current,
+                stageProgress: stageProgressRef.current,
               });
-            }
+            centelhasRef.current = nextCentelhas;
+            stageProgressRef.current = nextStageProgress;
+            setCentelhas(nextCentelhas);
+            setStageProgress(nextStageProgress);
+            setLastVictoryReward(breakdown);
+
+            const nextMax =
+              nextUnlockIndex !== null
+                ? Math.max(maxUnlockedRef.current, nextUnlockIndex)
+                : maxUnlockedRef.current;
+            maxUnlockedRef.current = nextMax;
+            setMaxUnlockedIndex(nextMax);
+
+            saveSnapshot({
+              maxUnlocked: nextMax,
+              nextOwnedUnits: [...simRef.current.ownedUnits],
+              nextCentelhas,
+              nextStageProgress,
+            });
           },
         }),
       );
@@ -1264,6 +1311,8 @@ export function useGameController() {
     handleStepSimulation,
     handleUpdateSpawnPoint,
     centelhas,
+    stageProgress,
+    lastVictoryReward,
     unlockedForms,
     activeForms,
     campOpen,

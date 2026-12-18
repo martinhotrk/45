@@ -432,8 +432,8 @@ export function resolveCaptureChoiceAction(
         ? `${recDef.name} pronto para evoluir!`
         : `${recDef.name} Fortalecido!`,
       text: unlockedUpgrade
-        ? `A cópia selecionada recebeu +${DUPLICATE_CAPTURE_XP} XP (+${DUPLICATE_CAPTURE_GOLD}₽) e já pode evoluir para ${updated.starLevel + 1}★!`
-        : `A cópia selecionada recebeu +${DUPLICATE_CAPTURE_XP} XP e +${DUPLICATE_CAPTURE_GOLD}₽.`,
+        ? `A cópia selecionada recebeu +${DUPLICATE_CAPTURE_XP} XP (+${DUPLICATE_CAPTURE_GOLD} Ouro) e já pode evoluir para ${updated.starLevel + 1}★!`
+        : `A cópia selecionada recebeu +${DUPLICATE_CAPTURE_XP} XP e +${DUPLICATE_CAPTURE_GOLD} Ouro.`,
       expression: 'excited',
     },
   };

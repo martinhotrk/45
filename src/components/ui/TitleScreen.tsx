@@ -1,6 +1,5 @@
 import React, { useState, useMemo, lazy, Suspense } from 'react';
 import {
-  Box,
   Map,
   Network,
   Play,
@@ -16,8 +15,8 @@ import type { GlbCustomAsset, OwnedUnit, StageId } from '../../types/game';
 import {
   FieldCaptureSealIcon,
   FieldCentelhaIcon,
-  FieldCoinIcon,
   FieldStarIcon,
+  FieldStudioModelIcon,
 } from './icons/FieldNotebookIcons';
 
 const OFFICIAL_HOME_BG_DESKTOP =
@@ -185,40 +184,6 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
 
   return (
     <div className="fixed inset-0 z-[35] w-full h-[100dvh] overflow-hidden flex flex-col justify-between bg-[#30204E] text-[#F3E9D2] select-none pointer-events-auto">
-      {/* Tactile Field-Notebook Ink Elevation CSS Rules */}
-      <style>{`
-        .hud-pill-cream {
-          box-shadow: 0 3px 0 #30204E, inset 0 1px 0 rgba(255, 255, 255, 0.75);
-        }
-        .hud-pill-dark {
-          box-shadow: 0 3px 0 #1C1130, inset 0 1px 0 rgba(185, 165, 232, 0.25);
-        }
-        .dock-shell {
-          box-shadow: 0 5px 0 #1C1130, inset 0 1px 0 rgba(185, 165, 232, 0.28);
-        }
-        .dock-btn {
-          box-shadow: 0 3px 0 #1C1130, inset 0 1px 0 rgba(185, 165, 232, 0.16);
-        }
-        .dock-btn:hover {
-          box-shadow: 0 4px 0 #1C1130, inset 0 1px 0 rgba(243, 233, 210, 0.25);
-        }
-        .dock-btn:active {
-          box-shadow: 0 1px 0 #1C1130;
-        }
-        .dock-play-btn {
-          box-shadow: 0 4px 0 #30204E, inset 0 0 0 2px #E8A317;
-        }
-        .dock-play-btn:hover {
-          box-shadow: 0 5px 0 #30204E, inset 0 0 0 2px #30204E;
-        }
-        .dock-play-btn:active {
-          box-shadow: 0 1px 0 #30204E, inset 0 0 0 2px #E8A317;
-        }
-        .notebook-paper-dots {
-          background-image: radial-gradient(rgba(48, 32, 78, 0.07) 1px, transparent 1px);
-          background-size: 20px 20px;
-        }
-      `}</style>
 
       {/* Official Home Background Artwork (Mobile 9:16 & Desktop 16:9, No Battle Map) */}
       <picture
@@ -272,7 +237,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       </div>
 
       {/* Unified Responsive Top Status Bar (Single Instance for Mobile & Desktop) */}
-      <header className="relative z-30 px-3 sm:px-6 pt-3 sm:pt-5 max-w-[1440px] w-full mx-auto grid grid-cols-[minmax(0,1fr)_auto] md:flex md:flex-row md:items-center md:justify-between gap-2 md:gap-3">
+      <header className="relative z-30 pt-[max(0.75rem,env(safe-area-inset-top,0px))] sm:pt-[max(1.25rem,env(safe-area-inset-top,0px))] pl-[max(0.75rem,env(safe-area-inset-left,0px))] pr-[max(0.75rem,env(safe-area-inset-right,0px))] sm:pl-[max(1.5rem,env(safe-area-inset-left,0px))] sm:pr-[max(1.5rem,env(safe-area-inset-right,0px))] max-w-[1440px] w-full mx-auto grid grid-cols-[minmax(0,1fr)_auto] md:flex md:flex-row md:items-center md:justify-between gap-2 md:gap-3">
         {/* 1. Brand Trigger: Quick Start */}
         <button
           type="button"
@@ -347,24 +312,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
         </button>
 
         {/* 4. Live Resources Cluster */}
-        <div className="col-span-2 grid grid-cols-4 md:flex md:items-center md:order-3 md:ml-auto gap-1 sm:gap-2 min-w-0">
-          {/* Gold */}
-          <div
-            className="hud-pill-cream flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl bg-[#F3E9D2] text-[#30204E] border-2 border-[#30204E] min-h-[44px] sm:min-h-[52px] min-w-0"
-            data-testid="lobby-gold-pill"
-          >
-            <span className="inline-flex items-center justify-center w-6 h-6 sm:w-8 sm:h-8 shrink-0 rounded-lg bg-[#E8A317]/20 border border-[#E8A317]">
-              <FieldCoinIcon className="w-3.5 h-3.5 text-[#E8A317]" />
-            </span>
-            <div className="flex flex-col leading-tight min-w-0">
-              <span className="font-mono text-xs sm:text-sm font-bold text-[#30204E] tabular-nums whitespace-nowrap truncate">
-                {metrics.gold}₽
-              </span>
-              <span className="font-mono text-[9px] font-semibold text-[#5E5370] whitespace-nowrap">
-                OURO
-              </span>
-            </div>
-          </div>
+        <div className="col-span-2 grid grid-cols-3 md:flex md:items-center md:order-3 md:ml-auto gap-1.5 sm:gap-2 min-w-0">
 
           {/* Centelhas / Acampamento */}
           <button
@@ -435,7 +383,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
       <main className="relative z-20 flex-1 pointer-events-none" />
 
       {/* Unified Responsive Bottom 5-Item Dock Bar (Single Instance, Safe-Area Respected) */}
-      <footer className="relative z-30 px-2.5 sm:px-6 pb-[max(0.75rem,env(safe-area-inset-bottom,0.75rem))] md:px-8 md:pb-6">
+      <footer className="relative z-30 pl-[max(0.625rem,env(safe-area-inset-left,0px))] pr-[max(0.625rem,env(safe-area-inset-right,0px))] sm:pl-[max(1.5rem,env(safe-area-inset-left,0px))] sm:pr-[max(1.5rem,env(safe-area-inset-right,0px))] pb-[max(0.75rem,env(safe-area-inset-bottom,0.75rem))] md:pb-[max(1.5rem,env(safe-area-inset-bottom,0px))]">
         <nav aria-label="Menu principal do lobby" className="max-w-4xl mx-auto">
           <div className="dock-shell grid grid-cols-5 items-end gap-1 sm:gap-3 px-1.5 sm:px-4 py-2 sm:py-3 rounded-2xl bg-[#30204E] border-2 border-[#B9A5E8]">
             {/* 1. Elenco */}
@@ -526,7 +474,7 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
                 onClick={onOpenStudio}
                 className="dock-btn min-h-[56px] sm:min-h-[68px] flex flex-col items-center justify-center gap-0.5 sm:gap-1 py-1.5 px-0.5 sm:px-2 rounded-lg bg-[#3E2B63] text-[#F3E9D2] border border-[#B9A5E8]/45 hover:bg-[#5B3A92] cursor-pointer transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8A317]"
               >
-                <Box
+                <FieldStudioModelIcon
                   className="w-5 h-5 sm:w-6 sm:h-6 text-[#B9A5E8] shrink-0"
                   aria-hidden="true"
                 />

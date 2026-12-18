@@ -9,7 +9,7 @@ export const UNIT_CATEGORY_META: Record<
     label: 'Guardiões',
     color: '#5B3A92',
     borderColor: '#30204E',
-    shortDesc: 'Guardiões clássicos de Altaluz e aliados recrutados em campo.',
+    shortDesc: 'Guardiões clássicos de Bibitopia e aliados recrutados em campo.',
   },
   Elementares: {
     label: 'Elementares',
@@ -23,7 +23,7 @@ export const UNIT_CATEGORY_META: Record<
     color: '#0F766E',
     borderColor: '#5EEAD4',
     shortDesc:
-      'Heróis humanoides originais de Altaluz com poderes táticos de apoio e resgate.',
+      'Heróis humanoides originais de Bibitopia com poderes táticos de apoio e resgate.',
   },
 };
 

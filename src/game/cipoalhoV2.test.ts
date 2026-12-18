@@ -353,7 +353,7 @@ test('Casulo de Raízes bursts early on death, and bosses are NOT trapped with 1
   assert.strictEqual(500 - minion.hp, 30, 'Boss cocoon must burst 15% onto neighbors');
 });
 
-test('Old saves migrate without erasing progress and preserve V2 forms & casulo_de_raizes', () => {
+test('Old saves migrate without erasing progress and preserve V2 forms while evolvedPowerId is run-temporary', () => {
   const legacySave = {
     schemaVersion: 3,
     maxUnlockedIndex: 7,
@@ -373,5 +373,5 @@ test('Old saves migrate without erasing progress and preserve V2 forms & casulo_
   assert.strictEqual(migrated.centelhas, 420);
   assert.deepStrictEqual(migrated.unlockedForms?.cipoalho, [1, 2]);
   assert.strictEqual(migrated.activeForms?.cipoalho, 2);
-  assert.strictEqual(migrated.savedCollection?.ownedUnits[0]?.evolvedPowerId, CIPOALHO_V2_EVOLUTION_ID);
+  assert.strictEqual(migrated.savedCollection?.ownedUnits[0]?.evolvedPowerId, undefined);
 });

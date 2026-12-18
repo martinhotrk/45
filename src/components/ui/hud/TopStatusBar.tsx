@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  Box,
+  LocateFixed,
   Pause,
   Users,
   Volume2,
@@ -12,6 +12,7 @@ import {
   FieldCoinIcon,
   FieldContractIcon,
   FieldHeartIcon,
+  FieldStudioModelIcon,
   FieldSynergyIcon,
 } from '../icons/FieldNotebookIcons';
 import { STAGES } from '../../../game/constants';
@@ -91,6 +92,7 @@ interface TopStatusBarProps {
   onPause: () => void;
   onOpenRoster: () => void;
   onOpenStudio: () => void;
+  onResetCamera?: () => void;
 }
 
 export const TopStatusBar: React.FC<TopStatusBarProps> = ({
@@ -116,9 +118,11 @@ export const TopStatusBar: React.FC<TopStatusBarProps> = ({
   onPause,
   onOpenRoster,
   onOpenStudio,
+  onResetCamera,
 }) => {
   const [wavePopoverOpen, setWavePopoverOpen] = useState(false);
   const [contractPanelOpen, setContractPanelOpen] = useState(false);
+  const [synergyPopoverOpen, setSynergyPopoverOpen] = useState(false);
   const [livesFlashing, setLivesFlashing] = useState(false);
   const [goldFlashing, setGoldFlashing] = useState(false);
   const [waveFlashing, setWaveFlashing] = useState(false);
@@ -174,7 +178,7 @@ export const TopStatusBar: React.FC<TopStatusBarProps> = ({
     !hasUnresolvedContract && pactarioFieldStatus !== 'not_equipped';
 
   return (
-    <div className="relative flex items-start justify-between gap-2 w-full min-w-0">
+    <div className="relative flex flex-wrap sm:flex-nowrap items-start justify-between gap-1.5 sm:gap-2 w-full min-w-0">
       {/* Top-Left: Stitch HUD Resource Counters */}
       <div className="pointer-events-auto flex flex-wrap items-center gap-1.5 min-w-0">
         <div
@@ -187,21 +191,21 @@ export const TopStatusBar: React.FC<TopStatusBarProps> = ({
 
           <div className={`flex items-center gap-1 text-[#B9A5E8] transition-all ${livesFlashing ? 'btd-flash-rose rounded px-1' : ''}`} title="Vidas">
             <FieldHeartIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0" />
-            <span className="font-mono text-xs sm:text-sm font-bold text-[#F3E9D2]">
+            <span className="font-mono-num text-xs sm:text-sm font-bold text-[#F3E9D2]">
               {lives} <span className="hidden sm:inline text-[10px] text-[#B9A5E8]">VIDAS</span>
             </span>
           </div>
 
           <div className={`flex items-center gap-1 text-[#E8A317] transition-all ${goldFlashing ? 'btd-flash-gold rounded px-1' : ''}`} title="Ouro">
             <FieldCoinIcon className="w-4 h-4 sm:w-4.5 sm:h-4.5 shrink-0" />
-            <span className="font-mono text-xs sm:text-sm font-bold text-[#F3E9D2]">
-              {gold}₽ <span className="hidden sm:inline text-[10px] text-[#E8A317]">OURO</span>
+            <span className="font-mono-num text-xs sm:text-sm font-bold text-[#F3E9D2]">
+              {gold} <span className="hidden sm:inline text-[10px] text-[#E8A317]">OURO</span>
             </span>
           </div>
 
           <div className="flex items-center gap-1 text-[#B9A5E8]" title="Cargas de Captura">
             <FieldCaptureSealIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-            <span className="font-mono text-xs sm:text-sm font-bold text-[#F3E9D2]">
+            <span className="font-mono-num text-xs sm:text-sm font-bold text-[#F3E9D2]">
               {captureCharges} <span className="hidden lg:inline text-[10px] text-[#B9A5E8]">CAPTURAS</span>
             </span>
           </div>
@@ -212,6 +216,7 @@ export const TopStatusBar: React.FC<TopStatusBarProps> = ({
               triggerHaptic(15);
               setWavePopoverOpen((v) => !v);
               setContractPanelOpen(false);
+              setSynergyPopoverOpen(false);
             }}
             aria-expanded={wavePopoverOpen}
             aria-label={`Onda ${Math.min(waveIndex + 1, stageWavesLength)} de ${stageWavesLength}. Toque para ver inimigos`}
@@ -223,7 +228,7 @@ export const TopStatusBar: React.FC<TopStatusBarProps> = ({
             <span className="hidden sm:inline text-[11px] font-bold text-[#B9A5E8]">
               ONDA
             </span>
-            <span className="font-mono text-xs sm:text-sm font-bold text-[#F3E9D2]">
+            <span className="font-mono-num text-xs sm:text-sm font-bold text-[#F3E9D2]">
               {Math.min(waveIndex + 1, stageWavesLength)}/{stageWavesLength}
             </span>
           </button>
@@ -242,22 +247,39 @@ export const TopStatusBar: React.FC<TopStatusBarProps> = ({
                 : 'text-[#F3E9D2] hover:text-[#E8A317]'
             }`}
           >
-            <span className="font-mono text-xs sm:text-sm font-bold">{speedMultiplier}x</span>
+            <span className="font-mono-num text-xs sm:text-sm font-bold">{speedMultiplier}x</span>
           </button>
         </div>
 
         {activeTierSynergies.length > 0 && (
-          <div
-            className="hidden sm:flex bg-[#3E2B63]/95 border-2 border-[#5B3A92] shadow-[2px_3px_0_#201336] rounded-xl px-2.5 min-h-[44px] items-center gap-1.5 text-xs text-[#B9A5E8] font-bold"
-            title={activeTierSynergies
-              .map((s) => `${s.faction} (${s.bonusLabel})`)
-              .join(' · ')}
-          >
-            <FieldSynergyIcon className="w-3.5 h-3.5 text-[#E8A317] shrink-0" />
-            <span>
-              {activeTierSynergies.map((s) => `${s.faction} ${s.bonusLabel}`).join(' · ')}
-            </span>
-          </div>
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                triggerHaptic(15);
+                setSynergyPopoverOpen((v) => !v);
+                setWavePopoverOpen(false);
+                setContractPanelOpen(false);
+              }}
+              aria-expanded={synergyPopoverOpen}
+              aria-label={`Sinergias ativas (${activeTierSynergies.length}). Toque para ver detalhes`}
+              className="sm:hidden bg-[#3E2B63]/95 border-2 border-[#5B3A92] shadow-[2px_3px_0_#201336] rounded-xl px-2.5 min-h-[44px] flex items-center gap-1.5 text-xs text-[#F3E9D2] font-bold cursor-pointer"
+            >
+              <FieldSynergyIcon className="w-3.5 h-3.5 text-[#E8A317] shrink-0" />
+              <span className="font-mono-num">{activeTierSynergies.length}</span>
+            </button>
+            <div
+              className="hidden sm:flex bg-[#3E2B63]/95 border-2 border-[#5B3A92] shadow-[2px_3px_0_#201336] rounded-xl px-2.5 min-h-[44px] items-center gap-1.5 text-xs text-[#B9A5E8] font-bold"
+              title={activeTierSynergies
+                .map((s) => `${s.faction} (${s.bonusLabel})`)
+                .join(' · ')}
+            >
+              <FieldSynergyIcon className="w-3.5 h-3.5 text-[#E8A317] shrink-0" />
+              <span>
+                {activeTierSynergies.map((s) => `${s.faction} ${s.bonusLabel}`).join(' · ')}
+              </span>
+            </div>
+          </>
         )}
 
         {activeContract && !activeContract.resolved && (
@@ -293,13 +315,13 @@ export const TopStatusBar: React.FC<TopStatusBarProps> = ({
               <>
                 <span className="font-mono-num font-bold text-[#E8A317] whitespace-nowrap">
                   {activeContract.type === 'farol_sob_controle'
-                    ? `${activeContract.waveLeaks}/${activeContract.targetMaxLeaks ?? 0} vaz.`
+                    ? `${activeContract.waveLeaks}/${activeContract.targetMaxLeaks ?? 0} fugas`
                     : activeContract.type === 'equipe_de_pe'
-                      ? `${activeContract.waveIncapacitations} incap.`
-                      : `${activeContract.waveCaptures}/1 cap.`}
+                      ? `${activeContract.waveIncapacitations} quedas`
+                      : `${activeContract.waveCaptures}/1 captura`}
                 </span>
                 <span className="hidden sm:inline font-mono-num text-[10.5px] text-[#B9A5E8] whitespace-nowrap">
-                  (+{activeContract.bonusAmount}₽)
+                  (+{activeContract.bonusAmount} Ouro)
                 </span>
               </>
             )}
@@ -315,6 +337,7 @@ export const TopStatusBar: React.FC<TopStatusBarProps> = ({
               setContractPanelOpen(next);
               if (next) onDismissContractResult?.();
               setWavePopoverOpen(false);
+              setSynergyPopoverOpen(false);
             }}
             aria-expanded={contractPanelOpen}
             aria-label={
@@ -350,7 +373,7 @@ export const TopStatusBar: React.FC<TopStatusBarProps> = ({
                   ? 'Pactário indisponível'
                   : pactarioFieldStatus === 'not_placed'
                     ? 'Pactário fora'
-                    : 'Contrato (10₽+)'}
+                    : 'Contrato (10+ Ouro)'}
             </span>
           </button>
         )}
@@ -367,7 +390,7 @@ export const TopStatusBar: React.FC<TopStatusBarProps> = ({
       </div>
 
       {/* Top-Right: Action Icons */}
-      <div className="pointer-events-auto flex items-center gap-1.5 shrink-0">
+      <div className="pointer-events-auto flex items-center gap-1.5 shrink-0 ml-auto">
         <button
           type="button"
           onClick={() => {
@@ -393,9 +416,24 @@ export const TopStatusBar: React.FC<TopStatusBarProps> = ({
             title="Estúdio .GLB"
             className="bg-[#3E2B63]/95 border-2 border-[#5B3A92] shadow-[2px_3px_0_#201336] rounded-xl min-w-[44px] min-h-[44px] px-2.5 sm:px-3 hover:bg-[#5B3A92] text-[#F3E9D2] flex items-center justify-center gap-1.5 cursor-pointer text-xs font-bold transition-colors"
           >
-            <Box className="w-4 h-4 text-[#E8A317] shrink-0" />
+            <FieldStudioModelIcon className="w-4 h-4 text-[#E8A317] shrink-0" />
             <span className="hidden md:inline">Estúdio</span>
           </button>
+        )}
+
+        {onResetCamera && (
+            <button
+              type="button"
+              onClick={() => {
+                triggerHaptic(15);
+                onResetCamera();
+              }}
+              aria-label="Centralizar câmera (R)"
+              title="Centralizar câmera (R ou Home)"
+              className="flex bg-[#3E2B63]/95 border-2 border-[#5B3A92] shadow-[2px_3px_0_#201336] rounded-xl min-w-[44px] min-h-[44px] items-center justify-center cursor-pointer text-[#B9A5E8] hover:text-[#F3E9D2] hover:bg-[#5B3A92] transition-colors"
+            >
+              <LocateFixed className="w-4 h-4" />
+            </button>
         )}
 
         <button
@@ -406,7 +444,7 @@ export const TopStatusBar: React.FC<TopStatusBarProps> = ({
           }}
           aria-label={muted ? 'Ativar som' : 'Silenciar som'}
           title={muted ? 'Ativar som' : 'Silenciar som'}
-          className={`hidden sm:flex bg-[#3E2B63]/95 border-2 border-[#5B3A92] shadow-[2px_3px_0_#201336] rounded-xl min-w-[44px] min-h-[44px] items-center justify-center cursor-pointer transition-colors ${
+          className={`flex bg-[#3E2B63]/95 border-2 border-[#5B3A92] shadow-[2px_3px_0_#201336] rounded-xl min-w-[44px] min-h-[44px] items-center justify-center cursor-pointer transition-colors ${
             muted ? 'text-rose-400' : 'text-[#F3E9D2] hover:bg-[#5B3A92]'
           }`}
         >
@@ -465,6 +503,28 @@ export const TopStatusBar: React.FC<TopStatusBarProps> = ({
               );
             })}
           </div>
+        </div>
+      )}
+
+      {/* Mobile Active Synergies Popover */}
+      {synergyPopoverOpen && activeTierSynergies.length > 0 && (
+        <div
+          className="pointer-events-auto sm:hidden absolute top-full mt-1.5 left-0 z-30 btd-panel p-3 min-w-[210px] max-w-[90vw] space-y-1.5"
+          role="dialog"
+          aria-label="Sinergias ativas da equipe"
+        >
+          <div className="flex items-center gap-1.5 text-xs font-display text-[#E8A317] font-bold">
+            <FieldSynergyIcon className="w-3.5 h-3.5 shrink-0" />
+            <span>Sinergias Ativas</span>
+          </div>
+          <ul className="space-y-1 text-xs text-[#F3E9D2]">
+            {activeTierSynergies.map((s) => (
+              <li key={s.faction} className="flex items-center justify-between gap-2">
+                <span className="font-bold">{s.faction}</span>
+                <span className="font-mono-num text-[#B9A5E8]">{s.bonusLabel}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 

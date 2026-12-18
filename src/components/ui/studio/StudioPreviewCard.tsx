@@ -80,7 +80,7 @@ export const StudioPreviewCard: React.FC<StudioPreviewCardProps> = ({
               <button
                 type="button"
                 onClick={onToggleProceduralPreview}
-                className="min-h-[32px] px-2.5 rounded-lg border border-[#5B3A92] bg-[#3E2B63] hover:bg-[#5B3A92] font-mono text-[10px] font-bold text-[#F3E9D2] cursor-pointer"
+                className="min-h-[44px] px-2.5 rounded-lg border border-[#5B3A92] bg-[#3E2B63] hover:bg-[#5B3A92] font-mono text-[10px] font-bold text-[#F3E9D2] cursor-pointer"
               >
                 {useProceduralPreview ? 'Ver .GLB' : 'Ver Procedural'}
               </button>
@@ -133,7 +133,7 @@ export const StudioPreviewCard: React.FC<StudioPreviewCardProps> = ({
             <button
               type="button"
               onClick={onResetGlb}
-              className="min-h-[38px] px-2.5 rounded-lg text-xs text-[#C81E4A] hover:bg-[#FFFFFF] border border-[#30204E] flex items-center gap-1 cursor-pointer font-bold"
+              className="min-h-[44px] px-2.5 rounded-lg text-xs text-[#C81E4A] hover:bg-[#FFFFFF] border border-[#30204E] flex items-center gap-1 cursor-pointer font-bold"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Restaurar Padrão</span>
@@ -218,13 +218,13 @@ export const StudioPreviewCard: React.FC<StudioPreviewCardProps> = ({
       <div className="border-2 border-[#30204E] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 bg-[#FFFFFF]">
         <div className="text-xs text-[#5E5370]">
           Modelo de referência{' '}
-          <strong className="text-[#30204E]">cipoalho_altaluz.glb</strong>
+          <strong className="text-[#30204E]">cipoalho_bibitopia.glb</strong>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => void onLoadSampleCreature()}
-            className="min-h-[40px] px-3 rounded-xl bg-[#F6F4EF] hover:bg-[#FAF2E3] border border-[#30204E] text-[#30204E] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[44px] px-3 rounded-xl bg-[#F6F4EF] hover:bg-[#FAF2E3] border border-[#30204E] text-[#30204E] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
           >
             <FieldStudioModelIcon className="w-3.5 h-3.5 text-[#5B3A92]" />
             <span>Carregar Exemplo</span>
@@ -232,7 +232,7 @@ export const StudioPreviewCard: React.FC<StudioPreviewCardProps> = ({
           <button
             type="button"
             onClick={() => void onDownloadSampleGlb()}
-            className="min-h-[40px] px-3 rounded-xl bg-[#F6F4EF] hover:bg-[#FAF2E3] border border-[#30204E] text-[#30204E] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+            className="min-h-[44px] px-3 rounded-xl bg-[#F6F4EF] hover:bg-[#FAF2E3] border border-[#30204E] text-[#30204E] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 text-[#30204E]" />
             <span>Baixar .GLB</span>

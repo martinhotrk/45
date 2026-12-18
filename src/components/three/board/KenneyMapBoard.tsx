@@ -13,6 +13,7 @@ import {
   BridgeCurrentZone3D,
   DefenseShield3D,
 } from './BoardEffects';
+import { EntranceTunnelPortal, WaterFlowOverlay } from './BoardLandmarks';
 
 interface KenneyMapBoardProps {
   stageId: StageId;
@@ -251,6 +252,9 @@ export const KenneyMapBoard: React.FC<KenneyMapBoardProps> = ({
           );
         })}
 
+      {/* Subtle Animated Water Flow along straight river segments */}
+      <WaterFlowOverlay layout={layout} />
+
       {/* Subtle Waypoint Path Contrast Markers for Route Legibility */}
       {waypoints.map((wp, idx) => (
         <mesh
@@ -258,6 +262,7 @@ export const KenneyMapBoard: React.FC<KenneyMapBoardProps> = ({
           position={[wp[0], layout.pathFloorY + 0.003, wp[2]]}
           rotation={[-Math.PI / 2, 0, 0]}
           renderOrder={1}
+          raycast={() => null}
         >
           <ringGeometry args={[0.22, 0.32, 16]} />
           <meshBasicMaterial
@@ -290,35 +295,16 @@ export const KenneyMapBoard: React.FC<KenneyMapBoardProps> = ({
         />
       )}
 
-      {/* Entrance Spawn Portal oriented by startYaw */}
-      <group
+      {/* Entrance Spawn Portal & Rear Framing Pillars oriented by startYaw */}
+      <EntranceTunnelPortal
         position={[startWp[0], layout.grassTopY + 0.012, startWp[2]]}
-        rotation={[0, startYaw, 0]}
-      >
-        <mesh rotation={[-Math.PI / 2, 0, 0]} renderOrder={3}>
-          <ringGeometry args={[0.3, 0.45, 28]} />
-          <meshBasicMaterial
-            color="#d946ef"
-            transparent
-            opacity={0.85}
-            depthWrite={false}
-            side={THREE.DoubleSide}
-          />
-        </mesh>
-        <mesh position={[0, 0.04, -0.18]} renderOrder={3}>
-          <torusGeometry args={[0.42, 0.05, 10, 24, Math.PI]} />
-          <meshStandardMaterial
-            color="#c084fc"
-            emissive="#9333ea"
-            emissiveIntensity={1.1}
-            roughness={0.3}
-          />
-        </mesh>
-      </group>
+        yaw={startYaw}
+        biome={stage.biome}
+      />
 
       {/* Goal Defense Beacon & 3D Shield */}
       <group position={[endWp[0], layout.pathFloorY + 0.02, endWp[2]]}>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} renderOrder={3}>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} renderOrder={3} raycast={() => null}>
           <ringGeometry args={[0.3, 0.46, 28]} />
           <meshBasicMaterial
             color={beaconColor}

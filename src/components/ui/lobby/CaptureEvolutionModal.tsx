@@ -60,7 +60,7 @@ export const CaptureEvolutionModal: React.FC<CaptureEvolutionModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1A1830]/85 select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center btd-safe-modal bg-[#1A1830]/85 select-none"
       role="dialog"
       aria-modal="true"
       aria-label="Captura e Evoluções por Estrelas"
@@ -136,7 +136,7 @@ export const CaptureEvolutionModal: React.FC<CaptureEvolutionModalProps> = ({
               </div>
               <span className="font-mono-num text-xl font-bold text-[#9E6B09] inline-flex items-center gap-1">
                 <FieldCoinIcon className="w-4 h-4 text-[#E8A317]" />
-                {gold}₽
+                {gold}
               </span>
             </div>
           </div>
@@ -156,7 +156,7 @@ export const CaptureEvolutionModal: React.FC<CaptureEvolutionModalProps> = ({
             <p className="text-xs sm:text-sm text-[#5E5370] bg-[#FFFFFF] rounded-xl border border-[#E5E0D5] px-3.5 py-2">
               Enfraqueça inimigos elegíveis até{' '}
               <strong className="text-[#30204E]">{overview.hpThresholdPercent}% de vida</strong>{' '}
-              durante uma fase e toque no selo para gastar 1 carga de captura. Escolha entre recrutar uma nova cópia ou fortalecer um aliado (+25 XP e +15₽).
+              durante uma fase e toque no selo para gastar 1 carga de captura. Escolha entre recrutar uma nova cópia ou fortalecer um aliado (+25 XP e +15 Ouro).
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -202,7 +202,7 @@ export const CaptureEvolutionModal: React.FC<CaptureEvolutionModalProps> = ({
                 Evoluções por Estrela (Ouro & XP)
               </h3>
               <span className="font-mono-num text-[11px] text-[#5E5370]">
-                2★ = {PROMOTE_TIER2_COST}₽ • 3★ = {PROMOTE_TIER3_COST}₽
+                2★ = {PROMOTE_TIER2_COST} Ouro • 3★ = {PROMOTE_TIER3_COST} Ouro
               </span>
             </div>
 
@@ -264,7 +264,7 @@ export const CaptureEvolutionModal: React.FC<CaptureEvolutionModalProps> = ({
                       >
                         <FieldPromoteIcon className="w-3.5 h-3.5 shrink-0" />
                         <span>
-                          {unit.starLevel + 1}★ ({cost}₽)
+                          {unit.starLevel + 1}★ ({cost} Ouro)
                         </span>
                       </button>
                     )}

@@ -101,4 +101,18 @@ export {
   isLamparimV2Active,
   stepGuardianLanterns,
 } from './rules/lamparimV2Rules';
+export {
+  CENTELHAS_BOSS_FIRST_WIN,
+  CENTELHAS_FIRST_CLEAR,
+  CENTELHAS_PER_NEW_STAR,
+  CENTELHAS_REPLAY_BONUS,
+  INITIAL_CENTELHAS,
+  MAX_STAGE_STARS,
+  STAR_TWO_MIN_LIVES,
+  clampStageStars,
+  computeVictoryStars,
+  doesStageHaveBoss,
+  resolveStageVictoryRewards,
+} from './rules/stageRewardsRules';
+
 

@@ -47,7 +47,7 @@ export const StudioSidebarList: React.FC<StudioSidebarListProps> = ({
           key={elem}
           type="button"
           onClick={() => onElementFilterChange(elem)}
-          className={`min-h-[38px] px-3 rounded-xl text-xs font-bold shrink-0 cursor-pointer transition-all border ${
+          className={`min-h-[44px] px-3 rounded-xl text-xs font-bold shrink-0 cursor-pointer transition-all border ${
             elementFilter === elem
               ? 'bg-[#5B3A92] text-[#F3E9D2] border-[#30204E]'
               : 'bg-[#F6F4EF] text-[#30204E] border-[#E5E0D5] hover:border-[#30204E]'

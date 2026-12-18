@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { X, Sparkles, Check, ArrowRight, Shield, Zap } from 'lucide-react';
 import { FieldCentelhaIcon, FieldStarIcon } from '../icons/FieldNotebookIcons';
+import { getCharacterDef } from '../../../game/rules';
 import { useCreatureFormPreview } from '../../../three/creatureThumbnailRenderer';
 import type { OwnedUnit } from '../../../types/game';
 
@@ -34,6 +35,12 @@ export const CampModal: React.FC<CampModalProps> = ({
 
   const cipoalhoPreviewSrc = useCreatureFormPreview('cipoalho', activeForms['cipoalho'] || 1);
   const lamparimPreviewSrc = useCreatureFormPreview('lamparim', activeForms['lamparim'] || 1);
+  const cipoalhoForm1Src = useCreatureFormPreview('cipoalho', 1);
+  const lamparimForm1Src = useCreatureFormPreview('lamparim', 1);
+  const cipoalhoForm2Src = useCreatureFormPreview('cipoalho', 2);
+  const lamparimForm2Src = useCreatureFormPreview('lamparim', 2);
+  const cipoalhoForm3Src = useCreatureFormPreview('cipoalho', 3);
+  const lamparimForm3Src = useCreatureFormPreview('lamparim', 3);
 
   if (!open) return null;
 
@@ -61,7 +68,7 @@ export const CampModal: React.FC<CampModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1A1830]/85 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center btd-safe-modal bg-[#1A1830]/85 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label="Acampamento de Bibitopia"
@@ -75,7 +82,7 @@ export const CampModal: React.FC<CampModalProps> = ({
             </span>
             <div>
               <div className="font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#5B3A92]">
-                ACAMPAMENTO DE ALTALUZ · PILOTO CIPOALHO
+                ACAMPAMENTO DE BIBITOPIA · PILOTO CIPOALHO
               </div>
               <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#30204E]">
                 Acampamento e Evolução de Poderes
@@ -99,7 +106,7 @@ export const CampModal: React.FC<CampModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Fechar acampamento"
-              className="w-10 h-10 rounded-xl bg-[#30204E] text-[#F3E9D2] hover:bg-[#5B3A92] border-2 border-[#30204E] flex items-center justify-center cursor-pointer transition-colors"
+              className="min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl bg-[#30204E] text-[#F3E9D2] hover:bg-[#5B3A92] border-2 border-[#30204E] flex items-center justify-center cursor-pointer transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -206,7 +213,9 @@ export const CampModal: React.FC<CampModalProps> = ({
                       key={u.instanceId}
                       className="px-3 py-1.5 rounded-xl bg-[#FFFFFF] border-2 border-[#30204E] text-xs font-mono flex items-center gap-2"
                     >
-                      <span className="font-bold text-[#30204E] capitalize">{u.characterId}</span>
+                      <span className="font-bold text-[#30204E]">
+                        {getCharacterDef(u.characterId).name}
+                      </span>
                       <span className="text-[#5B3A92]">{u.starLevel}★</span>
                       {u.capturedFromWave && (
                         <span className="text-[10px] text-[#5E5370]">(Onda {u.capturedFromWave})</span>
@@ -249,10 +258,10 @@ export const CampModal: React.FC<CampModalProps> = ({
                     <img
                       src={
                         selectedCharacterId === 'lamparim'
-                          ? (useCreatureFormPreview('lamparim', 1) ?? undefined)
-                          : (useCreatureFormPreview('cipoalho', 1) ?? undefined)
+                          ? (lamparimForm1Src ?? undefined)
+                          : (cipoalhoForm1Src ?? undefined)
                       }
-                      alt="Form 1★"
+                      alt="Forma 1★"
                       className="w-full h-full object-cover"
                       onError={(e) => {
                         (e.currentTarget as HTMLElement).style.display = 'none';
@@ -287,7 +296,7 @@ export const CampModal: React.FC<CampModalProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectForm(selectedCharacterId, 1)}
-                      className="px-3 py-1.5 rounded-xl bg-[#30204E] hover:bg-[#5B3A92] text-[#F3E9D2] font-display font-bold text-xs cursor-pointer border-2 border-[#30204E]"
+                      className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[#30204E] hover:bg-[#5B3A92] text-[#F3E9D2] font-display font-bold text-xs cursor-pointer border-2 border-[#30204E]"
                     >
                       Selecionar (Grátis)
                     </button>
@@ -310,10 +319,10 @@ export const CampModal: React.FC<CampModalProps> = ({
                     <img
                       src={
                         selectedCharacterId === 'lamparim'
-                          ? (useCreatureFormPreview('lamparim', 2) ?? undefined)
-                          : (useCreatureFormPreview('cipoalho', 2) ?? undefined)
+                          ? (lamparimForm2Src ?? undefined)
+                          : (cipoalhoForm2Src ?? undefined)
                       }
-                      alt="Form 2★"
+                      alt="Forma 2★"
                       className="w-full h-full object-cover"
                       onError={(e) => {
                         (e.currentTarget as HTMLElement).style.display = 'none';
@@ -350,7 +359,7 @@ export const CampModal: React.FC<CampModalProps> = ({
                         <button
                           type="button"
                           onClick={() => onSelectForm(selectedCharacterId, 2)}
-                          className="px-3 py-1.5 rounded-xl bg-[#30204E] hover:bg-[#5B3A92] text-[#F3E9D2] font-display font-bold text-xs cursor-pointer border-2 border-[#30204E]"
+                          className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[#30204E] hover:bg-[#5B3A92] text-[#F3E9D2] font-display font-bold text-xs cursor-pointer border-2 border-[#30204E]"
                         >
                           Selecionar (Grátis)
                         </button>
@@ -365,7 +374,7 @@ export const CampModal: React.FC<CampModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleAttemptUnlock(selectedCharacterId, 2, 400)}
-                        className={`px-3 py-1.5 rounded-xl font-display font-bold text-xs cursor-pointer border-2 border-[#30204E] ${
+                        className={`min-h-[44px] px-3 py-1.5 rounded-xl font-display font-bold text-xs cursor-pointer border-2 border-[#30204E] ${
                           centelhas >= 400
                             ? 'bg-[#5B3A92] hover:bg-[#30204E] text-[#F3E9D2]'
                             : 'bg-[#C81E4A]/20 text-[#C81E4A] cursor-not-allowed'
@@ -389,6 +398,20 @@ export const CampModal: React.FC<CampModalProps> = ({
                 }`}
               >
                 <div className="space-y-3">
+                  <div className="w-full h-24 rounded-xl bg-[#FAF2E3] border-2 border-[#30204E] overflow-hidden flex items-center justify-center mb-2">
+                    <img
+                      src={
+                        selectedCharacterId === 'lamparim'
+                          ? (lamparimForm3Src ?? undefined)
+                          : (cipoalhoForm3Src ?? undefined)
+                      }
+                      alt="Forma 3★"
+                      className="w-full h-full object-cover"
+                      onError={(e) => {
+                        (e.currentTarget as HTMLElement).style.display = 'none';
+                      }}
+                    />
+                  </div>
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-[#30204E] text-[#F3E9D2]">
                       3★ ÁPICE
@@ -419,7 +442,7 @@ export const CampModal: React.FC<CampModalProps> = ({
                         <button
                           type="button"
                           onClick={() => onSelectForm(selectedCharacterId, 3)}
-                          className="px-3 py-1.5 rounded-xl bg-[#30204E] hover:bg-[#5B3A92] text-[#F3E9D2] font-display font-bold text-xs cursor-pointer border-2 border-[#30204E]"
+                          className="min-h-[44px] px-3 py-1.5 rounded-xl bg-[#30204E] hover:bg-[#5B3A92] text-[#F3E9D2] font-display font-bold text-xs cursor-pointer border-2 border-[#30204E]"
                         >
                           Selecionar (Grátis)
                         </button>
@@ -434,7 +457,7 @@ export const CampModal: React.FC<CampModalProps> = ({
                       <button
                         type="button"
                         onClick={() => handleAttemptUnlock(selectedCharacterId, 3, 1200)}
-                        className={`px-3 py-1.5 rounded-xl font-display font-bold text-xs cursor-pointer border-2 border-[#30204E] ${
+                        className={`min-h-[44px] px-3 py-1.5 rounded-xl font-display font-bold text-xs cursor-pointer border-2 border-[#30204E] ${
                           centelhas >= 1200
                             ? 'bg-[#5B3A92] hover:bg-[#30204E] text-[#F3E9D2]'
                             : 'bg-[#C81E4A]/20 text-[#C81E4A] cursor-not-allowed'

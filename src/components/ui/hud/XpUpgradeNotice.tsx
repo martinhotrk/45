@@ -60,7 +60,7 @@ export const XpUpgradeNotice: React.FC<XpUpgradeNoticeProps> = ({
           type="button"
           onClick={() => onEvolveUnitByXp(primary.instanceId)}
           aria-label={`Evoluir ${def.name} para ${nextStar} estrelas com XP`}
-          className="min-h-[38px] px-2.5 rounded-xl bg-[#E8A317] hover:bg-[#F2B93B] text-[#30204E] font-display font-bold text-xs flex items-center gap-1 cursor-pointer border-2 border-[#F3E9D2] shadow-[1px_2px_0_#201336]"
+          className="min-h-[44px] px-3 rounded-xl bg-[#E8A317] hover:bg-[#F2B93B] text-[#30204E] font-display font-bold text-xs flex items-center gap-1 cursor-pointer border-2 border-[#F3E9D2] shadow-[1px_2px_0_#201336]"
         >
           <FieldPromoteIcon className="w-3.5 h-3.5 shrink-0" />
           <span>Evoluir</span>
@@ -70,7 +70,7 @@ export const XpUpgradeNotice: React.FC<XpUpgradeNoticeProps> = ({
           type="button"
           onClick={() => onDeferXpUpgrade(primary.instanceId, primary.starLevel)}
           aria-label={`Adiar evolução de ${def.name}`}
-          className="min-h-[38px] px-2.5 rounded-xl bg-[#30204E] hover:bg-[#5B3A92]/60 text-[#F3E9D2] font-display font-bold text-xs cursor-pointer border border-[#5B3A92]"
+          className="min-h-[44px] px-3 rounded-xl bg-[#30204E] hover:bg-[#5B3A92]/60 text-[#F3E9D2] font-display font-bold text-xs cursor-pointer border border-[#5B3A92]"
         >
           Adiar
         </button>

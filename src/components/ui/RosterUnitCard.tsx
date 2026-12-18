@@ -1,6 +1,7 @@
 import React from 'react';
 import { Check, CopyPlus, Plus } from 'lucide-react';
 import {
+  FieldCoinIcon,
   FieldPromoteIcon,
   FieldStarIcon,
   FieldStudioModelIcon,
@@ -178,8 +179,9 @@ export const RosterUnitCard: React.FC<RosterUnitCardProps> = ({
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex items-center gap-1.5 flex-wrap">
               <CreatureTypeBadge typeLabel={def.elementLabel} />
-              <span className="font-mono text-[11px] font-bold text-[#5B3A92]">
-                {def.cost}₽
+              <span className="font-mono-num text-[11px] font-bold text-[#5B3A92] inline-flex items-center gap-1">
+                <FieldCoinIcon className="w-3.5 h-3.5 shrink-0" />
+                <span>{def.cost}</span>
               </span>
             </div>
             <div className="text-[11px] font-bold flex items-center gap-1 flex-wrap">
@@ -196,7 +198,7 @@ export const RosterUnitCard: React.FC<RosterUnitCardProps> = ({
                 <span>XP: {unit.xp}/{unit.xpToNext}</span>
                 {xpUpgradeReady && (
                   <span className="px-1.5 py-0.5 rounded bg-[#E8A317] text-[#30204E] font-bold">
-                    Pronto!
+                    Evolução XP!
                   </span>
                 )}
               </div>
@@ -311,36 +313,24 @@ export const RosterUnitCard: React.FC<RosterUnitCardProps> = ({
             </span>
           </button>
         ) : isSpecialCategory ? (
-          <>
-            <button
-              type="button"
-              disabled={!specialEligibility.allowed}
-              title={!specialEligibility.allowed ? specialEligibility.reason : undefined}
-              onClick={() => onToggleSpecialTeamMember(unit.instanceId)}
-              className={`flex-1 min-h-[44px] px-2.5 rounded-xl text-xs font-display font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors border-2 border-[#30204E] ${
-                specialEligibility.allowed
-                  ? 'bg-[#0F766E] hover:bg-[#115E59] text-white'
-                  : 'bg-[#E5E0D5] text-[#5E5370] cursor-not-allowed'
-              }`}
-            >
-              <FieldStarIcon className="w-3.5 h-3.5 shrink-0" />
-              <span>Especial</span>
-            </button>
-            <button
-              type="button"
-              disabled={!teamEligibility.allowed}
-              title={!teamEligibility.allowed ? teamEligibility.reason : undefined}
-              onClick={() => onToggleTeamMember(unit.instanceId)}
-              className={`min-h-[44px] px-2.5 rounded-xl text-xs font-display font-bold flex items-center justify-center gap-1 cursor-pointer transition-colors border-2 border-[#30204E] ${
-                teamEligibility.allowed
-                  ? 'bg-[#5B3A92] hover:bg-[#30204E] text-[#F3E9D2]'
-                  : 'bg-[#E5E0D5] text-[#5E5370] cursor-not-allowed'
-              }`}
-            >
-              <Plus className="w-3.5 h-3.5 shrink-0" />
-              <span>Time</span>
-            </button>
-          </>
+          <button
+            type="button"
+            disabled={!specialEligibility.allowed}
+            title={!specialEligibility.allowed ? specialEligibility.reason : undefined}
+            onClick={() => onToggleSpecialTeamMember(unit.instanceId)}
+            className={`flex-1 min-h-[44px] px-3 rounded-xl text-xs font-display font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-colors border-2 border-[#30204E] ${
+              specialEligibility.allowed
+                ? 'bg-[#0F766E] hover:bg-[#115E59] text-white'
+                : 'bg-[#E5E0D5] text-[#5E5370] cursor-not-allowed'
+            }`}
+          >
+            <FieldStarIcon className="w-3.5 h-3.5 shrink-0" />
+            <span>
+              {specialEligibility.allowed
+                ? 'Escalar no Especial'
+                : 'Especial Cheio'}
+            </span>
+          </button>
         ) : (
           <button
             type="button"
@@ -367,7 +357,7 @@ export const RosterUnitCard: React.FC<RosterUnitCardProps> = ({
             onClick={() => onRecruitAllyCopy(def.id)}
             title={
               copyEligibility.allowed
-                ? `Adicionar 2ª cópia de ${def.name} ao Banco (paga ${def.cost}₽ ao posicionar)`
+                ? `Adicionar 2ª cópia de ${def.name} ao Banco (paga ${def.cost} Ouro ao posicionar)`
                 : copyEligibility.reason
             }
             className="min-h-[44px] px-2.5 rounded-xl bg-[#F3E9D2] hover:bg-[#FAF2E3] disabled:bg-[#E5E0D5] disabled:text-[#5E5370] text-[#30204E] text-xs font-display font-bold flex items-center gap-1 cursor-pointer disabled:cursor-not-allowed border-2 border-[#30204E]"
@@ -389,7 +379,7 @@ export const RosterUnitCard: React.FC<RosterUnitCardProps> = ({
               className="min-h-[44px] px-3 rounded-xl bg-[#E8A317] hover:bg-[#F2B93B] text-[#30204E] text-xs font-display font-bold flex items-center gap-1 cursor-pointer border-2 border-[#30204E]"
             >
               <FieldPromoteIcon className="w-4 h-4" />
-              <span>Evoluir {unit.starLevel + 1}★ (XP · 0₽)</span>
+              <span>Evoluir {unit.starLevel + 1}★ (XP · 0 Ouro)</span>
             </button>
           ) : (
             <button
@@ -399,7 +389,8 @@ export const RosterUnitCard: React.FC<RosterUnitCardProps> = ({
               className="min-h-[44px] px-3 rounded-xl bg-[#E8A317] hover:bg-[#F2B93B] disabled:bg-[#E5E0D5] disabled:text-[#5E5370] text-[#30204E] text-xs font-display font-bold flex items-center gap-1 cursor-pointer border-2 border-[#30204E]"
             >
               <FieldPromoteIcon className="w-4 h-4" />
-              <span className="font-mono-num">{promoteCost}₽</span>
+              <FieldCoinIcon className="w-3.5 h-3.5 shrink-0" />
+              <span className="font-mono-num">{promoteCost}</span>
             </button>
           )
         )}

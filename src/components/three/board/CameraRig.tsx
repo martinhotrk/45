@@ -9,6 +9,9 @@ import {
   CAMERA_CONTEXT_SUPPRESS_MS,
   CAMERA_DRAG_THRESHOLD_PX,
   CAMERA_FOCUS_LERP_SPEED,
+  CAMERA_KEYBOARD_FAST_MULTIPLIER,
+  CAMERA_KEYBOARD_PAN_SPEED,
+  CAMERA_KEYBOARD_ZOOM_SPEED,
   CAMERA_MAX_DISTANCE,
   CAMERA_MIN_DISTANCE,
   CAMERA_TAP_SUPPRESS_MS,
@@ -17,6 +20,8 @@ import {
   computeCursorTargetedWheelZoomPose,
   computeFitPose,
   computeFocusPoseForPoint,
+  computeKeyboardPanPose,
+  computeKeyboardZoomPose,
   computeRightDragZoomPose,
   intersectRayWithGroundPlane,
   type CameraVec3,
@@ -88,6 +93,7 @@ export const CameraRig: React.FC<CameraRigProps> = ({
   const tapSuppressTimerRef = useRef<number | null>(null);
   const activePointerIdsRef = useRef<Set<number>>(new Set());
   const multiTouchActiveRef = useRef(false);
+  const keysDownRef = useRef<Set<string>>(new Set());
   const raycasterRef = useRef(new THREE.Raycaster());
   const ndcVecRef = useRef(new THREE.Vector2());
 
@@ -282,12 +288,83 @@ export const CameraRig: React.FC<CameraRigProps> = ({
       }
     };
 
+    const isInputElement = (el: EventTarget | null): boolean => {
+      if (!(el instanceof HTMLElement)) return false;
+      const tag = el.tagName.toLowerCase();
+      return (
+        tag === 'input' ||
+        tag === 'textarea' ||
+        tag === 'select' ||
+        el.isContentEditable
+      );
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (isInputElement(e.target)) return;
+
+      if (
+        (e.code === 'KeyR' && !e.ctrlKey && !e.metaKey && !e.altKey) ||
+        e.code === 'Home'
+      ) {
+        e.preventDefault();
+        cancelFocusAnim();
+        const rect = canvasDom.getBoundingClientRect();
+        const aspect =
+          rect.width > 0 && rect.height > 0
+            ? rect.width / rect.height
+            : window.innerWidth / Math.max(1, window.innerHeight);
+        const pose = computeFitPose(stage.bounds, aspect);
+        camera.position.set(...pose.position);
+        if (controlsRef.current) {
+          controlsRef.current.target.set(...pose.target);
+          controlsRef.current.update();
+        }
+        if (isSoftwareGl) invalidate();
+        return;
+      }
+
+      if (
+        e.code === 'KeyW' ||
+        e.code === 'KeyA' ||
+        e.code === 'KeyS' ||
+        e.code === 'KeyD' ||
+        e.code === 'ArrowUp' ||
+        e.code === 'ArrowDown' ||
+        e.code === 'ArrowLeft' ||
+        e.code === 'ArrowRight' ||
+        e.code === 'KeyQ' ||
+        e.code === 'KeyE' ||
+        e.code === 'Equal' ||
+        e.code === 'Minus' ||
+        e.code === 'NumpadAdd' ||
+        e.code === 'NumpadSubtract' ||
+        e.code === 'PageUp' ||
+        e.code === 'PageDown' ||
+        e.code === 'ShiftLeft' ||
+        e.code === 'ShiftRight'
+      ) {
+        cancelFocusAnim();
+        keysDownRef.current.add(e.code);
+      }
+    };
+
+    const handleKeyUp = (e: KeyboardEvent) => {
+      keysDownRef.current.delete(e.code);
+    };
+
+    const handleWindowBlur = () => {
+      keysDownRef.current.clear();
+    };
+
     eventRoot.addEventListener('pointerdown', handlePointerDown, { capture: true });
     window.addEventListener('pointermove', handlePointerMove);
     window.addEventListener('pointerup', handlePointerEnd);
     window.addEventListener('pointercancel', handlePointerEnd);
     eventRoot.addEventListener('wheel', handleWheel, { passive: false, capture: true });
     eventRoot.addEventListener('contextmenu', handleContextMenu, { capture: true });
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('keyup', handleKeyUp);
+    window.addEventListener('blur', handleWindowBlur);
 
     return () => {
       eventRoot.removeEventListener('pointerdown', handlePointerDown, { capture: true });
@@ -296,6 +373,10 @@ export const CameraRig: React.FC<CameraRigProps> = ({
       window.removeEventListener('pointercancel', handlePointerEnd);
       eventRoot.removeEventListener('wheel', handleWheel, { capture: true });
       eventRoot.removeEventListener('contextmenu', handleContextMenu, { capture: true });
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('keyup', handleKeyUp);
+      window.removeEventListener('blur', handleWindowBlur);
+      keysDownRef.current.clear();
       activePointerIdsRef.current.clear();
       rightDragRef.current = null;
       if (rightDragTimerRef.current !== null) {
@@ -425,6 +506,91 @@ export const CameraRig: React.FC<CameraRigProps> = ({
       return;
     }
 
+    const keys = keysDownRef.current;
+    if (keys.size > 0) {
+      let moveX = 0;
+      let moveZ = 0;
+      let zoomDelta = 0;
+
+      if (keys.has('KeyA') || keys.has('ArrowLeft')) moveX -= 1;
+      if (keys.has('KeyD') || keys.has('ArrowRight')) moveX += 1;
+      if (keys.has('KeyW') || keys.has('ArrowUp')) moveZ += 1;
+      if (keys.has('KeyS') || keys.has('ArrowDown')) moveZ -= 1;
+
+      if (
+        keys.has('KeyE') ||
+        keys.has('Equal') ||
+        keys.has('NumpadAdd') ||
+        keys.has('PageUp')
+      ) {
+        zoomDelta -= 1;
+      }
+      if (
+        keys.has('KeyQ') ||
+        keys.has('Minus') ||
+        keys.has('NumpadSubtract') ||
+        keys.has('PageDown')
+      ) {
+        zoomDelta += 1;
+      }
+
+      if (moveX !== 0 || moveZ !== 0 || zoomDelta !== 0) {
+        focusAnimRef.current = null;
+        const isFast = keys.has('ShiftLeft') || keys.has('ShiftRight');
+        const dt = Math.min(delta, 0.05);
+
+        let curPos: CameraVec3 = {
+          x: state.camera.position.x,
+          y: state.camera.position.y,
+          z: state.camera.position.z,
+        };
+        let curTarget: CameraVec3 = {
+          x: controls.target.x,
+          y: controls.target.y,
+          z: controls.target.z,
+        };
+
+        if (moveX !== 0 || moveZ !== 0) {
+          const panSpeed =
+            CAMERA_KEYBOARD_PAN_SPEED *
+            (isFast ? CAMERA_KEYBOARD_FAST_MULTIPLIER : 1);
+          const panned = computeKeyboardPanPose({
+            position: curPos,
+            target: curTarget,
+            moveX,
+            moveZ,
+            bounds: STAGES[stageId].bounds,
+            speed: panSpeed,
+            dt,
+          });
+          curPos = panned.position;
+          curTarget = panned.target;
+        }
+
+        if (zoomDelta !== 0) {
+          const zoomSpeed =
+            CAMERA_KEYBOARD_ZOOM_SPEED *
+            (isFast ? CAMERA_KEYBOARD_FAST_MULTIPLIER : 1);
+          const zoomed = computeKeyboardZoomPose({
+            position: curPos,
+            target: curTarget,
+            zoomDelta,
+            speed: zoomSpeed,
+            dt,
+            minDist: CAMERA_MIN_DISTANCE,
+            maxDist: CAMERA_MAX_DISTANCE,
+          });
+          curPos = zoomed.position;
+          curTarget = zoomed.target;
+        }
+
+        state.camera.position.set(curPos.x, curPos.y, curPos.z);
+        controls.target.set(curTarget.x, curTarget.y, curTarget.z);
+        controls.update();
+        if (isSoftwareGl) invalidate();
+      }
+    }
+
     if (!isSoftwareGl) {
       controls.update();
     }
@@ -467,8 +633,8 @@ export const CameraRig: React.FC<CameraRigProps> = ({
       dampingFactor={0.08}
       minDistance={CAMERA_MIN_DISTANCE}
       maxDistance={CAMERA_MAX_DISTANCE}
-      minPolarAngle={Math.PI * 0.16}
-      maxPolarAngle={Math.PI * 0.39}
+      minPolarAngle={Math.PI * 0.05}
+      maxPolarAngle={Math.PI * 0.47}
       mouseButtons={MOUSE_BUTTONS}
       touches={TOUCH_CONTROLS}
       target={DEFAULT_TARGET}

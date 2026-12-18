@@ -40,7 +40,7 @@ export const COFRELO_PASSIVE_TRAIT: PassiveTraitConfig = {
   kind: 'fundo_reserva',
   name: 'Fundo de Reserva',
   description:
-    'Se estiver ativo e lúcido ao final da onda, rende 6% do ouro poupado (máx. 8/12/16 ₽ por estrela). Concede +4 ₽ ao capturar criaturas.',
+    'Se estiver ativo e lúcido ao final da onda, rende 6% do ouro poupado (máx. 8/12/16 Ouro por estrela). Concede +4 Ouro ao capturar criaturas.',
   passiveRange: COFRELO_RANGE,
   cooldownSeconds: 0,
 };

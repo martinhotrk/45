@@ -43,7 +43,7 @@ export const SynergiesModal: React.FC<SynergiesModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1A1830]/85 select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center btd-safe-modal bg-[#1A1830]/85 select-none"
       role="dialog"
       aria-modal="true"
       aria-label="Rotas de Sinergias"

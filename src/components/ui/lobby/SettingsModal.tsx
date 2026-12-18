@@ -53,7 +53,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#1A1830]/85 select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center btd-safe-modal bg-[#1A1830]/85 select-none"
       role="dialog"
       aria-modal="true"
       aria-label="Configurações do Caderno de Campo"
@@ -98,7 +98,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               )}
               <span>
                 <span className="font-display font-bold text-sm text-[#30204E] block">
-                  Efeitos Sonoros (Web Audio)
+                  Efeitos Sonoros
                 </span>
                 <span className="text-xs text-[#5E5370] block">
                   Sons procedurais de interface e combate
@@ -210,7 +210,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               {ownedInstanceCount} unidades na coleção.
             </p>
             <p className="font-mono-num text-[11px] opacity-80">
-              Perfil gráfico: {isSoftwareGl ? 'Modo compatível (sob demanda)' : 'Aceleração 3D ativa'}
+              Perfil gráfico: {isSoftwareGl ? 'Modo leve (economia gráfica)' : 'Padrão 3D'}
             </p>
           </div>
         </div>

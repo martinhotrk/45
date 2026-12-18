@@ -351,7 +351,7 @@ test('Pactário (Selo de Anulação) disables contracts, charges 3 energy, shatt
   assert.ok(sim.powerVfx.some((v) => v.kind === 'selo_anulacao'));
 });
 
-test('evolvedPowerId persists across save/load migration roundtrip', () => {
+test('evolvedPowerId is omitted in save/load roundtrip as power evolutions are run-temporary', () => {
   const saved = makeUnit('u-save', 'lamparim', EVOLVED_POWER_IDS.LAMPARIM, 2);
   persistProgressSave({
     maxUnlockedIndex: 4,
@@ -375,5 +375,5 @@ test('evolvedPowerId persists across save/load migration roundtrip', () => {
     }),
     null,
   );
-  assert.strictEqual(migrated?.savedCollection?.ownedUnits[0]?.evolvedPowerId, EVOLVED_POWER_IDS.LAMPARIM);
+  assert.strictEqual(migrated?.savedCollection?.ownedUnits[0]?.evolvedPowerId, undefined);
 });

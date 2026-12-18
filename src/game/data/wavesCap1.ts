@@ -136,7 +136,7 @@ export const WAVES_CAP1: Record<number, WaveDef[]> = {
       recommendedClass: 'Ataque em Área',
       recommendedFaction: 'Fera',
       threatNote:
-        'Clímax da fase 3! Concentre poder de área e celebre o resgate de Dobrim.',
+        'Clímax da Fase 3! Concentre poder em área para concluir a fase e resgatar Dobrim.',
     },
   ],
   4: [
@@ -206,7 +206,7 @@ export const WAVES_CAP1: Record<number, WaveDef[]> = {
       recommendedClass: 'Atirador',
       recommendedFaction: 'Combate',
       threatNote:
-        'Pactário disponível! Ative o contrato Equipe de Pé para obter ouro extra.',
+        'Pactário disponível! Abra o Contrato na barra superior para apostar Ouro e buscar bônus por onda.',
     },
     {
       waveNumber: 2,
@@ -710,10 +710,10 @@ export const WAVES_CAP1: Record<number, WaveDef[]> = {
       waveNumber: 8,
       title: 'Clímax: Bordão Líder!',
       groups: [
-        { kind: 'boss', count: 1, interval: 2.5 },
-        { kind: 'armored', count: 4, interval: 1.4 },
-        { kind: 'wisp', count: 6, interval: 0.8 },
         { kind: 'scout', count: 6, interval: 0.75 },
+        { kind: 'wisp', count: 6, interval: 0.8 },
+        { kind: 'armored', count: 4, interval: 1.4 },
+        { kind: 'boss', count: 1, interval: 2.5 },
       ],
       recommendedClass: 'Caçador de Pesados',
       recommendedFaction: 'Combate',

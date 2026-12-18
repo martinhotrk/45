@@ -199,10 +199,10 @@ export const GlbStudioView: React.FC<GlbStudioViewProps> = ({
 
   const handleLoadSampleCreature = async () => {
     setErrorMsg(null);
-    setLoadingMsg('Gerando cipoalho_altaluz.glb...');
+    setLoadingMsg('Gerando cipoalho_bibitopia.glb...');
     try {
       const buffer = await generateSampleCreatureGlb();
-      await handleArrayBuffer(buffer, 'cipoalho_altaluz.glb');
+      await handleArrayBuffer(buffer, 'cipoalho_bibitopia.glb');
     } catch {
       setErrorMsg('Não foi possível gerar o modelo de exemplo.');
       setLoadingMsg(null);
@@ -216,7 +216,7 @@ export const GlbStudioView: React.FC<GlbStudioViewProps> = ({
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'cipoalho_altaluz.glb';
+      a.download = 'cipoalho_bibitopia.glb';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -238,7 +238,7 @@ export const GlbStudioView: React.FC<GlbStudioViewProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-35 pt-[max(0.75rem,env(safe-area-inset-top,0px))] pb-[max(1rem,env(safe-area-inset-bottom,0px))] pl-[max(0.75rem,env(safe-area-inset-left,0px))] pr-[max(0.75rem,env(safe-area-inset-right,0px))] sm:p-5 md:p-6 flex flex-col bg-[#F6F4EF] text-[#30204E] overflow-y-auto overscroll-contain">
+    <div className="fixed inset-0 z-35 btd-safe-screen flex flex-col bg-[#F6F4EF] text-[#30204E] overflow-y-auto overscroll-contain">
       <header className="max-w-[1440px] mx-auto w-full flex flex-wrap items-center justify-between gap-3 pb-3 border-b-2 border-[#E5E0D5] shrink-0">
         <div className="flex items-center gap-2.5 sm:gap-3">
           <button
@@ -255,7 +255,7 @@ export const GlbStudioView: React.FC<GlbStudioViewProps> = ({
               Estúdio .GLB
             </h1>
             <p className="font-mono text-[11px] text-[#5E5370]">
-              FERRAMENTA DEV · MODELOS 3D ({CHARACTER_ROSTER.length} CRIATURAS)
+              OFICINA 3D · MODELOS E ANIMAÇÕES ({CHARACTER_ROSTER.length} CRIATURAS)
             </p>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import React from 'react';
-import { AlertTriangle, Box, CheckCircle2, Play } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Play } from 'lucide-react';
+import { FieldStudioModelIcon } from '../icons/FieldNotebookIcons';
 import type {
   AnimationClipName,
   GlbCustomAsset,
@@ -32,7 +33,7 @@ export const StudioAnimationInspector: React.FC<
     <div className="border-2 border-[#30204E] rounded-2xl p-4 space-y-2 bg-[#FFFFFF] shadow-[3px_4px_0_#30204E] text-[#30204E]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-display font-bold text-base text-[#30204E] flex items-center gap-2">
-          <Box className="w-4 h-4 text-[#5B3A92] shrink-0" />
+          <FieldStudioModelIcon className="w-4 h-4 text-[#5B3A92] shrink-0" />
           <span>Hierarquia &amp; SpawnPoint</span>
         </h3>
         {assignedAsset ? (
@@ -124,7 +125,7 @@ export const StudioAnimationInspector: React.FC<
                     onClick={() =>
                       onTriggerClipPlay(clip.name, clip.mappedRole)
                     }
-                    className="min-h-[40px] px-3.5 rounded-xl bg-[#5B3A92] hover:bg-[#30204E] text-[#F3E9D2] border-2 border-[#30204E] font-display text-xs flex items-center gap-1.5 shrink-0 cursor-pointer"
+                    className="min-h-[44px] px-3.5 rounded-xl bg-[#5B3A92] hover:bg-[#30204E] text-[#F3E9D2] border-2 border-[#30204E] font-display text-xs flex items-center gap-1.5 shrink-0 cursor-pointer"
                   >
                     <Play className="w-3.5 h-3.5 fill-current" />
                     <span>Tocar</span>
@@ -160,7 +161,7 @@ export const StudioAnimationInspector: React.FC<
                 <button
                   type="button"
                   onClick={() => onTriggerClipPlay(clipName, clipName)}
-                  className="min-h-[40px] px-3.5 rounded-xl bg-[#5B3A92] hover:bg-[#30204E] text-[#F3E9D2] border-2 border-[#30204E] font-display text-xs flex items-center gap-1.5 shrink-0 cursor-pointer"
+                  className="min-h-[44px] px-3.5 rounded-xl bg-[#5B3A92] hover:bg-[#30204E] text-[#F3E9D2] border-2 border-[#30204E] font-display text-xs flex items-center gap-1.5 shrink-0 cursor-pointer"
                 >
                   <Play className="w-3.5 h-3.5 fill-current" />
                   <span>Tocar</span>

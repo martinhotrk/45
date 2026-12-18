@@ -222,6 +222,7 @@ export function App() {
           onRemoveTower={ctrl.handleRemoveTower}
           onFocusTower={ctrl.handleFocusTower}
           onClearSlotSelection={() => ctrl.setSelectedSlotId(null)}
+          onResetCamera={() => ctrl.setCameraPresetNonce((n) => n + 1)}
         />
       )}
 
@@ -297,6 +298,8 @@ export function App() {
             leakedCount={ctrl.leakedCount}
             capturedCount={ctrl.capturedCount}
             lastContractResult={ctrl.lastContractResult}
+            victoryReward={ctrl.lastVictoryReward}
+            centelhasBalance={ctrl.centelhas}
             muted={ctrl.muted}
             mentorEnabled={ctrl.mentorEnabled}
             onToggleMute={ctrl.handleToggleMute}

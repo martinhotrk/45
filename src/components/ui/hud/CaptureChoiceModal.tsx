@@ -71,7 +71,7 @@ export const CaptureChoiceModal: React.FC<CaptureChoiceModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={`Captura repetida de ${def.name}`}
-      className="fixed inset-0 z-40 flex items-center justify-center bg-[#201336]/80 p-3 sm:p-5"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-[#201336]/80 btd-safe-modal"
     >
       <div className="w-full max-w-md rounded-2xl border-2 border-[#30204E] bg-[#F3E9D2] text-[#30204E] shadow-[4px_6px_0_#201336] p-4 sm:p-5 space-y-4">
         <div className="flex items-center gap-3 border-b-2 border-[#30204E]/15 pb-3">
@@ -145,7 +145,7 @@ export const CaptureChoiceModal: React.FC<CaptureChoiceModalProps> = ({
               2. Fortalecer cópia existente
             </span>
             <span className="font-mono-num text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#E8A317]/25 border border-[#30204E] text-[#30204E]">
-              +{DUPLICATE_CAPTURE_XP} XP · +{DUPLICATE_CAPTURE_GOLD}₽
+              +{DUPLICATE_CAPTURE_XP} XP · +{DUPLICATE_CAPTURE_GOLD} Ouro
             </span>
           </div>
 
@@ -205,8 +205,8 @@ export const CaptureChoiceModal: React.FC<CaptureChoiceModalProps> = ({
           >
             <FieldPromoteIcon className="w-4 h-4 shrink-0" />
             <span>
-              Fortalecer (+{DUPLICATE_CAPTURE_XP} XP e +{DUPLICATE_CAPTURE_GOLD}
-              ₽)
+              Fortalecer (+{DUPLICATE_CAPTURE_XP} XP e +{DUPLICATE_CAPTURE_GOLD}{' '}
+              Ouro)
             </span>
           </button>
         </div>

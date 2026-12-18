@@ -23,13 +23,13 @@ export const BuildableSpotsOverlay: React.FC<BuildableSpotsOverlayProps> = ({
   spotY,
   placedTowers,
   ignoreSlotId,
-  color = '#4ade80',
+  color = '#E8A317',
 }) => {
   const { invalidate } = useThree();
   const meshRef = useRef<THREE.InstancedMesh>(null);
 
   const ringGeo = useMemo(() => {
-    const geo = new THREE.RingGeometry(0.4, 0.49, 28);
+    const geo = new THREE.RingGeometry(0.38, 0.46, 32);
     geo.rotateX(-Math.PI / 2);
     return geo;
   }, []);
@@ -37,9 +37,9 @@ export const BuildableSpotsOverlay: React.FC<BuildableSpotsOverlayProps> = ({
   const ringMat = useMemo(
     () =>
       new THREE.MeshBasicMaterial({
-        color: '#4ade80',
+        color: '#E8A317',
         transparent: true,
-        opacity: 0.48,
+        opacity: 0.32,
         depthWrite: false,
         side: THREE.DoubleSide,
       }),

@@ -13,9 +13,14 @@ import {
 import {
   FieldCentelhaIcon,
   FieldDefeatSealIcon,
+  FieldStarIcon,
   FieldVictorySealIcon,
 } from './icons/FieldNotebookIcons';
-import type { ContractResolutionResult, GameStatus } from '../../types/game';
+import type {
+  ContractResolutionResult,
+  GameStatus,
+  StageVictoryRewardBreakdown,
+} from '../../types/game';
 
 interface GameModalsProps {
   status: GameStatus;
@@ -29,6 +34,8 @@ interface GameModalsProps {
   leakedCount: number;
   capturedCount: number;
   lastContractResult?: ContractResolutionResult | null;
+  victoryReward?: StageVictoryRewardBreakdown | null;
+  centelhasBalance?: number;
   muted: boolean;
   mentorEnabled: boolean;
   onToggleMute: () => void;
@@ -53,6 +60,8 @@ export const GameModals: React.FC<GameModalsProps> = ({
   leakedCount,
   capturedCount,
   lastContractResult,
+  victoryReward,
+  centelhasBalance,
   muted,
   mentorEnabled,
   onToggleMute,
@@ -211,6 +220,80 @@ export const GameModals: React.FC<GameModalsProps> = ({
                 </div>
               </div>
             </div>
+
+            {victoryReward && (
+              <div
+                data-testid="victory-centelhas-card"
+                className="rounded-2xl bg-[#FFFFFF] border-2 border-[#30204E] p-3 text-left space-y-2 shadow-[2px_3px_0_#30204E]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div
+                    className="flex items-center gap-1"
+                    aria-label={`${victoryReward.starsEarned} de 3 estrelas`}
+                  >
+                    {[1, 2, 3].map((starIdx) => (
+                      <FieldStarIcon
+                        key={starIdx}
+                        className={`w-4 h-4 ${
+                          starIdx <= victoryReward.starsEarned
+                            ? 'text-[#E8A317]'
+                            : 'text-[#D6CFC0]'
+                        }`}
+                      />
+                    ))}
+                    <span className="ml-1 font-mono text-[11px] font-bold text-[#30204E]">
+                      {victoryReward.starsEarned}/3★
+                    </span>
+                  </div>
+                  <div className="inline-flex items-center gap-1 font-mono-num text-sm font-extrabold text-[#9E6B09]">
+                    <FieldCentelhaIcon className="w-4 h-4 text-[#E8A317] shrink-0" />
+                    <span>+{victoryReward.totalCentelhasEarned} Centelhas</span>
+                  </div>
+                </div>
+
+                {victoryReward.totalCentelhasEarned > 0 ? (
+                  <ul className="space-y-0.5 text-[11px] font-sans text-[#5E5370]">
+                    {victoryReward.firstClearBonus > 0 && (
+                      <li className="flex items-center justify-between">
+                        <span>1ª vitória da fase</span>
+                        <span className="font-mono-num font-bold text-[#30204E]">
+                          +{victoryReward.firstClearBonus}
+                        </span>
+                      </li>
+                    )}
+                    {victoryReward.newStarsBonus > 0 && (
+                      <li className="flex items-center justify-between">
+                        <span>
+                          Estrelas novas ({victoryReward.newStarsCount}★)
+                        </span>
+                        <span className="font-mono-num font-bold text-[#30204E]">
+                          +{victoryReward.newStarsBonus}
+                        </span>
+                      </li>
+                    )}
+                    {victoryReward.bossFirstWinBonus > 0 && (
+                      <li className="flex items-center justify-between">
+                        <span>1ª vitória contra chefe</span>
+                        <span className="font-mono-num font-bold text-[#30204E]">
+                          +{victoryReward.bossFirstWinBonus}
+                        </span>
+                      </li>
+                    )}
+                  </ul>
+                ) : (
+                  <p className="text-[11px] font-sans text-[#5E5370]">
+                    Recompensas desta fase já foram resgatadas ao máximo (replay sem ganho extra).
+                  </p>
+                )}
+
+                <div className="pt-1 border-t border-[#E5E0D5] flex items-center justify-between text-[11px] font-mono">
+                  <span className="text-[#5E5370]">Saldo atual</span>
+                  <span className="font-bold text-[#30204E]">
+                    {centelhasBalance ?? victoryReward.nextBalance} Centelhas
+                  </span>
+                </div>
+              </div>
+            )}
 
             {lastContractResult && (
               <div

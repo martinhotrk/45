@@ -362,9 +362,15 @@ export const CreatureImage: React.FC<CreatureImageProps> = ({
     );
   }
 
+  const isArteKind = tipo === 'arte';
+
   return (
     <div
-      className={`relative shrink-0 inline-flex items-center justify-center ${className}`}
+      className={`relative shrink-0 inline-flex items-center justify-center overflow-hidden ${
+        isArteKind
+          ? 'bg-[radial-gradient(circle,rgba(243,233,210,0.45)_0%,transparent_72%)]'
+          : ''
+      } ${className}`}
       style={{ width: size, height: size }}
     >
       {!loaded && !isInlineDataUri && (
@@ -385,6 +391,8 @@ export const CreatureImage: React.FC<CreatureImageProps> = ({
         onLoad={() => setLoaded(true)}
         onError={() => setHasError(true)}
         className={`w-full h-full object-contain pointer-events-none select-none transition-opacity duration-150 ${
+          isArteKind ? 'scale-100 p-0.5' : 'scale-110'
+        } ${
           loaded || isInlineDataUri ? 'opacity-100' : 'opacity-0'
         } ${grayscale ? 'grayscale opacity-60' : ''}`}
       />
@@ -404,7 +412,7 @@ export const CreatureDisc: React.FC<{
     } ${className}`}
     style={{ width: size, height: size }}
   >
-    {/* Emblema geométrico de Altaluz (cristal dourado e base escura) */}
+    {/* Emblema geométrico de Bibitopia (cristal dourado e base roxa) */}
     <div
       className="absolute inset-x-0 top-0 h-1/2 bg-[#2B59C3]/15"
       aria-hidden="true"

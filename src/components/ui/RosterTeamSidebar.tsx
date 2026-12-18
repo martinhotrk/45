@@ -3,7 +3,7 @@ import { MAX_SPECIAL_TEAM_SLOTS, MAX_TEAM_SLOTS, UNIT_CATEGORY_META } from '../.
 import { CreatureDisc, CreatureImage } from '../../game/creatureArt';
 import { getCharacterDef, getUnitCategory } from '../../game/rules';
 import type { OwnedUnit, PlacedTower } from '../../types/game';
-import { FieldStarIcon } from './icons/FieldNotebookIcons';
+import { FieldCoinIcon, FieldStarIcon } from './icons/FieldNotebookIcons';
 
 interface RosterTeamSidebarProps {
   ownedUnits: OwnedUnit[];
@@ -78,7 +78,9 @@ export const RosterTeamSidebar: React.FC<RosterTeamSidebarProps> = ({
                     <FieldStarIcon key={i} className="w-2.5 h-2.5" />
                   ))}
                 </span>
-                <span>· {def.cost}₽</span>
+                <span className="inline-flex items-center gap-1">
+                  · <FieldCoinIcon className="w-3 h-3 shrink-0" /> {def.cost}
+                </span>
               </span>
               {isSpecialSlot && (
                 <span

@@ -90,7 +90,7 @@ export const ContractHudPanel: React.FC<ContractHudPanelProps> = ({
         </div>
       ) : !offer ? (
         <div className="rounded-xl bg-[#FFFFFF] border-2 border-[#30204E]/40 px-3 py-2 text-xs font-sans text-[#5E5370] leading-snug">
-          Nenhum contrato disponível no momento (ouro mínimo: 10₽).
+          Nenhum contrato disponível no momento (ouro mínimo: 10 Ouro).
         </div>
       ) : (
         <>
@@ -116,7 +116,7 @@ export const ContractHudPanel: React.FC<ContractHudPanelProps> = ({
                 Aposta
               </span>
               <span className="font-mono-num font-bold text-[#065F46]">
-                Prêmio {totalPayout}₽ (+{bonus}₽)
+                Prêmio {totalPayout} Ouro (+{bonus})
               </span>
             </div>
 
@@ -141,8 +141,8 @@ export const ContractHudPanel: React.FC<ContractHudPanelProps> = ({
                         : 'bg-[#FFFFFF] hover:bg-[#FAF2E3] text-[#30204E] border-[#30204E]/50'
                     }`}
                   >
-                    <FieldCoinIcon className="w-3 h-3 text-[#E8A317] shrink-0" />
-                    <span>{bet}₽</span>
+                    <FieldCoinIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span>{bet}</span>
                   </button>
                 );
               })}
@@ -156,7 +156,7 @@ export const ContractHudPanel: React.FC<ContractHudPanelProps> = ({
             className="w-full min-h-[44px] px-3 rounded-xl bg-[#5B3A92] hover:bg-[#30204E] disabled:opacity-50 text-[#F3E9D2] font-display font-bold text-sm flex items-center justify-center gap-1.5 cursor-pointer border-2 border-[#30204E] shadow-[2px_3px_0_#30204E] transition-colors"
           >
             <Check className="w-4 h-4 shrink-0" />
-            <span>Ativar contrato ({chosenBet}₽)</span>
+            <span>Ativar contrato ({chosenBet} Ouro)</span>
           </button>
         </>
       )}

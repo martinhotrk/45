@@ -334,7 +334,7 @@ export const SelectedTowerInspector: React.FC<SelectedTowerInspectorProps> = ({
               onClick={() => onFocusTower(selectedTower.slotId)}
               aria-label="Focar câmera no guardião (F)"
               title="Focar câmera no guardião (F)"
-              className="w-8 h-8 rounded-lg bg-[#30204E] hover:bg-[#5B3A92] text-[#E8A317] border border-[#5B3A92] flex items-center justify-center cursor-pointer transition-colors"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-[#30204E] hover:bg-[#5B3A92] text-[#E8A317] border border-[#5B3A92] flex items-center justify-center cursor-pointer transition-colors"
             >
               <LocateFixed className="w-4 h-4" />
             </button>
@@ -346,7 +346,7 @@ export const SelectedTowerInspector: React.FC<SelectedTowerInspectorProps> = ({
               onClearSlotSelection();
             }}
             aria-label="Fechar inspetor"
-            className="w-8 h-8 rounded-lg bg-[#30204E] hover:bg-[#5B3A92] text-[#F3E9D2] border border-[#5B3A92] flex items-center justify-center cursor-pointer transition-colors"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-[#30204E] hover:bg-[#5B3A92] text-[#F3E9D2] border border-[#5B3A92] flex items-center justify-center cursor-pointer transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -452,7 +452,7 @@ export const SelectedTowerInspector: React.FC<SelectedTowerInspectorProps> = ({
             </div>
           </div>
         )}
-
+      </div>
 
       {/* Special Power & Optional Evolution Selector */}
       <div className="rounded-xl bg-[#30204E]/80 border border-[#5B3A92] px-2.5 py-2 space-y-1.5 text-[11px]">
@@ -488,7 +488,7 @@ export const SelectedTowerInspector: React.FC<SelectedTowerInspectorProps> = ({
                       );
                     }
                   }}
-                  className="px-2 py-1 rounded-lg bg-[#30204E] hover:bg-[#5B3A92]/50 text-[#E8A317] border border-[#5B3A92] cursor-pointer"
+                  className="min-h-[44px] px-3 py-1.5 rounded-lg bg-[#30204E] hover:bg-[#5B3A92]/50 text-[#E8A317] border border-[#5B3A92] font-bold cursor-pointer"
                 >
                   Rever
                 </button>
@@ -656,7 +656,7 @@ export const SelectedTowerInspector: React.FC<SelectedTowerInspectorProps> = ({
                           triggerHaptic(15);
                           onSelectRescueTarget?.(ally.slotId);
                         }}
-                        className="min-h-[38px] px-2.5 rounded-lg bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#201336] font-display font-bold text-[11px] cursor-pointer border border-[#201336]"
+                        className="min-h-[44px] px-3 rounded-lg bg-[#2DD4BF] hover:bg-[#5EEAD4] text-[#201336] font-display font-bold text-[11px] cursor-pointer border border-[#201336]"
                       >
                         {allyDef.name} ({ally.hp}/{ally.maxHp})
                       </button>
@@ -683,7 +683,7 @@ export const SelectedTowerInspector: React.FC<SelectedTowerInspectorProps> = ({
                   triggerHaptic(15);
                   onStartRescueFlow?.(selectedTower.slotId);
                 }}
-                className="flex-1 min-h-[36px] px-2 rounded-lg bg-[#30204E] hover:bg-[#5B3A92] text-[#F3E9D2] text-[11px] font-bold cursor-pointer border border-[#5B3A92]"
+                className="flex-1 min-h-[44px] px-2.5 rounded-lg bg-[#30204E] hover:bg-[#5B3A92] text-[#F3E9D2] text-[11px] font-bold cursor-pointer border border-[#5B3A92]"
               >
                 Trocar alvo
               </button>
@@ -694,7 +694,7 @@ export const SelectedTowerInspector: React.FC<SelectedTowerInspectorProps> = ({
                 triggerHaptic(15);
                 onCancelRescueFlow?.();
               }}
-              className="flex-1 min-h-[36px] px-2 rounded-lg bg-rose-900/70 hover:bg-rose-800 text-[#F3E9D2] text-[11px] font-bold cursor-pointer border border-rose-400/50"
+              className="flex-1 min-h-[44px] px-2.5 rounded-lg bg-rose-900/70 hover:bg-rose-800 text-[#F3E9D2] text-[11px] font-bold cursor-pointer border border-rose-400/50"
             >
               {isImpulseRibbon ? 'Cancelar impulso' : 'Cancelar resgate'}
             </button>
@@ -702,14 +702,39 @@ export const SelectedTowerInspector: React.FC<SelectedTowerInspectorProps> = ({
         </div>
       )}
 
-        {(selectedTower.camouflageTimer ?? 0) > 0 && !selectedTower.incapacitated && (
-          <div className="flex items-center justify-between text-[10px] font-mono text-indigo-300 pt-0.5">
-            <span>Camuflagem Ativa</span>
-            <span className="font-mono-num font-bold">
-              {(selectedTower.camouflageTimer ?? 0).toFixed(1)}s
-            </span>
-          </div>
-        )}
+      {/* Active Combat States, Buffs, Debuffs & Special Readiness */}
+      {(((selectedTower.camouflageTimer ?? 0) > 0 && !selectedTower.incapacitated) ||
+        ((selectedTower.catalystBuffTimer ?? 0) > 0 && !selectedTower.incapacitated) ||
+        (hasElasticPassive && Boolean(selectedTowerDef.passiveTrait)) ||
+        (hasCofreloPassive && Boolean(selectedTowerDef.passiveTrait)) ||
+        (cadenceDebuff > 0 && !selectedTower.incapacitated) ||
+        (auraInterferenceTimer > 0 && !selectedTower.incapacitated) ||
+        ((selectedTower.hatchShieldTimer ?? 0) > 0 &&
+          (selectedTower.hatchBlocksRemaining ?? 0) > 0 &&
+          !selectedTower.incapacitated) ||
+        ((selectedTower.sonicShellTimer ?? 0) > 0 &&
+          (selectedTower.sonicBlocksRemaining ?? 0) > 0 &&
+          !selectedTower.incapacitated) ||
+        ((selectedTower.breezeDeflectTimer ?? 0) > 0 &&
+          (selectedTower.breezeBlocksRemaining ?? 0) > 0 &&
+          !selectedTower.incapacitated) ||
+        ((selectedTower.dewMistTimer ?? 0) > 0 &&
+          (selectedTower.dewBlocksRemaining ?? 0) > 0 &&
+          !selectedTower.incapacitated) ||
+        ((selectedTower.impulseBuffTimer ?? 0) > 0 && !selectedTower.incapacitated) ||
+        selectedTower.incapacitated ||
+        effectiveMaxEnergy > 0 ||
+        isCipoalhoV2 ||
+        selectedTowerDef.id === 'pactario') && (
+        <div className="rounded-xl bg-[#30204E]/80 border border-[#5B3A92] px-2.5 py-2 space-y-1">
+          {(selectedTower.camouflageTimer ?? 0) > 0 && !selectedTower.incapacitated && (
+            <div className="flex items-center justify-between text-[10px] font-mono text-indigo-300 pt-0.5">
+              <span>Camuflagem Ativa</span>
+              <span className="font-mono-num font-bold">
+                {(selectedTower.camouflageTimer ?? 0).toFixed(1)}s
+              </span>
+            </div>
+          )}
 
         {(selectedTower.catalystBuffTimer ?? 0) > 0 && !selectedTower.incapacitated && (
           <div className="flex items-center justify-between text-[10px] font-mono text-emerald-300 pt-0.5">
@@ -737,7 +762,7 @@ export const SelectedTowerInspector: React.FC<SelectedTowerInspectorProps> = ({
             <span className="font-mono-num font-bold whitespace-nowrap">
               {selectedTower.incapacitated
                 ? 'Suspensa (incapacitado)'
-                : `+${projectedDividend}₽ / máx ${maxDividendCap}₽ · +${COFRELO_ECONOMY_CONFIG.captureBonusGold}₽/cap`}
+                : `+${projectedDividend} / máx ${maxDividendCap} Ouro · +${COFRELO_ECONOMY_CONFIG.captureBonusGold}/cap`}
             </span>
           </div>
         )}
@@ -817,7 +842,7 @@ export const SelectedTowerInspector: React.FC<SelectedTowerInspectorProps> = ({
           effectiveMaxEnergy > 0 ||
           isCipoalhoV2 ||
           selectedTowerDef.id === 'pactario') && (
-          <div className="flex items-center justify-between text-[10px] font-mono text-[#B9A5E8] pt-0.5">
+          <div className="flex items-center justify-between text-[10px] font-mono-num text-[#B9A5E8] pt-0.5">
             <span>
               {selectedTower.incapacitated
                 ? 'Incapacitado · volta na próxima onda'
@@ -833,14 +858,15 @@ export const SelectedTowerInspector: React.FC<SelectedTowerInspectorProps> = ({
             </span>
           </div>
         )}
-      </div>
+        </div>
+      )}
       {/* Target Priority Selector */}
       <div className="flex flex-col gap-1.5 pt-0.5">
         <div className="flex items-center justify-between">
           <span className="font-mono text-[10px] text-[#B9A5E8] font-bold uppercase tracking-wider">
             PRIORIDADE DE ALVO
           </span>
-          <span className="font-mono text-[10px] text-[#F3E9D2]">
+          <span className="font-mono-num text-[10px] text-[#F3E9D2]">
             Dano {selectedTowerStats.damage} · {selectedTowerStats.attackSpeed}/s · {selectedTowerStats.range}m
           </span>
         </div>
@@ -857,7 +883,7 @@ export const SelectedTowerInspector: React.FC<SelectedTowerInspectorProps> = ({
                   triggerHaptic(15);
                   onSetTargeting(selectedTower.slotId, tp);
                 }}
-                className={`min-h-[38px] py-1 px-2 rounded-lg text-xs font-bold transition-colors cursor-pointer border ${
+                className={`min-h-[44px] py-1.5 px-2 rounded-lg text-xs font-bold transition-colors cursor-pointer border ${
                   isActive
                     ? 'bg-[#5B3A92] text-[#F3E9D2] border-[#F3E9D2]'
                     : 'bg-[#30204E] text-[#B9A5E8] border-[#5B3A92] hover:bg-[#5B3A92]/40'
@@ -874,10 +900,10 @@ export const SelectedTowerInspector: React.FC<SelectedTowerInspectorProps> = ({
             <span className="uppercase tracking-wider">
               {xpUpgradeReady ? 'XP PRONTO' : `XP ${selectedTowerUnit.xp}/${selectedTowerUnit.xpToNext}`}
             </span>
-            <span className="text-[#F3E9D2]">
+            <span className="font-mono-num text-[#F3E9D2]">
               {xpUpgradeReady
-                ? `Evoluir ${selectedTowerUnit.starLevel + 1}★: 0₽`
-                : `Ouro: ${promoteCost}₽`}
+                ? `Evoluir ${selectedTowerUnit.starLevel + 1}★: 0 Ouro`
+                : `Ouro: ${promoteCost}`}
             </span>
           </div>
         )}
@@ -897,7 +923,7 @@ export const SelectedTowerInspector: React.FC<SelectedTowerInspectorProps> = ({
             >
               <FieldPromoteIcon className="w-4 h-4 shrink-0" />
               <span>
-                Evoluir {selectedTowerUnit.starLevel + 1}★ (XP · 0₽)
+                Evoluir {selectedTowerUnit.starLevel + 1}★ (XP · 0 Ouro)
               </span>
             </button>
           ) : (
@@ -912,7 +938,7 @@ export const SelectedTowerInspector: React.FC<SelectedTowerInspectorProps> = ({
             >
               <FieldPromoteIcon className="w-4 h-4 shrink-0" />
               <span>
-                Promover {selectedTowerUnit.starLevel + 1}★ ({promoteCost}₽)
+                Promover {selectedTowerUnit.starLevel + 1}★ ({promoteCost} Ouro)
               </span>
             </button>
           )

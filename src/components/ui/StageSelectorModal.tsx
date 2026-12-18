@@ -53,7 +53,7 @@ export const StageSelectorModal: React.FC<StageSelectorModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center pt-[max(0.5rem,env(safe-area-inset-top,0px))] pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] pl-[max(0.5rem,env(safe-area-inset-left,0px))] pr-[max(0.5rem,env(safe-area-inset-right,0px))] sm:p-6 bg-[#1A1830]/85 select-none"
+      className="fixed inset-0 z-50 flex items-center justify-center btd-safe-modal bg-[#1A1830]/85 select-none"
       role="dialog"
       aria-modal="true"
       aria-label="Caderno de Rotas • Seletor de Fases"
@@ -66,7 +66,7 @@ export const StageSelectorModal: React.FC<StageSelectorModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Voltar para a tela anterior"
-              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#FAF2E3] border-2 border-[#30204E] text-[#30204E] font-display font-bold text-xs sm:text-sm cursor-pointer shadow-[2px_2px_0_#30204E] active:translate-x-[1px] active:translate-y-[1px] transition-transform"
+              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#FFFFFF] hover:bg-[#FAF2E3] border-2 border-[#30204E] text-[#30204E] font-display font-bold text-xs sm:text-sm cursor-pointer shadow-[2px_2px_0_#30204E] active:translate-x-[1px] active:translate-y-[1px] transition-transform"
             >
               <ArrowLeft className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">Início</span>
@@ -105,7 +105,7 @@ export const StageSelectorModal: React.FC<StageSelectorModalProps> = ({
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setSelectedChapter(chap.actNumber)}
-                className={`min-h-[40px] px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-display font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 border-2 ${
+                className={`min-h-[44px] px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-display font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 border-2 ${
                   isSelected
                     ? 'bg-[#5B3A92] text-[#F3E9D2] border-[#30204E] shadow-[2px_3px_0_#30204E]'
                     : 'bg-[#FFFFFF] text-[#30204E] border-[#E5E0D5] hover:border-[#30204E]'
@@ -161,20 +161,23 @@ export const StageSelectorModal: React.FC<StageSelectorModalProps> = ({
                   <StageMiniPreview stage={stage} className="w-full h-full object-contain" />
                 </div>
 
-                <div className="mt-1 flex items-center justify-between gap-1">
-                  <div className="min-w-0">
-                    <h2 className="font-display font-bold text-xs sm:text-sm text-[#30204E] truncate">
+                <div className="mt-1.5 flex flex-col gap-0.5">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="font-mono-num text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-[#5B3A92]">
                       Fase {stageNumFormatted}
-                    </h2>
-                    <p className="font-sans text-[10px] sm:text-xs text-[#5E5370] truncate">
-                      {stage.waves.length} ondas
-                    </p>
-                  </div>
-                  {isSelected && (
-                    <span className="font-mono text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded bg-[#30204E] text-[#F3E9D2] font-semibold shrink-0">
-                      ATIVA
                     </span>
-                  )}
+                    {isSelected && (
+                      <span className="font-mono text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded bg-[#30204E] text-[#F3E9D2] font-semibold shrink-0">
+                        ATIVA
+                      </span>
+                    )}
+                  </div>
+                  <h2 className="font-display font-bold text-xs sm:text-sm text-[#30204E] leading-snug">
+                    {stage.name}
+                  </h2>
+                  <p className="font-mono-num text-[10px] sm:text-xs text-[#5E5370]">
+                    {stage.waves.length} ondas
+                  </p>
                 </div>
               </article>
             );
@@ -184,7 +187,11 @@ export const StageSelectorModal: React.FC<StageSelectorModalProps> = ({
         {/* Bottom Footer Actions */}
         <footer className="flex flex-col sm:flex-row items-center justify-between gap-2.5 pt-2.5 sm:pt-3 border-t-2 border-[#E5E0D5] shrink-0">
           <span className="font-sans text-xs sm:text-sm text-[#5E5370] text-center sm:text-left">
-            Selecione uma fase para entrar no tabuleiro 3D.
+            Selecionada:{' '}
+            <strong className="text-[#30204E]">
+              Fase {activeStageNum} — {activeStage.name}
+            </strong>{' '}
+            ({activeStage.waves.length} ondas).
           </span>
 
           <button

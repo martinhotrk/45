@@ -17,6 +17,14 @@ export const STAGES_CAP2: StageDef[] = [
     waypoints: [[0,1],[3,1],[3,3],[6,3],[6,5],[3,5],[3,7],[8,7]],
     riverCols: [4],
     propPalette: ['T','D','C','R'],
+    propOverrides: [
+      { col: 0, row: 0, propModel: 'v2:Tree_Bare_1_A_Color1' },
+      { col: 3, row: 0, propModel: 'snow-detail-crystal-large' },
+      { col: 8, row: 0, propModel: 'v2:Tree_Bare_2_A_Color1' },
+      { col: 8, row: 1, propModel: 'snow-detail-crystal' },
+      { col: 0, row: 8, propModel: 'snow-detail-rocks' },
+      { col: 8, row: 8, propModel: 'v2:Rock_3_G_Color1' },
+    ],
   }),
   buildStageFromPath({
     id: 'v1-frozen-ford',
@@ -33,6 +41,14 @@ export const STAGES_CAP2: StageDef[] = [
     waypoints: [[0,3],[4,3],[4,1],[7,1],[7,7],[2,7],[2,5]],
     riverCols: [5],
     propPalette: ['T','R','C','W'],
+    propOverrides: [
+      { col: 0, row: 0, propModel: 'v2:Tree_Bare_2_A_Color1' },
+      { col: 6, row: 0, propModel: 'snow-detail-crystal-large' },
+      { col: 8, row: 0, propModel: 'v2:Tree_Bare_1_C_Color1' },
+      { col: 1, row: 5, propModel: 'snow-detail-crystal' },
+      { col: 0, row: 8, propModel: 'v2:Rock_1_E_Color1' },
+      { col: 8, row: 8, propModel: 'snow-detail-rocks' },
+    ],
   }),
   buildStageFromPath({
     id: 'v1-glacier-switch',
@@ -49,6 +65,14 @@ export const STAGES_CAP2: StageDef[] = [
     waypoints: [[2,0],[2,2],[7,2],[7,4],[1,4],[1,7],[7,7]],
     riverCols: [4],
     propPalette: ['T','D','H','C'],
+    propOverrides: [
+      { col: 0, row: 0, propModel: 'v2:Tree_Bare_1_A_Color1' },
+      { col: 6, row: 0, propModel: 'snow-detail-crystal-large' },
+      { col: 8, row: 0, propModel: 'v2:Tree_Bare_2_C_Color1' },
+      { col: 0, row: 6, propModel: 'snow-detail-crystal' },
+      { col: 0, row: 8, propModel: 'snow-detail-rocks' },
+      { col: 8, row: 8, propModel: 'v2:Rock_3_G_Color1' },
+    ],
   }),
   buildStageFromPath({
     id: 'v1-blizzard-bend',
@@ -64,6 +88,14 @@ export const STAGES_CAP2: StageDef[] = [
     rows: 9,
     waypoints: [[1,2],[5,2],[5,0],[7,0],[7,6],[3,6],[3,4],[1,4],[1,7]],
     propPalette: ['T','Q','R','H'],
+    propOverrides: [
+      { col: 0, row: 0, propModel: 'v2:Rock_3_G_Color1' },
+      { col: 1, row: 0, propModel: 'v2:Tree_Bare_1_C_Color1' },
+      { col: 8, row: 0, propModel: 'snow-detail-rocks-large' },
+      { col: 4, row: 3, propModel: 'snow-detail-crystal' },
+      { col: 0, row: 8, propModel: 'snow-detail-rocks' },
+      { col: 8, row: 8, propModel: 'v2:Rock_2_D_Color1' },
+    ],
   }),
   buildStageFromPath({
     id: 'v1-ice-bridge-pass',
@@ -80,6 +112,14 @@ export const STAGES_CAP2: StageDef[] = [
     waypoints: [[9,1],[5,1],[5,4],[1,4],[1,7],[8,7]],
     riverCols: [3, 7],
     propPalette: ['T','C','R','W'],
+    propOverrides: [
+      { col: 1, row: 0, propModel: 'snow-detail-rocks-large' },
+      { col: 5, row: 0, propModel: 'v2:Tree_Bare_2_A_Color1' },
+      { col: 9, row: 0, propModel: 'snow-detail-crystal-large' },
+      { col: 0, row: 2, propModel: 'snow-detail-crystal' },
+      { col: 9, row: 5, propModel: 'snow-detail-crystal' },
+      { col: 9, row: 8, propModel: 'v2:Rock_3_G_Color1' },
+    ],
   }),
   buildStageFromPath({
     id: 'v1-crystal-basin',
@@ -96,6 +136,15 @@ export const STAGES_CAP2: StageDef[] = [
     waypoints: [[7,1],[1,1],[1,4],[5,4],[5,7],[8,7]],
     riverCols: [3],
     propPalette: ['C','T','H','R'],
+    propOverrides: [
+      { col: 0, row: 0, propModel: 'snow-detail-crystal-large' },
+      { col: 4, row: 0, propModel: 'snow-detail-crystal-large' },
+      { col: 7, row: 0, propModel: 'v2:Tree_Bare_1_A_Color1' },
+      { col: 8, row: 0, propModel: 'snow-detail-crystal-large' },
+      { col: 8, row: 4, propModel: 'snow-detail-crystal' },
+      { col: 0, row: 8, propModel: 'snow-detail-crystal' },
+      { col: 8, row: 8, propModel: 'snow-detail-crystal' },
+    ],
   }),
   buildStageFromPath({
     id: 'v1-snowdrift-ridge',
@@ -112,6 +161,14 @@ export const STAGES_CAP2: StageDef[] = [
     waypoints: [[4,0],[4,2],[1,2],[1,5],[7,5],[7,8],[3,8]],
     riverCols: [5],
     propPalette: ['T','D','H','W'],
+    propOverrides: [
+      { col: 0, row: 0, propModel: 'v2:Tree_Bare_2_A_Color1' },
+      { col: 8, row: 0, propModel: 'v2:Tree_Bare_1_C_Color1' },
+      { col: 0, row: 5, propModel: 'snow-detail-tree' },
+      { col: 8, row: 7, propModel: 'snow-detail-rocks' },
+      { col: 0, row: 9, propModel: 'v2:Rock_3_G_Color1' },
+      { col: 8, row: 9, propModel: 'snow-detail-rocks' },
+    ],
   }),
   buildStageFromPath({
     id: 'v1-polar-outpost',
@@ -128,6 +185,14 @@ export const STAGES_CAP2: StageDef[] = [
     waypoints: [[0,1],[2,1],[2,7],[5,7],[5,2],[8,2],[8,7],[9,7]],
     riverCols: [3],
     propPalette: ['W','T','C','R'],
+    propOverrides: [
+      { col: 0, row: 0, propModel: 'snow-detail-crystal-large' },
+      { col: 5, row: 0, propModel: 'v2:Tree_Bare_1_A_Color1' },
+      { col: 8, row: 0, propModel: 'snow-detail-crystal-large' },
+      { col: 9, row: 3, propModel: 'snow-detail-crystal' },
+      { col: 0, row: 8, propModel: 'snow-detail-rocks' },
+      { col: 9, row: 8, propModel: 'v2:Rock_2_D_Color1' },
+    ],
   }),
   buildStageFromPath({
     id: 'v1-aurora-coil',
@@ -144,6 +209,15 @@ export const STAGES_CAP2: StageDef[] = [
     waypoints: [[1,1],[7,1],[7,3],[2,3],[2,5],[7,5],[7,7],[1,7]],
     riverCols: [4],
     propPalette: ['C','D','Q','R'],
+    propOverrides: [
+      { col: 0, row: 0, propModel: 'v2:Rock_3_G_Color1' },
+      { col: 3, row: 0, propModel: 'snow-detail-crystal-large' },
+      { col: 8, row: 0, propModel: 'v2:Tree_Bare_2_C_Color1' },
+      { col: 8, row: 3, propModel: 'snow-detail-crystal' },
+      { col: 1, row: 6, propModel: 'snow-detail-crystal' },
+      { col: 0, row: 8, propModel: 'snow-detail-rocks' },
+      { col: 8, row: 8, propModel: 'v2:Rock_1_E_Color1' },
+    ],
   }),
   buildStageFromPath({
     id: 'v1-frostpeak-keep',
@@ -160,5 +234,13 @@ export const STAGES_CAP2: StageDef[] = [
     waypoints: [[0,2],[4,2],[4,5],[1,5],[1,7],[7,7],[7,1],[10,1],[10,6]],
     riverCols: [5],
     propPalette: ['W','C','Q','H','T'],
+    propOverrides: [
+      { col: 2, row: 0, propModel: 'v2:Tree_Bare_1_A_Color1' },
+      { col: 3, row: 0, propModel: 'snow-detail-crystal-large' },
+      { col: 6, row: 0, propModel: 'v2:Tree_Bare_2_C_Color1' },
+      { col: 0, row: 1, propModel: 'snow-detail-crystal' },
+      { col: 0, row: 8, propModel: 'v2:Rock_3_G_Color1' },
+      { col: 10, row: 8, propModel: 'snow-detail-rocks' },
+    ],
   }),
 ];

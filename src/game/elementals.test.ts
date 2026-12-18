@@ -405,5 +405,6 @@ test('8. Migração de save v1 -> v2 e sanitização de coleção salva com múl
     loaded.savedCollection.ownedUnits[0].instanceId,
     loaded.savedCollection.ownedUnits[1].instanceId,
   );
-  assert.equal(loaded.savedCollection.teamUnitIds.length, 1);
+  assert.equal(loaded.savedCollection.teamUnitIds.length, 0);
+  assert.deepEqual(loaded.savedCollection.specialTeamUnitIds, ['dup']);
 });
