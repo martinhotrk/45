@@ -1,11 +1,18 @@
-<div align="center">
+# Guardiões de Altaluz
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Tower defense 3D mobile-first construído com React 19, TypeScript, Vite e Three.js (`@react-three/fiber` + `@react-three/drei`), com lógica de simulação desacoplada da UI, persistência local versionada e estúdio integrado para modelos `.GLB`.
 
-  <h1>Built with AI Studio</h2>
+## Requisitos
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- Node.js 20+
+- npm 10+
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Comandos
 
-</div>
+```bash
+npm ci
+npm run dev
+npm run typecheck
+npm run build
+npm test
+```

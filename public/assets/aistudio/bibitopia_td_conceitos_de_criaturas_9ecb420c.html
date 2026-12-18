@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bibitopia TD — Conceitos de Criaturas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,100,1,700..900&family=Recursive:wght@500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --deep: #30204E;
+      --purple: #5B3A92;
+      --lavender: #B9A5E8;
+      --paper: #F3E9D2;
+      --gold: #E8A317;
+      --bg: #F6F4EF;
+      --card: #FFFFFF;
+      --border: #E5E0D5;
+      --muted: #5E5370;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Recursive', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--deep);
+      padding: 36px;
+      line-height: 1.4;
+    }
+    .sheet { max-width: 1208px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+    .header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      padding-bottom: 18px; border-bottom: 2px solid var(--border); gap: 20px; flex-wrap: wrap;
+    }
+    .kicker { font-family: 'Spline Sans Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .title { font-family: 'Fraunces', serif; font-variation-settings: "SOFT" 100, "WONK" 1; font-size: 30px; font-weight: 800; color: var(--deep); }
+    .note { font-size: 13px; color: var(--muted); max-width: 460px; text-align: right; }
+    .group-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .group-title { font-family: 'Fraunces', serif; font-variation-settings: "SOFT" 100, "WONK" 1; font-size: 20px; font-weight: 700; }
+    .group-count { font-family: 'Spline Sans Mono', monospace; font-size: 11px; color: var(--purple); background: var(--paper); border: 1.5px solid var(--deep); padding: 4px 10px; border-radius: 999px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .card {
+      background: var(--card); border: 2px solid var(--deep); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card-boss { background: var(--deep); color: var(--paper); }
+    .card-top {
+      padding: 10px 14px; border-bottom: 1.5px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      background: #FAF9F6;
+    }
+    .card-boss .card-top { background: #3E2B63; border-bottom-color: var(--purple); }
+    .cname { font-weight: 700; font-size: 16px; }
+    .cbadge {
+      font-family: 'Spline Sans Mono', monospace; font-size: 10px; font-weight: 600;
+      padding: 3px 8px; border-radius: 6px; border: 1px solid var(--deep);
+    }
+    .badge-ally { background: var(--paper); color: var(--deep); }
+    .badge-enemy { background: var(--lavender); color: var(--deep); }
+    .badge-boss { background: var(--gold); color: var(--deep); }
+
+    .art-stage {
+      padding: 16px; display: flex; align-items: center; justify-content: center;
+      background: #FAF9F6; min-height: 150px;
+    }
+    .card-boss .art-stage { background: #26183F; }
+
+    .card-foot {
+      padding: 10px 14px; border-top: 1.5px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11.5px; color: var(--muted);
+    }
+    .card-boss .card-foot { border-top-color: var(--purple); color: var(--lavender); }
+    .views-tag { font-family: 'Spline Sans Mono', monospace; font-size: 10px; opacity: 0.8; }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="header">
+      <div>
+        <div class="kicker">Bibitopia TD &bull; Estudo de Personagens Originais</div>
+        <h1 class="title">Conceitos Visuais das Criaturas (8 Aliadas + 4 Inimigas)</h1>
+      </div>
+      <p class="note">Propostas visuais originais em contorno de tinta para futura modelagem 3D. Apenas nomes e papéis confirmados são exibidos.</p>
+    </header>
+
+    <!-- 8 Guardiões Aliados -->
+    <section>
+      <div class="group-head">
+        <h2 class="group-title">Guardiões Aliados</h2>
+        <span class="group-count">8 CRIATURAS &bull; PROGRESSÃO 1★ A 3★</span>
+      </div>
+      <div class="grid-4">
+        <!-- 1. Cipoalho -->
+        <article class="card">
+          <div class="card-top">
+            <span class="cname">Cipoalho</span>
+            <span class="cbadge badge-ally">ALIADA</span>
+          </div>
+          <div class="art-stage">
+            <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+              <!-- Sprout leaves -->
+              <path d="M70 30 C60 15, 48 16, 52 28 C55 34, 66 34, 70 30 Z" fill="#B9A5E8" stroke="#30204E" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M70 30 C78 14, 92 15, 88 27 C85 33, 74 34, 70 30 Z" fill="#5B3A92" stroke="#30204E" stroke-width="2.8" stroke-linejoin="round"/>
+              <!-- Bulb body -->
+              <path d="M70 30 C92 32, 102 56, 98 80 C95 96, 84 102, 70 102 C56 102, 45 96, 42 80 C38 56, 48 32, 70 30 Z" fill="#F3E9D2" stroke="#30204E" stroke-width="3.2"/>
+              <!-- Vine scarf -->
+              <path d="M40 72 C55 82, 85 82, 100 72 C102 80, 96 88, 70 90 C44 88, 38 80, 40 72 Z" fill="#5B3A92" stroke="#30204E" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M92 82 C104 86, 110 96, 102 102" stroke="#30204E" stroke-width="3" stroke-linecap="round"/>
+              <!-- Eyes -->
+              <circle cx="59" cy="57" r="5" fill="#30204E"/><circle cx="60.5" cy="55.5" r="1.6" fill="#F3E9D2"/>
+              <circle cx="81" cy="57" r="5" fill="#30204E"/><circle cx="82.5" cy="55.5" r="1.6" fill="#F3E9D2"/>
+              <path d="M66 66 Q70 70 74 66" stroke="#30204E" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-foot"><span>Bulbo com cipó</span><span class="views-tag">FRENTE / 3/4</span></div>
+        </article>
+
+        <!-- 2. Lamparim -->
+        <article class="card">
+          <div class="card-top">
+            <span class="cname">Lamparim</span>
+            <span class="cbadge badge-ally">ALIADA</span>
+          </div>
+          <div class="art-stage">
+            <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+              <!-- Hanging lantern hood -->
+              <path d="M70 14 C70 10, 74 10, 74 14" stroke="#30204E" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M44 42 C50 22, 90 22, 96 42 Z" fill="#30204E" stroke="#30204E" stroke-width="2.8" stroke-linejoin="round"/>
+              <!-- Glowing core body -->
+              <path d="M48 42 L92 42 L86 86 C82 96, 62 102, 54 92 L48 42 Z" fill="#5B3A92" stroke="#30204E" stroke-width="3.2" stroke-linejoin="round"/>
+              <!-- Inner gold flame -->
+              <path d="M70 50 C78 58, 78 72, 70 76 C62 72, 62 58, 70 50 Z" fill="#E8A317" stroke="#30204E" stroke-width="2.2"/>
+              <!-- Eyes -->
+              <ellipse cx="59" cy="60" rx="4.5" ry="5.5" fill="#F3E9D2" stroke="#30204E" stroke-width="2"/>
+              <circle cx="60" cy="60" r="2" fill="#30204E"/>
+              <ellipse cx="81" cy="60" rx="4.5" ry="5.5" fill="#F3E9D2" stroke="#30204E" stroke-width="2"/>
+              <circle cx="80" cy="60" r="2" fill="#30204E"/>
+              <!-- Wisp tail -->
+              <path d="M62 94 C66 106, 78 106, 82 92" stroke="#30204E" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-foot"><span>Lanterna flutuante</span><span class="views-tag">FRENTE / 3/4</span></div>
+        </article>
+
+        <!-- 3. Conchelo -->
+        <article class="card">
+          <div class="card-top">
+            <span class="cname">Conchelo</span>
+            <span class="cbadge badge-ally">ALIADA</span>
+          </div>
+          <div class="art-stage">
+            <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+              <!-- Spiral shell -->
+              <circle cx="76" cy="62" r="34" fill="#B9A5E8" stroke="#30204E" stroke-width="3.2"/>
+              <path d="M76 62 m-18 0 a18 18 0 1 0 36 0 a12 12 0 1 0 -24 0 a6 6 0 1 0 12 0" stroke="#30204E" stroke-width="2.6" stroke-linecap="round"/>
+              <!-- Soft body peeking left -->
+              <path d="M32 82 C32 62, 52 56, 62 72 L64 96 L34 96 C30 96, 30 88, 32 82 Z" fill="#F3E9D2" stroke="#30204E" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Antennae -->
+              <path d="M38 62 L32 46" stroke="#30204E" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="31" cy="44" r="3.5" fill="#E8A317" stroke="#30204E" stroke-width="2"/>
+              <path d="M48 60 L46 44" stroke="#30204E" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="46" cy="42" r="3.5" fill="#E8A317" stroke="#30204E" stroke-width="2"/>
+              <!-- Eye & smile -->
+              <circle cx="43" cy="76" r="4" fill="#30204E"/>
+              <circle cx="44" cy="75" r="1.3" fill="#F3E9D2"/>
+              <path d="M36 86 Q42 90 48 86" stroke="#30204E" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-foot"><span>Concha espiral</span><span class="views-tag">LATERAL</span></div>
+        </article>
+
+        <!-- 4. Zunzal -->
+        <article class="card">
+          <div class="card-top">
+            <span class="cname">Zunzal</span>
+            <span class="cbadge badge-ally">ALIADA</span>
+          </div>
+          <div class="art-stage">
+            <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+              <!-- Wings -->
+              <path d="M62 52 C38 28, 22 36, 34 56 C42 66, 56 62, 62 52 Z" fill="#B9A5E8" stroke="#30204E" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M78 52 C102 28, 118 36, 106 56 C98 66, 84 62, 78 52 Z" fill="#B9A5E8" stroke="#30204E" stroke-width="2.8" stroke-linejoin="round"/>
+              <!-- Slender body -->
+              <ellipse cx="70" cy="64" rx="16" ry="28" fill="#5B3A92" stroke="#30204E" stroke-width="3.2"/>
+              <!-- Stripes -->
+              <path d="M56 72 Q70 76 84 72" stroke="#F3E9D2" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M58 82 Q70 86 82 82" stroke="#F3E9D2" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Eyes -->
+              <ellipse cx="63" cy="50" rx="5" ry="6" fill="#F3E9D2" stroke="#30204E" stroke-width="2.2"/>
+              <circle cx="64" cy="50" r="2.2" fill="#30204E"/>
+              <ellipse cx="77" cy="50" rx="5" ry="6" fill="#F3E9D2" stroke="#30204E" stroke-width="2.2"/>
+              <circle cx="76" cy="50" r="2.2" fill="#30204E"/>
+            </svg>
+          </div>
+          <div class="card-foot"><span>Batedor alado</span><span class="views-tag">FRENTE / 3/4</span></div>
+        </article>
+
+        <!-- 5. Bumbatu -->
+        <article class="card">
+          <div class="card-top">
+            <span class="cname">Bumbatu</span>
+            <span class="cbadge badge-ally">ALIADA</span>
+          </div>
+          <div class="art-stage">
+            <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+              <!-- Armored drum-armadillo shell -->
+              <path d="M32 86 C32 46, 52 34, 72 34 C94 34, 110 50, 110 86 Z" fill="#5B3A92" stroke="#30204E" stroke-width="3.2" stroke-linejoin="round"/>
+              <!-- Drum ribs -->
+              <path d="M54 38 L54 86" stroke="#30204E" stroke-width="2.6"/>
+              <path d="M72 35 L72 86" stroke="#30204E" stroke-width="2.6"/>
+              <path d="M90 40 L90 86" stroke="#30204E" stroke-width="2.6"/>
+              <!-- Belly & face plate -->
+              <rect x="38" y="64" width="38" height="26" rx="10" fill="#F3E9D2" stroke="#30204E" stroke-width="2.8"/>
+              <circle cx="50" cy="76" r="3.5" fill="#30204E"/>
+              <circle cx="64" cy="76" r="3.5" fill="#30204E"/>
+              <!-- Feet -->
+              <rect x="42" y="88" width="14" height="10" rx="5" fill="#30204E"/>
+              <rect x="84" y="88" width="14" height="10" rx="5" fill="#30204E"/>
+            </svg>
+          </div>
+          <div class="card-foot"><span>Couraça tambor</span><span class="views-tag">3/4</span></div>
+        </article>
+
+        <!-- 6. Quartzico -->
+        <article class="card">
+          <div class="card-top">
+            <span class="cname">Quartzico</span>
+            <span class="cbadge badge-ally">ALIADA</span>
+          </div>
+          <div class="art-stage">
+            <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+              <!-- Asymmetric crystal cluster -->
+              <polygon points="48,92 38,54 56,36 66,92" fill="#B9A5E8" stroke="#30204E" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="84,92 80,30 102,48 96,92" fill="#B9A5E8" stroke="#30204E" stroke-width="3" stroke-linejoin="round"/>
+              <polygon points="52,96 46,48 70,22 92,48 86,96" fill="#5B3A92" stroke="#30204E" stroke-width="3.2" stroke-linejoin="round"/>
+              <!-- Calm eyes -->
+              <rect x="57" y="58" width="8" height="4" rx="2" fill="#F3E9D2"/>
+              <rect x="75" y="58" width="8" height="4" rx="2" fill="#F3E9D2"/>
+              <circle cx="70" cy="72" r="3" fill="#E8A317"/>
+            </svg>
+          </div>
+          <div class="card-foot"><span>Prisma de quartzo</span><span class="views-tag">FRENTE</span></div>
+        </article>
+
+        <!-- 7. Birutim -->
+        <article class="card">
+          <div class="card-top">
+            <span class="cname">Birutim</span>
+            <span class="cbadge badge-ally">ALIADA</span>
+          </div>
+          <div class="art-stage">
+            <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+              <!-- Windsock swirling body -->
+              <path d="M52 34 C76 26, 98 38, 92 60 C86 80, 104 90, 96 104 C82 98, 72 86, 60 88 C46 90, 40 72, 44 54 C46 42, 48 36, 52 34 Z" fill="#B9A5E8" stroke="#30204E" stroke-width="3.2" stroke-linejoin="round"/>
+              <path d="M46 66 Q68 72 88 64" stroke="#30204E" stroke-width="2.6" stroke-linecap="round"/>
+              <!-- Mischievous eyes -->
+              <circle cx="60" cy="50" r="5" fill="#F3E9D2" stroke="#30204E" stroke-width="2.4"/>
+              <circle cx="61" cy="50" r="2.2" fill="#30204E"/>
+              <circle cx="76" cy="48" r="5.5" fill="#F3E9D2" stroke="#30204E" stroke-width="2.4"/>
+              <circle cx="77" cy="48" r="2.4" fill="#30204E"/>
+              <path d="M64 58 Q69 62 74 57" stroke="#30204E" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-foot"><span>Biruta de vento</span><span class="views-tag">3/4</span></div>
+        </article>
+
+        <!-- 8. Nevoar -->
+        <article class="card">
+          <div class="card-top">
+            <span class="cname">Nevoar</span>
+            <span class="cbadge badge-ally">ALIADA</span>
+          </div>
+          <div class="art-stage">
+            <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+              <!-- Asymmetric cloud silhouette -->
+              <path d="M40 82 C28 82, 26 62, 40 56 C42 38, 66 30, 82 42 C98 36, 114 52, 108 68 C116 78, 104 88, 90 86 L40 82 Z" fill="#F3E9D2" stroke="#30204E" stroke-width="3.2" stroke-linejoin="round"/>
+              <!-- Hanging mist drops -->
+              <path d="M52 92 C55 98, 55 104, 52 104 C49 104, 49 98, 52 92 Z" fill="#B9A5E8" stroke="#30204E" stroke-width="2"/>
+              <path d="M84 92 C87 98, 87 104, 84 104 C81 104, 81 98, 84 92 Z" fill="#B9A5E8" stroke="#30204E" stroke-width="2"/>
+              <!-- Serene eyes -->
+              <path d="M54 64 Q60 60 66 64" stroke="#30204E" stroke-width="2.8" stroke-linecap="round"/>
+              <path d="M76 64 Q82 60 88 64" stroke="#30204E" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-foot"><span>Bruma serena</span><span class="views-tag">FRENTE</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4 Inimigos -->
+    <section>
+      <div class="group-head">
+        <h2 class="group-title">Criaturas Inimigas</h2>
+        <span class="group-count">3 CAPTURÁVEIS (&le;25% HP) + 1 CHEFE</span>
+      </div>
+      <div class="grid-4">
+        <!-- 9. Tiquim -->
+        <article class="card">
+          <div class="card-top">
+            <span class="cname">Tiquim</span>
+            <span class="cbadge badge-enemy">CAPTURÁVEL</span>
+          </div>
+          <div class="art-stage">
+            <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+              <!-- Small leaning oval runner -->
+              <ellipse cx="70" cy="70" rx="26" ry="22" fill="#B9A5E8" stroke="#30204E" stroke-width="3.2"/>
+              <path d="M62 48 C64 36, 72 34, 74 48" fill="#E8A317" stroke="#30204E" stroke-width="2.6" stroke-linejoin="round"/>
+              <circle cx="58" cy="68" r="4.5" fill="#30204E"/>
+              <circle cx="76" cy="68" r="4.5" fill="#30204E"/>
+              <path d="M63 78 L71 78" stroke="#30204E" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M56 92 L52 102" stroke="#30204E" stroke-width="3" stroke-linecap="round"/>
+              <path d="M82 92 L88 102" stroke="#30204E" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-foot"><span>Inimigo ágil</span><span class="views-tag">RECRUTÁVEL</span></div>
+        </article>
+
+        <!-- 10. Assovio -->
+        <article class="card">
+          <div class="card-top">
+            <span class="cname">Assovio</span>
+            <span class="cbadge badge-enemy">CAPTURÁVEL</span>
+          </div>
+          <div class="art-stage">
+            <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+              <!-- Slender whistling creature -->
+              <path d="M52 92 C48 64, 54 42, 72 38 C86 35, 96 48, 86 64 C80 74, 82 88, 76 96 Z" fill="#5B3A92" stroke="#30204E" stroke-width="3.2" stroke-linejoin="round"/>
+              <!-- Curved whistle horn -->
+              <path d="M86 50 C102 44, 110 34, 108 26" stroke="#30204E" stroke-width="5" stroke-linecap="round"/>
+              <path d="M86 50 C102 44, 110 34, 108 26" stroke="#F3E9D2" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="68" cy="54" r="5" fill="#F3E9D2" stroke="#30204E" stroke-width="2.4"/>
+              <circle cx="69" cy="54" r="2" fill="#30204E"/>
+            </svg>
+          </div>
+          <div class="card-foot"><span>Inimigo sonoro</span><span class="views-tag">RECRUTÁVEL</span></div>
+        </article>
+
+        <!-- 11. Lajota -->
+        <article class="card">
+          <div class="card-top">
+            <span class="cname">Lajota</span>
+            <span class="cbadge badge-enemy">CAPTURÁVEL</span>
+          </div>
+          <div class="art-stage">
+            <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+              <!-- Heavy stone slab body -->
+              <rect x="38" y="34" width="64" height="62" rx="10" fill="#F3E9D2" stroke="#30204E" stroke-width="3.4"/>
+              <!-- Ink crack -->
+              <path d="M84 34 L76 50 L82 58" stroke="#30204E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Heavy brow & eyes -->
+              <path d="M48 56 L64 60" stroke="#30204E" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M92 56 L76 60" stroke="#30204E" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="57" cy="66" r="4" fill="#30204E"/>
+              <circle cx="83" cy="66" r="4" fill="#30204E"/>
+              <rect x="60" y="78" width="20" height="4" rx="2" fill="#30204E"/>
+            </svg>
+          </div>
+          <div class="card-foot"><span>Inimigo pesado</span><span class="views-tag">RECRUTÁVEL</span></div>
+        </article>
+
+        <!-- 12. Bordão (Chefe) -->
+        <article class="card card-boss">
+          <div class="card-top">
+            <span class="cname">Bordão</span>
+            <span class="cbadge badge-boss">CHEFE</span>
+          </div>
+          <div class="art-stage">
+            <svg width="140" height="120" viewBox="0 0 140 120" fill="none">
+              <!-- Tall staff with gold ring -->
+              <line x1="104" y1="20" x2="104" y2="104" stroke="#F3E9D2" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="104" cy="24" r="8" fill="#E8A317" stroke="#F3E9D2" stroke-width="2.4"/>
+              <!-- Imposing cloaked boss -->
+              <path d="M44 102 L50 48 C52 34, 84 34, 86 48 L92 102 Z" fill="#5B3A92" stroke="#F3E9D2" stroke-width="3.2" stroke-linejoin="round"/>
+              <!-- Shoulder mantle -->
+              <path d="M38 56 C52 44, 84 44, 98 56 L90 66 C78 60, 58 60, 46 66 Z" fill="#B9A5E8" stroke="#F3E9D2" stroke-width="2.4" stroke-linejoin="round"/>
+              <!-- Stern eyes -->
+              <polygon points="56,46 65,49 58,52" fill="#E8A317"/>
+              <polygon points="80,46 71,49 78,52" fill="#E8A317"/>
+            </svg>
+          </div>
+          <div class="card-foot"><span>Não capturável</span><span class="views-tag">CHEFE</span></div>
+        </article>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

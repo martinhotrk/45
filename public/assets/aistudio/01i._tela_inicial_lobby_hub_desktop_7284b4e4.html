@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01I. Tela Inicial — Lobby Hub (Desktop) — Bibitopia TD</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'roxo-profundo': '#30204E',
+        'roxo-guardiao': '#5B3A92',
+        'lavanda-trilha': '#B9A5E8',
+        'papel-quente': '#F3E9D2',
+        'ouro-farol': '#E8A317',
+        'papel-neutro': '#F6F4EF',
+        'borda-papel': '#E5E0D5',
+        'texto-suave': '#5E5370',
+        'light-primary': '#5B3A92',
+        'light-on-primary': '#F3E9D2',
+        'light-secondary': '#30204E',
+        'light-on-secondary': '#F3E9D2',
+        'light-surface': '#F6F4EF',
+        'light-on-surface': '#30204E',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#30204E',
+        'light-surface-warm': '#F3E9D2',
+        'light-on-surface-warm': '#30204E',
+        'light-outline': '#30204E',
+        'light-outline-subtle': '#E5E0D5',
+        'dark-primary': '#B9A5E8',
+        'dark-on-primary': '#30204E',
+        'dark-secondary': '#5B3A92',
+        'dark-on-secondary': '#F3E9D2',
+        'dark-surface': '#30204E',
+        'dark-on-surface': '#F3E9D2',
+        'dark-surface-container': '#3E2B63',
+        'dark-on-surface-container': '#F3E9D2',
+        'dark-outline': '#F3E9D2',
+        'dark-outline-subtle': '#5B3A92',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,100,1,700..900&amp;family=Recursive:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes world-breathe {
+      0%, 100% { transform: scale(1.02) translateY(0px); }
+      50% { transform: scale(1.05) translateY(-6px); }
+    }
+    @keyframes mote-drift {
+      0%, 100% { transform: translateY(0px) scale(0.9); opacity: 0.35; }
+      50% { transform: translateY(-16px) scale(1.2); opacity: 0.9; }
+    }
+    @keyframes play-breathe {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-3px) scale(1.02); }
+    }
+    .anim-world { animation: world-breathe 14s ease-in-out infinite; }
+    .anim-mote-1 { animation: mote-drift 3.6s ease-in-out infinite; }
+    .anim-mote-2 { animation: mote-drift 4.4s ease-in-out 1.2s infinite; }
+    .anim-mote-3 { animation: mote-drift 3.9s ease-in-out 0.6s infinite; }
+    .anim-play { animation: play-breathe 3s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-roxo-profundo text-papel-quente font-body antialiased">
+  <div class="relative min-h-[1024px] w-full overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Central 3D Field-Notebook World Scene (Unified 3D Render) -->
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8C5SnIoqhpN68KGDa2ugLK9_RB8To6sUAHNS5OP5gK0NbdFE46dkpC4oleLyk6L5o6aryJj8eNmfiNK1HqigjFmVaqg-MqWFO-y-YcVbhEaT9tiXBXkBdXe9Y4jC0iP_BxA9AlUhzI_OUhxiU3QZ5C3tb-6prFDmRZxFRivJLTXs4N03xr0Lls7ruKJatAtfV2VPPHmY-n1Pd9CgCSbomxZEWUnMvkbovE7grwNPEIqD5Ip59fMoykLRT" alt="Cena 3D do lobby de Bibitopia TD com Bumbatu, Birutim, Nevoar e Cofrelo" class="anim-world absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none">
+
+    <!-- Animated Atmospheric Light Motes -->
+    <div class="absolute inset-0 pointer-events-none z-10">
+      <span class="anim-mote-1 absolute top-[34%] left-[38%] w-2 h-2 rounded-full bg-ouro-farol"></span>
+      <span class="anim-mote-2 absolute top-[46%] left-[64%] w-1.5 h-1.5 rounded-full bg-papel-quente"></span>
+      <span class="anim-mote-3 absolute top-[58%] left-[49%] w-2 h-2 rounded-full bg-ouro-farol"></span>
+      <span class="anim-mote-1 absolute top-[42%] left-[57%] w-1.5 h-1.5 rounded-full bg-lavanda-trilha"></span>
+    </div>
+
+    <!-- Subtle Sketchbook Frame Accent -->
+    <div class="absolute inset-4 rounded-xl border border-dashed border-roxo-profundo/30 pointer-events-none z-10"></div>
+
+    <!-- Top Status Bar -->
+    <header class="relative z-20 px-section pt-gutter-xl">
+      <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-gutter-lg">
+        <!-- Left: Brand & Chapter Progress -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-xl bg-papel-quente/95 text-roxo-profundo border-2 border-roxo-profundo">
+            <svg width="32" height="32" viewBox="0 0 136 136" fill="none" aria-hidden="true">
+              <path d="M 68 30 C 67 18, 76 10, 88 12" stroke="#30204E" stroke-width="5" stroke-linecap="round" fill="none"></path>
+              <path d="M 88 17 C 94 19, 95 27, 88 30 C 81 27, 82 19, 88 17 Z" fill="#E8A317" stroke="#30204E" stroke-width="4" stroke-linejoin="round"></path>
+              <path d="M 68 30 C 90 30, 108 48, 107 70 C 106 90, 92 104, 72 108 C 62 110, 54 116, 46 112 C 50 105, 47 99, 42 92 C 36 82, 37 66, 44 50 C 50 37, 58 30, 68 30 Z" fill="#5B3A92" stroke="#30204E" stroke-width="5" stroke-linejoin="round"></path>
+              <ellipse cx="60" cy="64" rx="7" ry="8.6" fill="#F3E9D2" stroke="#30204E" stroke-width="3.5"></ellipse>
+              <circle cx="62" cy="65" r="3.5" fill="#30204E"></circle>
+              <ellipse cx="83" cy="63" rx="8" ry="9.6" fill="#F3E9D2" stroke="#30204E" stroke-width="3.5"></ellipse>
+              <circle cx="85" cy="64" r="3.9" fill="#30204E"></circle>
+            </svg>
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="headline-md" class="font-display text-headline-md text-roxo-profundo">Bibitopia</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-roxo-guardiao text-papel-quente border border-roxo-profundo">TD</span>
+            </div>
+          </div>
+
+          <!-- Compact Player / Chapter Progress Indicator -->
+          <div class="flex items-center gap-gutter-md px-gutter-lg py-gutter-sm rounded-xl bg-roxo-profundo/90 text-papel-quente border-2 border-lavanda-trilha">
+            <span class="material-symbols-outlined text-title-lg text-ouro-farol" aria-hidden="true">map</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-papel-quente">Cap. 01 • Vale Clássico</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lavanda-trilha tabular-nums">FASE 01/50</span>
+              </div>
+              <div class="w-44 h-1.5 rounded-full bg-dark-surface-container overflow-hidden border border-lavanda-trilha/40">
+                <div class="h-full w-1/5 bg-ouro-farol rounded-full"></div>
+              </div>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container text-lavanda-trilha border border-lavanda-trilha/40">5 CAPÍTULOS</span>
+          </div>
+        </div>
+
+        <!-- Right: Currency / Resource Counters + Minimal Settings -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl bg-papel-quente/95 text-roxo-profundo border-2 border-roxo-profundo">
+            <span class="material-symbols-outlined text-title-lg text-ouro-farol" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">paid</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-roxo-profundo tabular-nums">260</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-texto-suave">OURO</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl bg-papel-quente/95 text-roxo-profundo border-2 border-roxo-profundo">
+            <span class="material-symbols-outlined text-title-lg text-roxo-guardiao" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">flare</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-roxo-profundo tabular-nums">3</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-texto-suave">CAPTURAS</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-xl bg-papel-quente/95 text-roxo-profundo border-2 border-roxo-profundo">
+            <span class="material-symbols-outlined text-title-lg text-roxo-guardiao" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-roxo-profundo tabular-nums">12/12</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-texto-suave">ELENCO</span>
+            </div>
+          </div>
+
+          <!-- Minimal Corner Settings Button -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Configurações" class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-roxo-profundo/90 text-papel-quente border-2 border-lavanda-trilha hover:bg-roxo-guardiao transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Center Scene Breathing Room -->
+    <main class="relative z-20 flex-1 pointer-events-none"></main>
+
+    <!-- Bottom Dock Bar -->
+    <footer class="relative z-20 px-section pb-gutter-xl">
+      <nav aria-label="Menu principal do lobby" class="max-w-4xl mx-auto">
+        <div class="grid grid-cols-5 items-end gap-gutter-md px-gutter-lg py-gutter-md rounded-xl bg-roxo-profundo/95 border-2 border-lavanda-trilha">
+          <!-- 1. Roster (12 creatures) -->
+          <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-lg bg-dark-surface-container/90 text-papel-quente border border-lavanda-trilha/40 hover:bg-roxo-guardiao hover:-translate-y-1 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-headline-md text-lavanda-trilha" aria-hidden="true">groups</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-papel-quente">Elenco</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lavanda-trilha">12 CRIATURAS</span>
+          </button>
+
+          <!-- 2. Capture & Evolutions -->
+          <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-lg bg-dark-surface-container/90 text-papel-quente border border-lavanda-trilha/40 hover:bg-roxo-guardiao hover:-translate-y-1 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-headline-md text-ouro-farol" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-papel-quente">Captura &amp; ★</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lavanda-trilha">EVOLUÇÕES</span>
+          </button>
+
+          <!-- 3. Central Play (Stage / Chapter Selection) -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="anim-play -mt-8 flex flex-col items-center justify-center gap-gutter-xs py-gutter-lg px-gutter-lg rounded-xl bg-papel-quente text-roxo-profundo border-2 border-ouro-farol hover:bg-lavanda-trilha transition-colors duration-state-change">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-roxo-guardiao text-papel-quente border-2 border-roxo-profundo">
+              <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </span>
+            <span data-design-text-token="headline-md" class="font-display text-headline-md text-roxo-profundo">Jogar</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-roxo-guardiao">5 CAPÍTULOS</span>
+          </button>
+
+          <!-- 4. Synergies -->
+          <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-lg bg-dark-surface-container/90 text-papel-quente border border-lavanda-trilha/40 hover:bg-roxo-guardiao hover:-translate-y-1 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-headline-md text-lavanda-trilha" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-papel-quente">Sinergias</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lavanda-trilha">ROTAS &amp; BÔNUS</span>
+          </button>
+
+          <!-- 5. GLB Studio -->
+          <button type="button" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-sm rounded-lg bg-dark-surface-container/90 text-papel-quente border border-lavanda-trilha/40 hover:bg-roxo-guardiao hover:-translate-y-1 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-headline-md text-lavanda-trilha" aria-hidden="true">view_in_ar</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-papel-quente">Estúdio .GLB</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lavanda-trilha">MODELOS 3D</span>
+          </button>
+        </div>
+      </nav>
+    </footer>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bibitopia TD — Identidade Visual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,100,1,700..900;1,9..144,100,1,700..900&family=Recursive:wght@500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --deep-purple: #30204E;
+      --purple: #5B3A92;
+      --lavender: #B9A5E8;
+      --warm-paper: #F3E9D2;
+      --gold: #E8A317;
+      --neutral-bg: #F6F4EF;
+      --neutral-card: #FFFFFF;
+      --neutral-border: #E5E0D5;
+      --neutral-muted: #6A6178;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Recursive', system-ui, -apple-system, sans-serif;
+      background-color: var(--neutral-bg);
+      color: var(--deep-purple);
+      padding: 40px;
+      line-height: 1.45;
+    }
+
+    .sheet {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Header */
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--neutral-border);
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .sheet-kicker {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--neutral-muted);
+      margin-bottom: 6px;
+    }
+
+    .sheet-title {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: "SOFT" 100, "WONK" 1;
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--deep-purple);
+      letter-spacing: -0.02em;
+    }
+
+    .palette-strip {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--neutral-card);
+      border: 1px solid var(--neutral-border);
+      border-radius: 999px;
+      padding: 5px 11px 5px 6px;
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 11px;
+      color: var(--deep-purple);
+    }
+
+    .swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(48, 32, 78, 0.25);
+      flex-shrink: 0;
+    }
+
+    /* Section Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--neutral-card);
+      border: 1.5px solid var(--neutral-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-full {
+      grid-column: 1 / -1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--neutral-border);
+      background: #FAF9F6;
+    }
+
+    .card-num {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--purple);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .card-desc {
+      font-size: 12px;
+      color: var(--neutral-muted);
+    }
+
+    .stage {
+      padding: 36px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+
+    .stage-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 240px;
+    }
+
+    .stage-light {
+      background: #F9F8F5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 28px;
+      gap: 12px;
+    }
+
+    .stage-dark {
+      background: #30204E;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 28px;
+      gap: 12px;
+    }
+
+    .stage-label {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.65;
+    }
+
+    .stage-dark .stage-label {
+      color: var(--warm-paper);
+    }
+
+    /* App Icon Showcase */
+    .icon-showcase {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .icon-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 26px;
+      border: 2px solid var(--deep-purple);
+      background: var(--warm-paper);
+    }
+
+    .icon-tile-dark {
+      background: var(--deep-purple);
+      border-color: var(--deep-purple);
+    }
+
+    .icon-tile-sm {
+      border-radius: 14px;
+      border-width: 1.5px;
+    }
+
+    .icon-caption {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 11px;
+      color: var(--neutral-muted);
+    }
+
+    /* Custom SVG Typography Classes */
+    .wordmark-main {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: "SOFT" 100, "WONK" 1;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .wordmark-td {
+      font-family: 'Recursive', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <!-- Header -->
+    <header class="sheet-header">
+      <div>
+        <div class="sheet-kicker">Identidade Visual &bull; Caderno de Campo de Fantasia</div>
+        <h1 class="sheet-title">Bibitopia TD</h1>
+      </div>
+      <div class="palette-strip">
+        <div class="swatch"><span class="swatch-dot" style="background:#30204E;"></span>#30204E</div>
+        <div class="swatch"><span class="swatch-dot" style="background:#5B3A92;"></span>#5B3A92</div>
+        <div class="swatch"><span class="swatch-dot" style="background:#B9A5E8;"></span>#B9A5E8</div>
+        <div class="swatch"><span class="swatch-dot" style="background:#F3E9D2;"></span>#F3E9D2</div>
+        <div class="swatch"><span class="swatch-dot" style="background:#E8A317;"></span>#E8A317</div>
+      </div>
+    </header>
+
+    <div class="grid-2">
+      <!-- 1. Logo Principal Horizontal -->
+      <section class="card card-full">
+        <div class="card-header">
+          <span class="card-num">01 &mdash; Logo Principal Horizontal</span>
+          <span class="card-desc">Símbolo, mascote guardião e lettering em fundo claro e escuro</span>
+        </div>
+        <div class="stage-split">
+          <!-- Light Neutral -->
+          <div class="stage-light">
+            <svg width="460" height="144" viewBox="0 0 460 144" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bibitopia TD Logo Horizontal Claro">
+              <!-- Emblem: Winding Trail + Guardian Spirit + Sprout-Lantern -->
+              <g transform="translate(8, 2)">
+                <!-- Winding Map Trail -->
+                <path d="M 16 124 C 38 134, 56 112, 82 120 C 100 126, 114 114, 120 104" stroke="#30204E" stroke-width="11" stroke-linecap="round" fill="none"/>
+                <path d="M 16 124 C 38 134, 56 112, 82 120 C 100 126, 114 114, 120 104" stroke="#B9A5E8" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                <!-- Trail Waypoint Dots -->
+                <circle cx="32" cy="126" r="2.2" fill="#F3E9D2"/>
+                <circle cx="52" cy="121" r="2.2" fill="#F3E9D2"/>
+                <circle cx="96" cy="120" r="2.2" fill="#E8A317"/>
+
+                <!-- Sprout-Lantern Stem & Leaf -->
+                <path d="M 68 32 C 67 20, 76 12, 88 14" stroke="#30204E" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+                <path d="M 68 22 C 57 19, 52 11, 59 7 C 66 9, 69 16, 68 22 Z" fill="#B9A5E8" stroke="#30204E" stroke-width="2.6" stroke-linejoin="round"/>
+                <!-- Golden Lantern-Bud -->
+                <line x1="88" y1="14" x2="88" y2="19" stroke="#30204E" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M 88 19 C 94 21, 95 29, 88 32 C 81 29, 82 21, 88 19 Z" fill="#E8A317" stroke="#30204E" stroke-width="2.6" stroke-linejoin="round"/>
+                <circle cx="88" cy="25.5" r="1.8" fill="#F3E9D2"/>
+
+                <!-- Guardian Spirit Body (Asymmetric Floating Droplet-Flame) -->
+                <path d="M 68 32 C 90 32, 108 50, 107 72 C 106 92, 92 106, 72 110 C 62 112, 54 118, 46 114 C 50 107, 47 101, 42 94 C 36 84, 37 68, 44 52 C 50 39, 58 32, 68 32 Z" fill="#5B3A92" stroke="#30204E" stroke-width="3.6" stroke-linejoin="round"/>
+                <!-- Soft Lavender Belly Highlight -->
+                <path d="M 64 82 C 78 80, 90 86, 90 96 C 90 103, 79 107, 67 106 C 58 105, 54 97, 56 90 C 58 85, 61 82, 64 82 Z" fill="#B9A5E8" opacity="0.35"/>
+
+                <!-- Curious Friendly Eyes (No Teeth) -->
+                <ellipse cx="60" cy="66" rx="6.8" ry="8.4" fill="#F3E9D2" stroke="#30204E" stroke-width="2.6"/>
+                <circle cx="62" cy="67" r="3.4" fill="#30204E"/>
+                <circle cx="63.3" cy="65" r="1.2" fill="#F3E9D2"/>
+
+                <ellipse cx="83" cy="65" rx="7.8" ry="9.4" fill="#F3E9D2" stroke="#30204E" stroke-width="2.6"/>
+                <circle cx="85" cy="66" r="3.8" fill="#30204E"/>
+                <circle cx="86.5" cy="64" r="1.3" fill="#F3E9D2"/>
+
+                <!-- Gentle Closed-Mouth Smile -->
+                <path d="M 67 80 Q 73 85 79 80" stroke="#30204E" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <!-- Wordmark: Bibitopia TD -->
+              <g transform="translate(154, 0)">
+                <text x="0" y="84" class="wordmark-main" font-size="56" fill="#30204E">Bibitopia</text>
+                <!-- Balanced TD Badge -->
+                <g transform="translate(2, 96)">
+                  <rect x="0" y="0" width="44" height="22" rx="6" fill="#5B3A92" stroke="#30204E" stroke-width="2"/>
+                  <text x="22" y="15.5" text-anchor="middle" class="wordmark-td" font-size="12.5" fill="#F3E9D2">TD</text>
+                  <!-- Subtle Field-Notebook Rule + Gold Dot -->
+                  <line x1="54" y1="11" x2="236" y2="11" stroke="#B9A5E8" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 6"/>
+                  <circle cx="246" cy="11" r="3.5" fill="#E8A317" stroke="#30204E" stroke-width="1.5"/>
+                </g>
+              </g>
+            </svg>
+            <span class="stage-label">Fundo Claro Neutro</span>
+          </div>
+
+          <!-- Dark Purple -->
+          <div class="stage-dark">
+            <svg width="460" height="144" viewBox="0 0 460 144" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bibitopia TD Logo Horizontal Escuro">
+              <g transform="translate(8, 2)">
+                <!-- Winding Map Trail -->
+                <path d="M 16 124 C 38 134, 56 112, 82 120 C 100 126, 114 114, 120 104" stroke="#F3E9D2" stroke-width="10" stroke-linecap="round" fill="none"/>
+                <path d="M 16 124 C 38 134, 56 112, 82 120 C 100 126, 114 114, 120 104" stroke="#B9A5E8" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <circle cx="32" cy="126" r="2.2" fill="#30204E"/>
+                <circle cx="52" cy="121" r="2.2" fill="#30204E"/>
+                <circle cx="96" cy="120" r="2.2" fill="#E8A317"/>
+
+                <!-- Sprout-Lantern -->
+                <path d="M 68 32 C 67 20, 76 12, 88 14" stroke="#F3E9D2" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+                <path d="M 68 22 C 57 19, 52 11, 59 7 C 66 9, 69 16, 68 22 Z" fill="#B9A5E8" stroke="#F3E9D2" stroke-width="2.4" stroke-linejoin="round"/>
+                <line x1="88" y1="14" x2="88" y2="19" stroke="#F3E9D2" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M 88 19 C 94 21, 95 29, 88 32 C 81 29, 82 21, 88 19 Z" fill="#E8A317" stroke="#F3E9D2" stroke-width="2.4" stroke-linejoin="round"/>
+                <circle cx="88" cy="25.5" r="1.8" fill="#F3E9D2"/>
+
+                <!-- Guardian Spirit Body -->
+                <path d="M 68 32 C 90 32, 108 50, 107 72 C 106 92, 92 106, 72 110 C 62 112, 54 118, 46 114 C 50 107, 47 101, 42 94 C 36 84, 37 68, 44 52 C 50 39, 58 32, 68 32 Z" fill="#5B3A92" stroke="#F3E9D2" stroke-width="3.4" stroke-linejoin="round"/>
+                <path d="M 64 82 C 78 80, 90 86, 90 96 C 90 103, 79 107, 67 106 C 58 105, 54 97, 56 90 C 58 85, 61 82, 64 82 Z" fill="#B9A5E8" opacity="0.35"/>
+
+                <!-- Eyes -->
+                <ellipse cx="60" cy="66" rx="6.8" ry="8.4" fill="#F3E9D2" stroke="#30204E" stroke-width="2.4"/>
+                <circle cx="62" cy="67" r="3.4" fill="#30204E"/>
+                <circle cx="63.3" cy="65" r="1.2" fill="#F3E9D2"/>
+
+                <ellipse cx="83" cy="65" rx="7.8" ry="9.4" fill="#F3E9D2" stroke="#30204E" stroke-width="2.4"/>
+                <circle cx="85" cy="66" r="3.8" fill="#30204E"/>
+                <circle cx="86.5" cy="64" r="1.3" fill="#F3E9D2"/>
+
+                <path d="M 67 80 Q 73 85 79 80" stroke="#F3E9D2" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <!-- Wordmark: Bibitopia TD -->
+              <g transform="translate(154, 0)">
+                <text x="0" y="84" class="wordmark-main" font-size="56" fill="#F3E9D2">Bibitopia</text>
+                <g transform="translate(2, 96)">
+                  <rect x="0" y="0" width="44" height="22" rx="6" fill="#B9A5E8"/>
+                  <text x="22" y="15.5" text-anchor="middle" class="wordmark-td" font-size="12.5" fill="#30204E">TD</text>
+                  <line x1="54" y1="11" x2="236" y2="11" stroke="#5B3A92" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 6"/>
+                  <circle cx="246" cy="11" r="3.5" fill="#E8A317"/>
+                </g>
+              </g>
+            </svg>
+            <span class="stage-label">Fundo Escuro (#30204E)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Versão Compacta Empilhada -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-num">02 &mdash; Versão Compacta Empilhada</span>
+          <span class="card-desc">Uso vertical / título de abertura</span>
+        </div>
+        <div class="stage" style="background:#F9F8F5;">
+          <svg width="280" height="230" viewBox="0 0 280 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bibitopia TD Versão Empilhada">
+            <!-- Centered Emblem -->
+            <g transform="translate(72, 6)">
+              <path d="M 16 124 C 38 134, 56 112, 82 120 C 100 126, 114 114, 120 104" stroke="#30204E" stroke-width="11" stroke-linecap="round" fill="none"/>
+              <path d="M 16 124 C 38 134, 56 112, 82 120 C 100 126, 114 114, 120 104" stroke="#B9A5E8" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+              <circle cx="32" cy="126" r="2.2" fill="#F3E9D2"/>
+              <circle cx="52" cy="121" r="2.2" fill="#F3E9D2"/>
+              <circle cx="96" cy="120" r="2.2" fill="#E8A317"/>
+
+              <path d="M 68 32 C 67 20, 76 12, 88 14" stroke="#30204E" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+              <path d="M 68 22 C 57 19, 52 11, 59 7 C 66 9, 69 16, 68 22 Z" fill="#B9A5E8" stroke="#30204E" stroke-width="2.6" stroke-linejoin="round"/>
+              <line x1="88" y1="14" x2="88" y2="19" stroke="#30204E" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M 88 19 C 94 21, 95 29, 88 32 C 81 29, 82 21, 88 19 Z" fill="#E8A317" stroke="#30204E" stroke-width="2.6" stroke-linejoin="round"/>
+              <circle cx="88" cy="25.5" r="1.8" fill="#F3E9D2"/>
+
+              <path d="M 68 32 C 90 32, 108 50, 107 72 C 106 92, 92 106, 72 110 C 62 112, 54 118, 46 114 C 50 107, 47 101, 42 94 C 36 84, 37 68, 44 52 C 50 39, 58 32, 68 32 Z" fill="#5B3A92" stroke="#30204E" stroke-width="3.6" stroke-linejoin="round"/>
+              <path d="M 64 82 C 78 80, 90 86, 90 96 C 90 103, 79 107, 67 106 C 58 105, 54 97, 56 90 C 58 85, 61 82, 64 82 Z" fill="#B9A5E8" opacity="0.35"/>
+
+              <ellipse cx="60" cy="66" rx="6.8" ry="8.4" fill="#F3E9D2" stroke="#30204E" stroke-width="2.6"/>
+              <circle cx="62" cy="67" r="3.4" fill="#30204E"/>
+              <circle cx="63.3" cy="65" r="1.2" fill="#F3E9D2"/>
+
+              <ellipse cx="83" cy="65" rx="7.8" ry="9.4" fill="#F3E9D2" stroke="#30204E" stroke-width="2.6"/>
+              <circle cx="85" cy="66" r="3.8" fill="#30204E"/>
+              <circle cx="86.5" cy="64" r="1.3" fill="#F3E9D2"/>
+
+              <path d="M 67 80 Q 73 85 79 80" stroke="#30204E" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Stacked Wordmark -->
+            <text x="140" y="186" text-anchor="middle" class="wordmark-main" font-size="46" fill="#30204E">Bibitopia</text>
+            <g transform="translate(92, 198)">
+              <line x1="0" y1="11" x2="20" y2="11" stroke="#B9A5E8" stroke-width="2" stroke-linecap="round"/>
+              <rect x="26" y="0" width="44" height="22" rx="6" fill="#5B3A92" stroke="#30204E" stroke-width="2"/>
+              <text x="48" y="15.5" text-anchor="middle" class="wordmark-td" font-size="12" fill="#F3E9D2">TD</text>
+              <line x1="76" y1="11" x2="96" y2="11" stroke="#B9A5E8" stroke-width="2" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- 3. Símbolo / Mascote Isolado (Ícone de Aplicativo) -->
+      <section class="card">
+        <div class="card-header">
+          <span class="card-num">03 &mdash; Símbolo Isolado / Ícone de App</span>
+          <span class="card-desc">Leitura em escala grande e reduzida</span>
+        </div>
+        <div class="stage" style="background:#F9F8F5;">
+          <div class="icon-showcase">
+            <!-- Large Warm Paper Tile -->
+            <div class="icon-item">
+              <div class="icon-tile" style="width:128px; height:128px;">
+                <svg width="108" height="108" viewBox="0 0 136 136" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ícone de Aplicativo Claro">
+                  <path d="M 16 120 C 38 130, 56 108, 82 116 C 100 122, 114 110, 120 100" stroke="#30204E" stroke-width="11" stroke-linecap="round" fill="none"/>
+                  <path d="M 16 120 C 38 130, 56 108, 82 116 C 100 122, 114 110, 120 100" stroke="#B9A5E8" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                  <circle cx="96" cy="116" r="2.4" fill="#E8A317"/>
+                  <path d="M 68 30 C 67 18, 76 10, 88 12" stroke="#30204E" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+                  <path d="M 68 20 C 57 17, 52 9, 59 5 C 66 7, 69 14, 68 20 Z" fill="#B9A5E8" stroke="#30204E" stroke-width="2.8" stroke-linejoin="round"/>
+                  <line x1="88" y1="12" x2="88" y2="17" stroke="#30204E" stroke-width="2.8" stroke-linecap="round"/>
+                  <path d="M 88 17 C 94 19, 95 27, 88 30 C 81 27, 82 19, 88 17 Z" fill="#E8A317" stroke="#30204E" stroke-width="2.8" stroke-linejoin="round"/>
+                  <path d="M 68 30 C 90 30, 108 48, 107 70 C 106 90, 92 104, 72 108 C 62 110, 54 116, 46 112 C 50 105, 47 99, 42 92 C 36 82, 37 66, 44 50 C 50 37, 58 30, 68 30 Z" fill="#5B3A92" stroke="#30204E" stroke-width="3.8" stroke-linejoin="round"/>
+                  <ellipse cx="60" cy="64" rx="7" ry="8.6" fill="#F3E9D2" stroke="#30204E" stroke-width="2.8"/>
+                  <circle cx="62" cy="65" r="3.5" fill="#30204E"/>
+                  <ellipse cx="83" cy="63" rx="8" ry="9.6" fill="#F3E9D2" stroke="#30204E" stroke-width="2.8"/>
+                  <circle cx="85" cy="64" r="3.9" fill="#30204E"/>
+                  <path d="M 67 78 Q 73 83 79 78" stroke="#30204E" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+              <span class="icon-caption">128px &bull; Claro</span>
+            </div>
+
+            <!-- Large Dark Tile -->
+            <div class="icon-item">
+              <div class="icon-tile icon-tile-dark" style="width:128px; height:128px;">
+                <svg width="108" height="108" viewBox="0 0 136 136" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ícone de Aplicativo Escuro">
+                  <path d="M 16 120 C 38 130, 56 108, 82 116 C 100 122, 114 110, 120 100" stroke="#F3E9D2" stroke-width="10" stroke-linecap="round" fill="none"/>
+                  <path d="M 16 120 C 38 130, 56 108, 82 116 C 100 122, 114 110, 120 100" stroke="#B9A5E8" stroke-width="5" stroke-linecap="round" fill="none"/>
+                  <circle cx="96" cy="116" r="2.4" fill="#E8A317"/>
+                  <path d="M 68 30 C 67 18, 76 10, 88 12" stroke="#F3E9D2" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+                  <path d="M 68 20 C 57 17, 52 9, 59 5 C 66 7, 69 14, 68 20 Z" fill="#B9A5E8" stroke="#F3E9D2" stroke-width="2.6" stroke-linejoin="round"/>
+                  <line x1="88" y1="12" x2="88" y2="17" stroke="#F3E9D2" stroke-width="2.6" stroke-linecap="round"/>
+                  <path d="M 88 17 C 94 19, 95 27, 88 30 C 81 27, 82 19, 88 17 Z" fill="#E8A317" stroke="#F3E9D2" stroke-width="2.6" stroke-linejoin="round"/>
+                  <path d="M 68 30 C 90 30, 108 48, 107 70 C 106 90, 92 104, 72 108 C 62 110, 54 116, 46 112 C 50 105, 47 99, 42 92 C 36 82, 37 66, 44 50 C 50 37, 58 30, 68 30 Z" fill="#5B3A92" stroke="#F3E9D2" stroke-width="3.6" stroke-linejoin="round"/>
+                  <ellipse cx="60" cy="64" rx="7" ry="8.6" fill="#F3E9D2" stroke="#30204E" stroke-width="2.6"/>
+                  <circle cx="62" cy="65" r="3.5" fill="#30204E"/>
+                  <ellipse cx="83" cy="63" rx="8" ry="9.6" fill="#F3E9D2" stroke="#30204E" stroke-width="2.6"/>
+                  <circle cx="85" cy="64" r="3.9" fill="#30204E"/>
+                  <path d="M 67 78 Q 73 83 79 78" stroke="#F3E9D2" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+              <span class="icon-caption">128px &bull; Escuro</span>
+            </div>
+
+            <!-- Small Scale Legibility Check -->
+            <div class="icon-item">
+              <div class="icon-tile icon-tile-sm" style="width:52px; height:52px;">
+                <svg width="42" height="42" viewBox="0 0 136 136" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ícone 52px">
+                  <path d="M 16 120 C 38 130, 56 108, 82 116 C 100 122, 114 110, 120 100" stroke="#30204E" stroke-width="12" stroke-linecap="round" fill="none"/>
+                  <path d="M 16 120 C 38 130, 56 108, 82 116 C 100 122, 114 110, 120 100" stroke="#B9A5E8" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+                  <path d="M 68 30 C 67 18, 76 10, 88 12" stroke="#30204E" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                  <path d="M 68 20 C 57 17, 52 9, 59 5 C 66 7, 69 14, 68 20 Z" fill="#B9A5E8" stroke="#30204E" stroke-width="3.5" stroke-linejoin="round"/>
+                  <path d="M 88 17 C 94 19, 95 27, 88 30 C 81 27, 82 19, 88 17 Z" fill="#E8A317" stroke="#30204E" stroke-width="3.5" stroke-linejoin="round"/>
+                  <path d="M 68 30 C 90 30, 108 48, 107 70 C 106 90, 92 104, 72 108 C 62 110, 54 116, 46 112 C 50 105, 47 99, 42 92 C 36 82, 37 66, 44 50 C 50 37, 58 30, 68 30 Z" fill="#5B3A92" stroke="#30204E" stroke-width="4.5" stroke-linejoin="round"/>
+                  <ellipse cx="60" cy="64" rx="7.5" ry="9" fill="#F3E9D2"/>
+                  <circle cx="62" cy="65" r="3.8" fill="#30204E"/>
+                  <ellipse cx="83" cy="63" rx="8.5" ry="10" fill="#F3E9D2"/>
+                  <circle cx="85" cy="64" r="4.2" fill="#30204E"/>
+                </svg>
+              </div>
+              <span class="icon-caption">52px</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Versões Monocromáticas -->
+      <section class="card card-full">
+        <div class="card-header">
+          <span class="card-num">04 &mdash; Versões Monocromáticas (Escura e Clara)</span>
+          <span class="card-desc">Aplicação em 1 cor para carimbos, impressos e alto contraste</span>
+        </div>
+        <div class="stage-split">
+          <!-- Mono Dark on Light -->
+          <div class="stage-light">
+            <svg width="420" height="128" viewBox="0 0 420 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bibitopia TD Monocromático Escuro">
+              <g transform="translate(8, 2) scale(0.88)">
+                <path d="M 16 124 C 38 134, 56 112, 82 120 C 100 126, 114 114, 120 104" stroke="#30204E" stroke-width="9" stroke-linecap="round" fill="none"/>
+                <path d="M 68 32 C 67 20, 76 12, 88 14" stroke="#30204E" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+                <path d="M 68 22 C 57 19, 52 11, 59 7 C 66 9, 69 16, 68 22 Z" fill="#30204E"/>
+                <line x1="88" y1="14" x2="88" y2="19" stroke="#30204E" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M 88 19 C 94 21, 95 29, 88 32 C 81 29, 82 21, 88 19 Z" fill="#30204E"/>
+                <path d="M 68 32 C 90 32, 108 50, 107 72 C 106 92, 92 106, 72 110 C 62 112, 54 118, 46 114 C 50 107, 47 101, 42 94 C 36 84, 37 68, 44 52 C 50 39, 58 32, 68 32 Z" fill="#30204E"/>
+                <!-- Negative-space eyes & smile -->
+                <ellipse cx="60" cy="66" rx="7" ry="8.6" fill="#F9F8F5"/>
+                <circle cx="62" cy="67" r="3.4" fill="#30204E"/>
+                <ellipse cx="83" cy="65" rx="8" ry="9.6" fill="#F9F8F5"/>
+                <circle cx="85" cy="66" r="3.8" fill="#30204E"/>
+                <path d="M 67 80 Q 73 85 79 80" stroke="#F9F8F5" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+              </g>
+              <g transform="translate(136, 0)">
+                <text x="0" y="76" class="wordmark-main" font-size="50" fill="#30204E">Bibitopia</text>
+                <g transform="translate(2, 88)">
+                  <rect x="0" y="0" width="40" height="20" rx="5" fill="#30204E"/>
+                  <text x="20" y="14" text-anchor="middle" class="wordmark-td" font-size="11.5" fill="#F9F8F5">TD</text>
+                  <line x1="48" y1="10" x2="220" y2="10" stroke="#30204E" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 6"/>
+                </g>
+              </g>
+            </svg>
+            <span class="stage-label">Monocromático Escuro (#30204E)</span>
+          </div>
+
+          <!-- Mono Light on Dark -->
+          <div class="stage-dark">
+            <svg width="420" height="128" viewBox="0 0 420 128" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bibitopia TD Monocromático Claro">
+              <g transform="translate(8, 2) scale(0.88)">
+                <path d="M 16 124 C 38 134, 56 112, 82 120 C 100 126, 114 114, 120 104" stroke="#F3E9D2" stroke-width="9" stroke-linecap="round" fill="none"/>
+                <path d="M 68 32 C 67 20, 76 12, 88 14" stroke="#F3E9D2" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+                <path d="M 68 22 C 57 19, 52 11, 59 7 C 66 9, 69 16, 68 22 Z" fill="#F3E9D2"/>
+                <line x1="88" y1="14" x2="88" y2="19" stroke="#F3E9D2" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M 88 19 C 94 21, 95 29, 88 32 C 81 29, 82 21, 88 19 Z" fill="#F3E9D2"/>
+                <path d="M 68 32 C 90 32, 108 50, 107 72 C 106 92, 92 106, 72 110 C 62 112, 54 118, 46 114 C 50 107, 47 101, 42 94 C 36 84, 37 68, 44 52 C 50 39, 58 32, 68 32 Z" fill="#F3E9D2"/>
+                <!-- Negative-space eyes & smile -->
+                <ellipse cx="60" cy="66" rx="7" ry="8.6" fill="#30204E"/>
+                <circle cx="62" cy="67" r="3.4" fill="#F3E9D2"/>
+                <ellipse cx="83" cy="65" rx="8" ry="9.6" fill="#30204E"/>
+                <circle cx="85" cy="66" r="3.8" fill="#F3E9D2"/>
+                <path d="M 67 80 Q 73 85 79 80" stroke="#30204E" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+              </g>
+              <g transform="translate(136, 0)">
+                <text x="0" y="76" class="wordmark-main" font-size="50" fill="#F3E9D2">Bibitopia</text>
+                <g transform="translate(2, 88)">
+                  <rect x="0" y="0" width="40" height="20" rx="5" fill="#F3E9D2"/>
+                  <text x="20" y="14" text-anchor="middle" class="wordmark-td" font-size="11.5" fill="#30204E">TD</text>
+                  <line x1="48" y1="10" x2="220" y2="10" stroke="#F3E9D2" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 6"/>
+                </g>
+              </g>
+            </svg>
+            <span class="stage-label">Monocromático Claro (#F3E9D2)</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

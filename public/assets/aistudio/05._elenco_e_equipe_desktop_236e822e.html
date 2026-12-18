@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05. Elenco e Equipe (Desktop) — Bibitopia TD</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'roxo-profundo': '#30204E',
+        'roxo-guardiao': '#5B3A92',
+        'lavanda-trilha': '#B9A5E8',
+        'papel-quente': '#F3E9D2',
+        'ouro-farol': '#E8A317',
+        'papel-neutro': '#F6F4EF',
+        'borda-papel': '#E5E0D5',
+        'texto-suave': '#5E5370',
+        'light-primary': '#5B3A92',
+        'light-on-primary': '#F3E9D2',
+        'light-secondary': '#30204E',
+        'light-on-secondary': '#F3E9D2',
+        'light-surface': '#F6F4EF',
+        'light-on-surface': '#30204E',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#30204E',
+        'light-surface-warm': '#F3E9D2',
+        'light-on-surface-warm': '#30204E',
+        'light-outline': '#30204E',
+        'light-outline-subtle': '#E5E0D5',
+        'dark-primary': '#B9A5E8',
+        'dark-on-primary': '#30204E',
+        'dark-secondary': '#5B3A92',
+        'dark-on-secondary': '#F3E9D2',
+        'dark-surface': '#30204E',
+        'dark-on-surface': '#F3E9D2',
+        'dark-surface-container': '#3E2B63',
+        'dark-on-surface-container': '#F3E9D2',
+        'dark-outline': '#F3E9D2',
+        'dark-outline-subtle': '#5B3A92',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,100,1,700..900&amp;family=Recursive:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col gap-gutter-xl p-section max-w-[1920px] mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="flex items-center justify-between border-b-2 border-light-outline-subtle pb-gutter-lg">
+      <div class="flex items-center gap-gutter-lg">
+        <button type="button" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container border-2 border-light-outline font-label">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Voltar</span>
+        </button>
+        <h1 class="font-headline text-headline-lg">Elenco e Equipe</h1>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <input type="search" placeholder="Buscar criatura..." class="w-64 rounded-md border-2 border-light-outline bg-light-surface-container px-gutter-md py-gutter-sm text-body-md">
+      </div>
+    </header>
+
+    <!-- Filters: Confirmed Classes & Factions -->
+    <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-mono text-mono-sm text-texto-suave">CLASSES:</span>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary border border-light-outline font-label text-label-sm">Atirador</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-subtle font-label text-label-sm">Ataque em Área</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-subtle font-label text-label-sm">Suporte de Campo</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-subtle font-label text-label-sm">Caçador de Pesados</button>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-mono text-mono-sm text-texto-suave">FACÇÕES:</span>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-lavanda-trilha border border-light-outline font-label text-label-sm">Fera</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-subtle font-label text-label-sm">Místico</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-subtle font-label text-label-sm">Combate</button>
+        <button type="button" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container border border-light-outline-subtle font-label text-label-sm">Aço</button>
+      </div>
+    </div>
+
+    <main class="grid grid-cols-12 gap-gutter-xl flex-1">
+      <!-- Left: 6 Team Slots -->
+      <aside class="col-span-4 bg-light-surface-warm border-2 border-light-outline rounded-xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-light-outline-subtle pb-gutter-sm">
+          <h2 class="font-headline text-headline-md">Equipe Ativa</h2>
+          <span class="font-mono text-mono-md">6 / 6</span>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="p-gutter-md rounded-lg bg-light-surface-container border-2 border-light-outline flex items-center justify-between"><span class="font-title text-title-md">1. Cipoalho</span><button type="button" class="font-label text-label-sm text-roxo-guardiao">Banco</button></div>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container border-2 border-light-outline flex items-center justify-between"><span class="font-title text-title-md">2. Lamparim</span><button type="button" class="font-label text-label-sm text-roxo-guardiao">Banco</button></div>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container border-2 border-light-outline flex items-center justify-between"><span class="font-title text-title-md">3. Conchelo</span><button type="button" class="font-label text-label-sm text-roxo-guardiao">Banco</button></div>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container border-2 border-light-outline flex items-center justify-between"><span class="font-title text-title-md">4. Zunzal</span><button type="button" class="font-label text-label-sm text-roxo-guardiao">Banco</button></div>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container border-2 border-light-outline flex items-center justify-between"><span class="font-title text-title-md">5. Bumbatu</span><button type="button" class="font-label text-label-sm text-roxo-guardiao">Banco</button></div>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container border-2 border-light-outline flex items-center justify-between"><span class="font-title text-title-md">6. Birutim</span><button type="button" class="font-label text-label-sm text-roxo-guardiao">Banco</button></div>
+        </div>
+      </aside>
+
+      <!-- Right: All 8 Allied Guardians Grid -->
+      <section class="col-span-8 grid grid-cols-4 gap-gutter-md">
+        <article class="bg-light-surface-container border-2 border-light-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex justify-between items-center"><h3 class="font-title text-title-md">Cipoalho</h3><span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-roxo-profundo text-ouro-farol">1★</span></div>
+          <div class="h-24 rounded-md bg-light-surface border border-light-outline-subtle flex items-center justify-center font-mono text-mono-sm text-texto-suave">RETRATO</div>
+          <div class="flex gap-gutter-xs"><button type="button" class="flex-1 py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">75₽</button><button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-warm border border-light-outline font-label text-label-sm">.GLB</button></div>
+        </article>
+        <article class="bg-light-surface-container border-2 border-light-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex justify-between items-center"><h3 class="font-title text-title-md">Lamparim</h3><span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-roxo-profundo text-ouro-farol">1★</span></div>
+          <div class="h-24 rounded-md bg-light-surface border border-light-outline-subtle flex items-center justify-center font-mono text-mono-sm text-texto-suave">RETRATO</div>
+          <div class="flex gap-gutter-xs"><button type="button" class="flex-1 py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">75₽</button><button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-warm border border-light-outline font-label text-label-sm">.GLB</button></div>
+        </article>
+        <article class="bg-light-surface-container border-2 border-light-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex justify-between items-center"><h3 class="font-title text-title-md">Conchelo</h3><span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-roxo-profundo text-ouro-farol">1★</span></div>
+          <div class="h-24 rounded-md bg-light-surface border border-light-outline-subtle flex items-center justify-center font-mono text-mono-sm text-texto-suave">RETRATO</div>
+          <div class="flex gap-gutter-xs"><button type="button" class="flex-1 py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">75₽</button><button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-warm border border-light-outline font-label text-label-sm">.GLB</button></div>
+        </article>
+        <article class="bg-light-surface-container border-2 border-light-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex justify-between items-center"><h3 class="font-title text-title-md">Zunzal</h3><span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-roxo-profundo text-ouro-farol">1★</span></div>
+          <div class="h-24 rounded-md bg-light-surface border border-light-outline-subtle flex items-center justify-center font-mono text-mono-sm text-texto-suave">RETRATO</div>
+          <div class="flex gap-gutter-xs"><button type="button" class="flex-1 py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">75₽</button><button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-warm border border-light-outline font-label text-label-sm">.GLB</button></div>
+        </article>
+        <article class="bg-light-surface-container border-2 border-light-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex justify-between items-center"><h3 class="font-title text-title-md">Bumbatu</h3><span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-roxo-profundo text-ouro-farol">1★</span></div>
+          <div class="h-24 rounded-md bg-light-surface border border-light-outline-subtle flex items-center justify-center font-mono text-mono-sm text-texto-suave">RETRATO</div>
+          <div class="flex gap-gutter-xs"><button type="button" class="flex-1 py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">75₽</button><button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-warm border border-light-outline font-label text-label-sm">.GLB</button></div>
+        </article>
+        <article class="bg-light-surface-container border-2 border-light-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex justify-between items-center"><h3 class="font-title text-title-md">Quartzico</h3><span class="font-mono text-mono-sm text-texto-suave">BANCO</span></div>
+          <div class="h-24 rounded-md bg-light-surface border border-light-outline-subtle flex items-center justify-center font-mono text-mono-sm text-texto-suave">RETRATO</div>
+          <div class="flex gap-gutter-xs"><button type="button" class="flex-1 py-gutter-xs rounded-sm bg-light-surface-warm border border-light-outline font-label text-label-sm">Escalar</button><button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-warm border border-light-outline font-label text-label-sm">.GLB</button></div>
+        </article>
+        <article class="bg-light-surface-container border-2 border-light-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex justify-between items-center"><h3 class="font-title text-title-md">Birutim</h3><span class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-roxo-profundo text-ouro-farol">1★</span></div>
+          <div class="h-24 rounded-md bg-light-surface border border-light-outline-subtle flex items-center justify-center font-mono text-mono-sm text-texto-suave">RETRATO</div>
+          <div class="flex gap-gutter-xs"><button type="button" class="flex-1 py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">75₽</button><button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-warm border border-light-outline font-label text-label-sm">.GLB</button></div>
+        </article>
+        <article class="bg-light-surface-container border-2 border-light-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex justify-between items-center"><h3 class="font-title text-title-md">Nevoar</h3><span class="font-mono text-mono-sm text-texto-suave">BANCO</span></div>
+          <div class="h-24 rounded-md bg-light-surface border border-light-outline-subtle flex items-center justify-center font-mono text-mono-sm text-texto-suave">RETRATO</div>
+          <div class="flex gap-gutter-xs"><button type="button" class="flex-1 py-gutter-xs rounded-sm bg-light-surface-warm border border-light-outline font-label text-label-sm">Escalar</button><button type="button" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-warm border border-light-outline font-label text-label-sm">.GLB</button></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

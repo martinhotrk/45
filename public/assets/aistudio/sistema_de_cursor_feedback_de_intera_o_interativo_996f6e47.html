@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bibitopia TD — Sistema de Cursor e Feedback de Interação</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,100,1,700;9..144,100,1,800&family=Recursive:wght@500;600;700;800&family=Spline+Sans+Mono:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --roxo-profundo: #30204E;
+    --roxo-guardiao: #5B3A92;
+    --lavanda-trilha: #B9A5E8;
+    --papel-quente: #F3E9D2;
+    --papel-neutro: #F6F4EF;
+    --ouro-farol: #E8A317;
+    --borda-papel: #E5E0D5;
+    --texto-suave: #5E5370;
+    --ardosia: #7A728A;
+    --ardosia-claro: #C4BECE;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    width: 1280px;
+    background: var(--papel-neutro);
+    color: var(--roxo-profundo);
+    font-family: 'Recursive', sans-serif;
+    padding: 40px 44px 44px;
+    line-height: 1.4;
+  }
+
+  /* Header */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 3px solid var(--roxo-profundo);
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+  }
+  .kicker {
+    display: inline-block;
+    background: var(--papel-quente);
+    border: 2px solid var(--roxo-profundo);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--roxo-guardiao);
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.08;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+    color: var(--roxo-profundo);
+  }
+  .subtitle {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--texto-suave);
+    margin-top: 6px;
+  }
+  .header-meta {
+    text-align: right;
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--texto-suave);
+  }
+  .header-meta strong {
+    display: block;
+    color: var(--roxo-profundo);
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+
+  /* Section Titles */
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+  }
+  .sec-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 800;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  }
+  .sec-tag {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--roxo-guardiao);
+  }
+
+  /* 1. Cursor Family Grid */
+  .cursor-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .c-card {
+    background: #FFFFFF;
+    border: 2.5px solid var(--roxo-profundo);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 0 var(--roxo-profundo);
+  }
+  .c-stage {
+    height: 158px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 2px solid var(--roxo-profundo);
+    position: relative;
+  }
+  .c-half-light {
+    background: var(--papel-quente);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1.5px dashed rgba(48, 32, 78, 0.22);
+    position: relative;
+  }
+  .c-half-dark {
+    background: var(--roxo-profundo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .half-lbl {
+    position: absolute;
+    bottom: 8px;
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    opacity: 0.65;
+  }
+  .c-half-light .half-lbl { color: var(--roxo-profundo); }
+  .c-half-dark .half-lbl { color: var(--papel-quente); }
+
+  .c-real-chip {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(243, 233, 210, 0.92);
+    border: 1.5px solid var(--roxo-profundo);
+    border-radius: 8px;
+    padding: 3px 6px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--roxo-profundo);
+  }
+
+  .c-body {
+    padding: 14px 16px 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .c-num {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--roxo-guardiao);
+    margin-bottom: 2px;
+  }
+  .c-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--roxo-profundo);
+    margin-bottom: 6px;
+  }
+  .c-desc {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--texto-suave);
+    line-height: 1.38;
+  }
+  .c-spec {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1.5px dashed var(--borda-papel);
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--roxo-profundo);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* Click animation preview in card 4 */
+  @keyframes clickCompress {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    40%, 55% { transform: scale(0.84) rotate(-5deg) translate(2px, 3px); }
+  }
+  @keyframes ringPulse {
+    0% { transform: scale(0.4); opacity: 0; }
+    35% { opacity: 0.95; }
+    100% { transform: scale(1.45); opacity: 0; }
+  }
+  .anim-click { animation: clickCompress 1.8s ease-in-out infinite; transform-origin: 8px 6px; }
+  .anim-ring { animation: ringPulse 1.8s ease-out infinite; transform-origin: center; }
+
+  /* 2. Middle Row: Ground Ring 1.35u + Responsiveness */
+  .mid-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 18px;
+    margin-bottom: 28px;
+  }
+  .panel {
+    background: #FFFFFF;
+    border: 2.5px solid var(--roxo-profundo);
+    border-radius: 22px;
+    padding: 20px 22px;
+    box-shadow: 0 4px 0 var(--roxo-profundo);
+  }
+  .panel-dark {
+    background: var(--roxo-profundo);
+    color: var(--papel-quente);
+    border: 2.5px solid var(--roxo-profundo);
+    border-radius: 22px;
+    padding: 20px 22px;
+    box-shadow: 0 4px 0 #1A102E;
+  }
+
+  .tile-states {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .tile-box {
+    background: var(--papel-quente);
+    border: 2px solid var(--roxo-profundo);
+    border-radius: 16px;
+    padding: 12px;
+    text-align: center;
+  }
+  .tile-svg-wrap {
+    height: 98px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+  }
+  .tile-lbl {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--roxo-profundo);
+  }
+  .tile-sub {
+    font-size: 12px;
+    color: var(--texto-suave);
+    margin-top: 2px;
+  }
+
+  .resp-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .resp-item {
+    background: rgba(243, 233, 210, 0.08);
+    border: 2px solid rgba(185, 165, 232, 0.35);
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .resp-badge {
+    align-self: flex-start;
+    background: var(--ouro-farol);
+    color: var(--roxo-profundo);
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .resp-badge.mob {
+    background: var(--lavanda-trilha);
+    color: var(--roxo-profundo);
+  }
+  .resp-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--papel-quente);
+  }
+  .resp-text {
+    font-size: 12.5px;
+    color: var(--lavanda-trilha);
+    line-height: 1.4;
+  }
+
+  /* 3. Interactive Sandbox */
+  .sandbox-panel {
+    background: var(--roxo-profundo);
+    border: 3px solid var(--roxo-profundo);
+    border-radius: 24px;
+    padding: 22px 24px;
+    color: var(--papel-quente);
+    box-shadow: 0 6px 0 #1A102E;
+  }
+  .sandbox-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .sandbox-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 800;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  }
+  .sandbox-sub {
+    font-size: 13px;
+    color: var(--lavanda-trilha);
+    margin-top: 2px;
+  }
+  .mode-switch {
+    display: inline-flex;
+    background: #211538;
+    border: 2px solid var(--lavanda-trilha);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 4px;
+  }
+  .mode-btn {
+    border: none;
+    background: transparent;
+    color: var(--lavanda-trilha);
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .mode-btn.active {
+    background: var(--ouro-farol);
+    color: var(--roxo-profundo);
+  }
+
+  .sandbox-body {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .board-wrap {
+    background: #43573A;
+    background-image: radial-gradient(rgba(243, 233, 210, 0.08) 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
+    border: 2.5px solid var(--papel-quente);
+    border-radius: 18px;
+    padding: 24px 28px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 290px;
+  }
+  .board-wrap.desktop-cursor { cursor: none; }
+  .board-wrap.desktop-cursor * { cursor: none !important; }
+
+  .iso-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 108px);
+    grid-template-rows: repeat(3, 76px);
+    gap: 8px;
+    transform: perspective(760px) rotateX(24deg);
+    transform-style: preserve-3d;
+  }
+  .cell {
+    border-radius: 14px;
+    border: 2px solid rgba(48, 32, 78, 0.45);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.12s ease, background 0.15s ease;
+    user-select: none;
+  }
+  .cell.grass {
+    background: #6E8B54;
+    box-shadow: inset 0 -4px 0 #587241;
+  }
+  .cell.path {
+    background: #D6C29F;
+    box-shadow: inset 0 -4px 0 #B8A27C;
+    border-color: rgba(48, 32, 78, 0.32);
+  }
+  .cell.rock {
+    background: #6A637A;
+    box-shadow: inset 0 -4px 0 #4F495E;
+  }
+  .cell.tower {
+    background: #6E8B54;
+    box-shadow: inset 0 -4px 0 #587241;
+  }
+
+  /* Ground selection ring inside cell */
+  .cell-ring {
+    position: absolute;
+    inset: 4px;
+    border-radius: 11px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s ease, transform 0.12s ease;
+  }
+  .cell.grass:hover .cell-ring,
+  .cell.grass.selected .cell-ring,
+  .cell.tower:hover .cell-ring,
+  .cell.tower.selected .cell-ring {
+    opacity: 1;
+    border: 3px solid var(--ouro-farol);
+    background: rgba(232, 163, 23, 0.18);
+    box-shadow: 0 0 0 2px rgba(48, 32, 78, 0.55);
+  }
+  .cell.path:hover .cell-ring,
+  .cell.rock:hover .cell-ring,
+  .cell.path.selected .cell-ring,
+  .cell.rock.selected .cell-ring {
+    opacity: 1;
+    border: 2.5px dashed rgba(243, 233, 210, 0.65);
+    background: rgba(48, 32, 78, 0.18);
+  }
+  .cell.clicking .cell-ring {
+    transform: scale(0.92);
+  }
+
+  .cell-tag {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(48, 32, 78, 0.58);
+    pointer-events: none;
+  }
+  .cell.grass .cell-tag { color: rgba(243, 233, 210, 0.72); }
+  .cell.rock .cell-tag { color: rgba(243, 233, 210, 0.72); }
+
+  /* Floating custom cursor inside sandbox */
+  #live-cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    pointer-events: none;
+    z-index: 30;
+    display: none;
+    transform-origin: 4px 4px;
+    transition: transform 0.08s ease-out;
+  }
+  #live-cursor.pressed {
+    transform: scale(0.84) rotate(-5deg);
+  }
+  #live-pulse {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2.5px solid var(--ouro-farol);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 25;
+  }
+  #live-pulse.fire {
+    animation: liveTap 0.36s ease-out forwards;
+  }
+  @keyframes liveTap {
+    0% { transform: translate(-50%, -50%) scale(0.35); opacity: 0.95; }
+    100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+  }
+
+  .sandbox-telemetry {
+    background: #24173D;
+    border: 2px solid rgba(185, 165, 232, 0.35);
+    border-radius: 18px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tel-row {
+    border-bottom: 1.5px dashed rgba(185, 165, 232, 0.25);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+  .tel-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .tel-k {
+    font-family: 'Spline Sans Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--lavanda-trilha);
+    margin-bottom: 4px;
+  }
+  .tel-v {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--papel-quente);
+  }
+  .tel-v.gold { color: var(--ouro-farol); }
+  .tel-hint {
+    font-size: 12.5px;
+    color: var(--lavanda-trilha);
+    line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div>
+      <span class="kicker">CADERNO DE CAMPO · SISTEMA TÁTIL</span>
+      <h1>Cursor &amp; Feedback de Interação</h1>
+      <p class="subtitle">Clareza imediata estilo Bloons TD com estética de marcador de exploração, contorno firme e zero ruído visual.</p>
+    </div>
+    <div class="header-meta">
+      <strong>BIBITOPIA TD</strong>
+      <span>TILE 1,35u · DESKTOP &amp; MOBILE</span>
+    </div>
+  </header>
+
+  <!-- 1. Família de Cursores -->
+  <div class="sec-head">
+    <h2 class="sec-title">1. Família do Cursor (Desktop)</h2>
+    <span class="sec-tag">HOTSPOT PRECISO (4,4) · CONTORNO DUPLO CONTRA MAPAS COLORIDOS</span>
+  </div>
+
+  <section class="cursor-grid">
+    <!-- Normal -->
+    <article class="c-card">
+      <div class="c-stage">
+        <div class="c-half-light">
+          <svg width="72" height="72" viewBox="0 0 40 40" fill="none">
+            <path d="M7 5L29 17.5L18.5 20.5L14.5 31L7 5Z" fill="#30204E" stroke="#F3E9D2" stroke-width="3.6" stroke-linejoin="round"/>
+            <path d="M7 5L29 17.5L18.5 20.5L14.5 31L7 5Z" fill="#30204E" stroke="#30204E" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="14.2" cy="17.2" r="2.2" fill="#F3E9D2"/>
+            <circle cx="14.2" cy="17.2" r="0.9" fill="#E8A317"/>
+          </svg>
+          <span class="half-lbl">PAPEL</span>
+        </div>
+        <div class="c-half-dark">
+          <svg width="72" height="72" viewBox="0 0 40 40" fill="none">
+            <path d="M7 5L29 17.5L18.5 20.5L14.5 31L7 5Z" fill="#30204E" stroke="#F3E9D2" stroke-width="3.2" stroke-linejoin="round"/>
+            <circle cx="14.2" cy="17.2" r="2.2" fill="#F3E9D2"/>
+            <circle cx="14.2" cy="17.2" r="0.9" fill="#E8A317"/>
+          </svg>
+          <span class="half-lbl">NOTURNO</span>
+          <div class="c-real-chip">
+            <svg width="16" height="16" viewBox="0 0 40 40" fill="none">
+              <path d="M7 5L29 17.5L18.5 20.5L14.5 31L7 5Z" fill="#30204E" stroke="#F3E9D2" stroke-width="3.6" stroke-linejoin="round"/>
+            </svg>
+            1:1
+          </div>
+        </div>
+      </div>
+      <div class="c-body">
+        <div>
+          <div class="c-num">ESTADO 01</div>
+          <div class="c-name">Normal (Navegação)</div>
+          <p class="c-desc">Ponteiro de exploração em roxo profundo com halo creme para leitura limpa sobre qualquer terreno.</p>
+        </div>
+        <div class="c-spec"><span>USO: OBSERVAR</span><span>32×32 PX</span></div>
+      </div>
+    </article>
+
+    <!-- Válido -->
+    <article class="c-card">
+      <div class="c-stage">
+        <div class="c-half-light">
+          <svg width="72" height="72" viewBox="0 0 40 40" fill="none">
+            <path d="M7 5L29 17.5L18.5 20.5L14.5 31L7 5Z" fill="#5B3A92" stroke="#F3E9D2" stroke-width="3.6" stroke-linejoin="round"/>
+            <path d="M7 5L29 17.5L18.5 20.5L14.5 31L7 5Z" fill="#5B3A92" stroke="#30204E" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="14.2" cy="17.2" r="2.3" fill="#E8A317"/>
+            <!-- Selo / mira dourada -->
+            <circle cx="28" cy="28" r="7" fill="#F3E9D2" stroke="#30204E" stroke-width="2"/>
+            <path d="M28 23.5V32.5M23.5 28H32.5" stroke="#E8A317" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span class="half-lbl">PAPEL</span>
+        </div>
+        <div class="c-half-dark">
+          <svg width="72" height="72" viewBox="0 0 40 40" fill="none">
+            <path d="M7 5L29 17.5L18.5 20.5L14.5 31L7 5Z" fill="#5B3A92" stroke="#F3E9D2" stroke-width="3.2" stroke-linejoin="round"/>
+            <circle cx="14.2" cy="17.2" r="2.3" fill="#E8A317"/>
+            <circle cx="28" cy="28" r="7" fill="#F3E9D2" stroke="#30204E" stroke-width="2"/>
+            <path d="M28 23.5V32.5M23.5 28H32.5" stroke="#E8A317" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <span class="half-lbl">NOTURNO</span>
+          <div class="c-real-chip">
+            <svg width="16" height="16" viewBox="0 0 40 40" fill="none">
+              <path d="M7 5L29 17.5L18.5 20.5L14.5 31L7 5Z" fill="#5B3A92" stroke="#F3E9D2" stroke-width="3.6" stroke-linejoin="round"/>
+              <circle cx="28" cy="28" r="7" fill="#E8A317" stroke="#30204E" stroke-width="2"/>
+            </svg>
+            1:1
+          </div>
+        </div>
+      </div>
+      <div class="c-body">
+        <div>
+          <div class="c-num">ESTADO 02</div>
+          <div class="c-name">Espaço Válido</div>
+          <p class="c-desc">Corpo acende para Roxo Guardião e acopla uma pequena mira dourada de bússola. Sem texto ou pop-ups.</p>
+        </div>
+        <div class="c-spec"><span>USO: POSICIONAR</span><span>SELO OURO</span></div>
+      </div>
+    </article>
+
+    <!-- Inválido -->
+    <article class="c-card">
+      <div class="c-stage">
+        <div class="c-half-light">
+          <svg width="72" height="72" viewBox="0 0 40 40" fill="none" style="opacity:0.86">
+            <path d="M7 5L29 17.5L18.5 20.5L14.5 31L7 5Z" fill="#7A728A" stroke="#F3E9D2" stroke-width="3.4" stroke-linejoin="round"/>
+            <circle cx="14.2" cy="17.2" r="2" fill="#C4BECE"/>
+            <!-- Selo travado discreto -->
+            <circle cx="28" cy="28" r="6.5" fill="#EAE6DF" stroke="#7A728A" stroke-width="2"/>
+            <path d="M24.5 31.5L31.5 24.5" stroke="#5E5370" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span class="half-lbl">PAPEL</span>
+        </div>
+        <div class="c-half-dark">
+          <svg width="72" height="72" viewBox="0 0 40 40" fill="none" style="opacity:0.86">
+            <path d="M7 5L29 17.5L18.5 20.5L14.5 31L7 5Z" fill="#7A728A" stroke="#C4BECE" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="14.2" cy="17.2" r="2" fill="#C4BECE"/>
+            <circle cx="28" cy="28" r="6.5" fill="#3D3452" stroke="#C4BECE" stroke-width="2"/>
+            <path d="M24.5 31.5L31.5 24.5" stroke="#C4BECE" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span class="half-lbl">NOTURNO</span>
+          <div class="c-real-chip">
+            <svg width="16" height="16" viewBox="0 0 40 40" fill="none">
+              <path d="M7 5L29 17.5L18.5 20.5L14.5 31L7 5Z" fill="#7A728A" stroke="#F3E9D2" stroke-width="3.4" stroke-linejoin="round"/>
+            </svg>
+            1:1
+          </div>
+        </div>
+      </div>
+      <div class="c-body">
+        <div>
+          <div class="c-num">ESTADO 03</div>
+          <div class="c-name">Área Bloqueada</div>
+          <p class="c-desc">Saturação reduzida para ardósia lavanda com selo travado discreto. Sem X vermelho agressivo.</p>
+        </div>
+        <div class="c-spec"><span>USO: ROTA / ROCHA</span><span>BAIXA SAT.</span></div>
+      </div>
+    </article>
+
+    <!-- Clique Ativo -->
+    <article class="c-card">
+      <div class="c-stage">
+        <div class="c-half-light">
+          <svg width="72" height="72" viewBox="0 0 40 40" fill="none">
+            <circle class="anim-ring" cx="9" cy="7" r="7" stroke="#E8A317" stroke-width="2.2" fill="none"/>
+            <g class="anim-click">
+              <path d="M7 5L29 17.5L18.5 20.5L14.5 31L7 5Z" fill="#30204E" stroke="#F3E9D2" stroke-width="3.6" stroke-linejoin="round"/>
+              <circle cx="14.2" cy="17.2" r="2.3" fill="#E8A317"/>
+            </g>
+          </svg>
+          <span class="half-lbl">PULSO</span>
+        </div>
+        <div class="c-half-dark">
+          <svg width="72" height="72" viewBox="0 0 40 40" fill="none">
+            <circle class="anim-ring" cx="9" cy="7" r="7" stroke="#E8A317" stroke-width="2.2" fill="none"/>
+            <g class="anim-click">
+              <path d="M7 5L29 17.5L18.5 20.5L14.5 31L7 5Z" fill="#5B3A92" stroke="#F3E9D2" stroke-width="3.2" stroke-linejoin="round"/>
+              <circle cx="14.2" cy="17.2" r="2.3" fill="#E8A317"/>
+            </g>
+          </svg>
+          <span class="half-lbl">NOTURNO</span>
+        </div>
+      </div>
+      <div class="c-body">
+        <div>
+          <div class="c-num">ESTADO 04</div>
+          <div class="c-name">Clique / Ação Ativa</div>
+          <p class="c-desc">Compressão tátil imediata (escala 0,84) acompanhada de um anel único suave na ponta do toque.</p>
+        </div>
+        <div class="c-spec"><span>DURAÇÃO: 120MS</span><span>COMPRESSÃO</span></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 2. Integração com Tabuleiro 3D & Responsividade -->
+  <section class="mid-grid">
+    <div class="panel">
+      <div class="sec-head" style="margin-bottom:4px;">
+        <h2 class="sec-title">2. O Cursor Aponta. O Chão Confirma.</h2>
+        <span class="sec-tag">TILE 1,35 × 1,35u</span>
+      </div>
+      <p style="font-size:13.5px; color:var(--texto-suave);">O anel de seleção abraça apenas a borda da célula no chão, mantendo rota, torres e inimigos 100% visíveis.</p>
+
+      <div class="tile-states">
+        <div class="tile-box">
+          <div class="tile-svg-wrap">
+            <svg width="128" height="84" viewBox="0 0 128 84" fill="none">
+              <polygon points="64,10 116,38 64,66 12,38" fill="#6E8B54" stroke="#30204E" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="64,16 106,38 64,60 22,38" fill="rgba(232,163,23,0.22)" stroke="#E8A317" stroke-width="3" stroke-linejoin="round"/>
+              <ellipse cx="64" cy="38" rx="18" ry="10" stroke="#F3E9D2" stroke-width="2" stroke-dasharray="4 4"/>
+            </svg>
+          </div>
+          <div class="tile-lbl">CÉLULA VÁLIDA</div>
+          <div class="tile-sub">Anel Ouro Farol firme</div>
+        </div>
+
+        <div class="tile-box">
+          <div class="tile-svg-wrap">
+            <svg width="128" height="84" viewBox="0 0 128 84" fill="none">
+              <polygon points="64,10 116,38 64,66 12,38" fill="#D6C29F" stroke="#30204E" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="64,16 106,38 64,60 22,38" fill="rgba(48,32,78,0.10)" stroke="#7A728A" stroke-width="2.5" stroke-dasharray="5 4" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="tile-lbl">ROTA / BLOQUEADA</div>
+          <div class="tile-sub">Pontilhado neutro discreto</div>
+        </div>
+
+        <div class="tile-box">
+          <div class="tile-svg-wrap">
+            <svg width="128" height="84" viewBox="0 0 128 84" fill="none">
+              <polygon points="64,10 116,38 64,66 12,38" fill="#6E8B54" stroke="#30204E" stroke-width="2.5" stroke-linejoin="round"/>
+              <polygon points="64,14 110,38 64,62 18,38" fill="rgba(232,163,23,0.26)" stroke="#E8A317" stroke-width="3.2" stroke-linejoin="round"/>
+              <ellipse cx="64" cy="38" rx="26" ry="14" stroke="#F3E9D2" stroke-width="2.2"/>
+              <circle cx="64" cy="38" r="5" fill="#E8A317" stroke="#30204E" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="tile-lbl">CONFIRMAÇÃO</div>
+          <div class="tile-sub">Pulso único ao assentar</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-dark">
+      <div class="sec-head" style="margin-bottom:4px;">
+        <h2 class="sec-title" style="color:var(--papel-quente);">3. Responsividade</h2>
+        <span class="sec-tag" style="color:var(--ouro-farol);">DESKTOP vs MOBILE</span>
+      </div>
+      <p style="font-size:13.5px; color:var(--lavanda-trilha);">A leitura no chão permanece idêntica entre plataformas; apenas o ponteiro muda.</p>
+
+      <div class="resp-cards">
+        <div class="resp-item">
+          <span class="resp-badge">DESKTOP</span>
+          <div class="resp-title">Cursor Customizado Ativo</div>
+          <p class="resp-text">Ponteiro de campo acompanha o mouse em tempo real, antecipando estado válido ou bloqueado antes do clique.</p>
+        </div>
+        <div class="resp-item">
+          <span class="resp-badge mob">MOBILE</span>
+          <div class="resp-title">Sem Cursor · Foco no Anel</div>
+          <p class="resp-text">O ponteiro é ocultado; o toque aciona diretamente o anel 1,35u no chão com pulso imediato sob o dedo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Sandbox Interativo -->
+  <section class="sandbox-panel">
+    <div class="sandbox-top">
+      <div>
+        <h2 class="sandbox-title">Teste Tátil ao Vivo — Tabuleiro 1,35u</h2>
+        <p class="sandbox-sub">Passe o ponteiro pelas células de grama, trilha e rocha, e clique para sentir a compressão e o anel no chão.</p>
+      </div>
+      <div class="mode-switch" role="group" aria-label="Modo de entrada">
+        <button class="mode-btn active" id="btn-desktop" type="button">MODO DESKTOP</button>
+        <button class="mode-btn" id="btn-mobile" type="button">MODO MOBILE (TOQUE)</button>
+      </div>
+    </div>
+
+    <div class="sandbox-body">
+      <div class="board-wrap desktop-cursor" id="board">
+        <div class="iso-grid" id="iso-grid">
+          <div class="cell grass" data-type="valid" data-label="Grama Livre (1,35u)"><div class="cell-ring"></div><span class="cell-tag">LIVRE</span></div>
+          <div class="cell path" data-type="blocked" data-label="Trilha de Inimigos"><div class="cell-ring"></div><span class="cell-tag">ROTA</span></div>
+          <div class="cell grass" data-type="valid" data-label="Grama Livre (1,35u)"><div class="cell-ring"></div><span class="cell-tag">LIVRE</span></div>
+          <div class="cell rock" data-type="blocked" data-label="Rocha / Obstáculo"><div class="cell-ring"></div><span class="cell-tag">ROCHA</span></div>
+
+          <div class="cell grass" data-type="valid" data-label="Grama Livre (1,35u)"><div class="cell-ring"></div><span class="cell-tag">LIVRE</span></div>
+          <div class="cell path" data-type="blocked" data-label="Trilha de Inimigos"><div class="cell-ring"></div><span class="cell-tag">ROTA</span></div>
+          <div class="cell path" data-type="blocked" data-label="Trilha de Inimigos"><div class="cell-ring"></div><span class="cell-tag">ROTA</span></div>
+          <div class="cell tower" data-type="valid" data-label="Guardião Cipoalho"><div class="cell-ring"></div>
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" style="pointer-events:none">
+              <ellipse cx="18" cy="29" rx="11" ry="4" fill="rgba(48,32,78,0.35)"/>
+              <path d="M12 27C12 20 14 16 18 16C22 16 24 20 24 27H12Z" fill="#3AA655" stroke="#30204E" stroke-width="2"/>
+              <circle cx="18" cy="13" r="6" fill="#F3E9D2" stroke="#30204E" stroke-width="2"/>
+              <path d="M14 8L11 4M22 8L25 4" stroke="#3AA655" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="16" cy="13" r="1.2" fill="#30204E"/><circle cx="20" cy="13" r="1.2" fill="#30204E"/>
+            </svg>
+          </div>
+
+          <div class="cell grass" data-type="valid" data-label="Grama Livre (1,35u)"><div class="cell-ring"></div><span class="cell-tag">LIVRE</span></div>
+          <div class="cell grass" data-type="valid" data-label="Grama Livre (1,35u)"><div class="cell-ring"></div><span class="cell-tag">LIVRE</span></div>
+          <div class="cell path" data-type="blocked" data-label="Trilha de Inimigos"><div class="cell-ring"></div><span class="cell-tag">ROTA</span></div>
+          <div class="cell grass" data-type="valid" data-label="Grama Livre (1,35u)"><div class="cell-ring"></div><span class="cell-tag">LIVRE</span></div>
+        </div>
+
+        <!-- Custom Cursor SVG -->
+        <svg id="live-cursor" viewBox="0 0 40 40" fill="none">
+          <path id="lc-body" d="M7 5L29 17.5L18.5 20.5L14.5 31L7 5Z" fill="#30204E" stroke="#F3E9D2" stroke-width="3.6" stroke-linejoin="round"/>
+          <circle id="lc-pin" cx="14.2" cy="17.2" r="2.2" fill="#F3E9D2"/>
+          <!-- Valid badge -->
+          <g id="lc-valid" style="display:none">
+            <circle cx="28" cy="28" r="6.8" fill="#F3E9D2" stroke="#30204E" stroke-width="2"/>
+            <path d="M28 24V32M24 28H32" stroke="#E8A317" stroke-width="2.3" stroke-linecap="round"/>
+          </g>
+          <!-- Blocked badge -->
+          <g id="lc-blocked" style="display:none">
+            <circle cx="28" cy="28" r="6.5" fill="#EAE6DF" stroke="#7A728A" stroke-width="2"/>
+            <path d="M24.8 31.2L31.2 24.8" stroke="#5E5370" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div id="live-pulse"></div>
+      </div>
+
+      <div class="sandbox-telemetry">
+        <div>
+          <div class="tel-row">
+            <div class="tel-k">MODO ATIVO</div>
+            <div class="tel-v gold" id="tel-mode">Desktop (Cursor Customizado)</div>
+          </div>
+          <div class="tel-row">
+            <div class="tel-k">ESTADO DO CURSOR</div>
+            <div class="tel-v" id="tel-state">Normal · Navegação</div>
+          </div>
+          <div class="tel-row">
+            <div class="tel-k">CÉLULA APONTADA (1,35u)</div>
+            <div class="tel-v" id="tel-cell">Nenhuma célula selecionada</div>
+          </div>
+        </div>
+        <p class="tel-hint" id="tel-hint">Mova o mouse sobre o mapa para alternar entre Normal, Válido e Bloqueado. Clique para ver o pulso de confirmação.</p>
+      </div>
+    </div>
+  </section>
+
+<script>
+  const board = document.getElementById('board');
+  const liveCursor = document.getElementById('live-cursor');
+  const lcBody = document.getElementById('lc-body');
+  const lcPin = document.getElementById('lc-pin');
+  const lcValid = document.getElementById('lc-valid');
+  const lcBlocked = document.getElementById('lc-blocked');
+  const livePulse = document.getElementById('live-pulse');
+
+  const btnDesktop = document.getElementById('btn-desktop');
+  const btnMobile = document.getElementById('btn-mobile');
+  const telMode = document.getElementById('tel-mode');
+  const telState = document.getElementById('tel-state');
+  const telCell = document.getElementById('tel-cell');
+  const telHint = document.getElementById('tel-hint');
+
+  let mode = 'desktop';
+
+  function setCursorVisual(state) {
+    if (state === 'valid') {
+      lcBody.setAttribute('fill', '#5B3A92');
+      lcBody.setAttribute('stroke', '#F3E9D2');
+      lcPin.setAttribute('fill', '#E8A317');
+      lcValid.style.display = 'block';
+      lcBlocked.style.display = 'none';
+      liveCursor.style.opacity = '1';
+      telState.textContent = 'Espaço Válido · Mira Dourada';
+    } else if (state === 'blocked') {
+      lcBody.setAttribute('fill', '#7A728A');
+      lcBody.setAttribute('stroke', '#F3E9D2');
+      lcPin.setAttribute('fill', '#C4BECE');
+      lcValid.style.display = 'none';
+      lcBlocked.style.display = 'block';
+      liveCursor.style.opacity = '0.88';
+      telState.textContent = 'Área Bloqueada · Baixa Saturação';
+    } else {
+      lcBody.setAttribute('fill', '#30204E');
+      lcBody.setAttribute('stroke', '#F3E9D2');
+      lcPin.setAttribute('fill', '#F3E9D2');
+      lcValid.style.display = 'none';
+      lcBlocked.style.display = 'none';
+      liveCursor.style.opacity = '1';
+      telState.textContent = 'Normal · Navegação';
+    }
+  }
+
+  btnDesktop.addEventListener('click', () => {
+    mode = 'desktop';
+    btnDesktop.classList.add('active');
+    btnMobile.classList.remove('active');
+    board.classList.add('desktop-cursor');
+    telMode.textContent = 'Desktop (Cursor Customizado)';
+    telHint.textContent = 'Mova o mouse sobre o mapa para alternar entre Normal, Válido e Bloqueado. Clique para ver o pulso de confirmação.';
+  });
+
+  btnMobile.addEventListener('click', () => {
+    mode = 'mobile';
+    btnMobile.classList.add('active');
+    btnDesktop.classList.remove('active');
+    board.classList.remove('desktop-cursor');
+    liveCursor.style.display = 'none';
+    telMode.textContent = 'Mobile (Sem Cursor · Anel no Chão)';
+    telState.textContent = 'Oculto · Foco no Anel 1,35u';
+    telHint.textContent = 'No mobile não há ponteiro flutuante: toque em qualquer célula para confirmar diretamente no anel 1,35u do chão.';
+  });
+
+  board.addEventListener('mousemove', (e) => {
+    if (mode !== 'desktop') return;
+    const rect = board.getBoundingClientRect();
+    const x = e.clientX - rect.left - 7;
+    const y = e.clientY - rect.top - 5;
+    liveCursor.style.display = 'block';
+    liveCursor.style.left = x + 'px';
+    liveCursor.style.top = y + 'px';
+
+    const cell = e.target.closest('.cell');
+    if (cell) {
+      setCursorVisual(cell.dataset.type);
+      telCell.textContent = cell.dataset.label;
+    } else {
+      setCursorVisual('normal');
+      telCell.textContent = 'Margem do mapa';
+    }
+  });
+
+  board.addEventListener('mouseleave', () => {
+    liveCursor.style.display = 'none';
+  });
+
+  board.addEventListener('mousedown', (e) => {
+    const rect = board.getBoundingClientRect();
+    const px = e.clientX - rect.left;
+    const py = e.clientY - rect.top;
+
+    if (mode === 'desktop') {
+      liveCursor.classList.add('pressed');
+    }
+    livePulse.style.left = px + 'px';
+    livePulse.style.top = py + 'px';
+    livePulse.classList.remove('fire');
+    void livePulse.offsetWidth;
+    livePulse.classList.add('fire');
+
+    const cell = e.target.closest('.cell');
+    if (cell) {
+      document.querySelectorAll('.cell.selected').forEach(c => c.classList.remove('selected'));
+      cell.classList.add('selected', 'clicking');
+      telCell.textContent = cell.dataset.label + ' (Confirmado)';
+      setTimeout(() => cell.classList.remove('clicking'), 140);
+    }
+  });
+
+  window.addEventListener('mouseup', () => {
+    liveCursor.classList.remove('pressed');
+  });
+</script>
+</body>
+</html>

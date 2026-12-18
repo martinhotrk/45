@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04. Torre Selecionada (Desktop) — Bibitopia TD</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'roxo-profundo': '#30204E',
+        'roxo-guardiao': '#5B3A92',
+        'lavanda-trilha': '#B9A5E8',
+        'papel-quente': '#F3E9D2',
+        'ouro-farol': '#E8A317',
+        'papel-neutro': '#F6F4EF',
+        'borda-papel': '#E5E0D5',
+        'texto-suave': '#5E5370',
+        'light-primary': '#5B3A92',
+        'light-on-primary': '#F3E9D2',
+        'light-secondary': '#30204E',
+        'light-on-secondary': '#F3E9D2',
+        'light-surface': '#F6F4EF',
+        'light-on-surface': '#30204E',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#30204E',
+        'light-surface-warm': '#F3E9D2',
+        'light-on-surface-warm': '#30204E',
+        'light-outline': '#30204E',
+        'light-outline-subtle': '#E5E0D5',
+        'dark-primary': '#B9A5E8',
+        'dark-on-primary': '#30204E',
+        'dark-secondary': '#5B3A92',
+        'dark-on-secondary': '#F3E9D2',
+        'dark-surface': '#30204E',
+        'dark-on-surface': '#F3E9D2',
+        'dark-surface-container': '#3E2B63',
+        'dark-on-surface-container': '#F3E9D2',
+        'dark-outline': '#F3E9D2',
+        'dark-outline-subtle': '#5B3A92',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,100,1,700..900&amp;family=Recursive:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between p-gutter-xl gap-gutter-lg max-w-[1920px] mx-auto" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top HUD -->
+    <header class="flex items-center justify-between bg-dark-surface-container border-2 border-dark-outline rounded-lg px-gutter-xl py-gutter-md">
+      <div class="flex items-center gap-gutter-xl font-mono text-mono-md">
+        <span class="font-display text-title-lg text-papel-quente">Bibitopia TD</span>
+        <span>20 VIDAS</span>
+        <span class="text-ouro-farol">260 OURO</span>
+        <span>3 CAPTURAS</span>
+      </div>
+      <div class="flex items-center gap-gutter-md">
+        <button type="button" class="px-gutter-md py-gutter-sm rounded-sm bg-dark-surface border border-dark-outline font-mono text-mono-sm">1×</button>
+        <button type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-roxo-guardiao border-2 border-dark-outline font-label">Iniciar Onda</button>
+      </div>
+    </header>
+
+    <!-- Board + Compact Side Inspector -->
+    <main class="grid grid-cols-12 gap-gutter-xl flex-1">
+      <section class="col-span-9 rounded-xl border-2 border-dark-outline-subtle bg-roxo-profundo p-gutter-xl flex flex-col justify-between">
+        <span class="font-mono text-mono-sm text-lavanda-trilha">TABULEIRO 3D • INSPETOR FORA DA ROTA</span>
+        <svg viewBox="0 0 1100 500" class="w-full h-auto my-auto" fill="none">
+          <path d="M 50 380 C 240 380, 280 120, 520 140 C 760 160, 740 380, 1020 320" stroke="#5B3A92" stroke-width="44" stroke-linecap="round"></path>
+          <!-- Range ring around selected unit -->
+          <circle cx="380" cy="240" r="110" fill="#B9A5E8" fill-opacity="0.12" stroke="#E8A317" stroke-width="3" stroke-dasharray="8 8"></circle>
+          <circle cx="380" cy="240" r="24" fill="#5B3A92" stroke="#E8A317" stroke-width="4"></circle>
+          <circle cx="1020" cy="320" r="28" fill="#E8A317" stroke="#F3E9D2" stroke-width="4"></circle>
+        </svg>
+      </section>
+
+      <!-- Compact Tower Inspector -->
+      <aside class="col-span-3 bg-dark-surface-container border-2 border-dark-outline rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md border-b border-dark-outline-subtle pb-gutter-md">
+            <div class="w-16 h-16 rounded-lg bg-light-surface-warm border-2 border-dark-outline flex items-center justify-center shrink-0">
+              <svg width="48" height="48" viewBox="0 0 140 120" fill="none">
+                <path d="M44 42 C50 22, 90 22, 96 42 Z" fill="#30204E"></path>
+                <path d="M48 42 L92 42 L86 86 C82 96, 62 102, 54 92 L48 42 Z" fill="#5B3A92" stroke="#30204E" stroke-width="4"></path>
+                <path d="M70 50 C78 58, 78 72, 70 76 C62 72, 62 58, 70 50 Z" fill="#E8A317"></path>
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-title text-title-lg text-papel-quente">Lamparim</h1>
+              <span class="font-mono text-mono-sm text-ouro-farol">1★ • PROGRESSÃO</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-lavanda-trilha">PRIORIDADE DE ALVO</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" class="py-gutter-sm px-gutter-md rounded-md bg-roxo-guardiao border-2 border-dark-outline font-label text-label-sm text-papel-quente">Primeiro</button>
+              <button type="button" class="py-gutter-sm px-gutter-md rounded-md bg-dark-surface border border-dark-outline-subtle font-label text-label-sm text-lavanda-trilha">Mais Forte</button>
+              <button type="button" class="py-gutter-sm px-gutter-md rounded-md bg-dark-surface border border-dark-outline-subtle font-label text-label-sm text-lavanda-trilha">Último</button>
+              <button type="button" class="py-gutter-sm px-gutter-md rounded-md bg-dark-surface border border-dark-outline-subtle font-label text-label-sm text-lavanda-trilha">Mais Perto</button>
+            </div>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-dark-surface border border-dark-outline-subtle flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-lavanda-trilha">PROMOÇÃO DE ESTRELAS</span>
+            <span class="font-body text-body-md text-papel-quente">1★ → 2★: 75₽ • 2★ → 3★: 140₽</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" class="w-full py-gutter-md px-gutter-lg rounded-md bg-ouro-farol text-roxo-profundo border-2 border-papel-quente font-label">
+            Promover 2★ (75₽)
+          </button>
+          <button type="button" class="w-full py-gutter-md px-gutter-lg rounded-md bg-dark-surface text-papel-quente border-2 border-dark-outline font-label">
+            Recolher Unidade
+          </button>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+
+</body></html>

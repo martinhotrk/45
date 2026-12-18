@@ -1,0 +1,567 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bibitopia TD — Identidade das Moedas (Ouro e Centelhas)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'roxo-profundo': '#30204E',
+        'roxo-guardiao': '#5B3A92',
+        'lavanda-trilha': '#B9A5E8',
+        'papel-quente': '#F3E9D2',
+        'ouro-farol': '#E8A317',
+        'papel-neutro': '#F6F4EF',
+        'borda-papel': '#E5E0D5',
+        'texto-suave': '#5E5370',
+        'light-primary': '#5B3A92',
+        'light-on-primary': '#F3E9D2',
+        'light-secondary': '#30204E',
+        'light-on-secondary': '#F3E9D2',
+        'light-surface': '#F6F4EF',
+        'light-on-surface': '#30204E',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#30204E',
+        'light-surface-warm': '#F3E9D2',
+        'light-on-surface-warm': '#30204E',
+        'light-outline': '#30204E',
+        'light-outline-subtle': '#E5E0D5',
+        'dark-primary': '#B9A5E8',
+        'dark-on-primary': '#30204E',
+        'dark-secondary': '#5B3A92',
+        'dark-on-secondary': '#F3E9D2',
+        'dark-surface': '#30204E',
+        'dark-on-surface': '#F3E9D2',
+        'dark-surface-container': '#3E2B63',
+        'dark-on-surface-container': '#F3E9D2',
+        'dark-outline': '#F3E9D2',
+        'dark-outline-subtle': '#5B3A92',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,100,1,700..900&amp;family=Recursive:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .ink-card { box-shadow: 0 3px 0 #30204E; }
+    .ink-card-sm { box-shadow: 0 2px 0 #30204E; }
+    @keyframes ouroPop {
+      0% { opacity: 0; transform: translateY(18px) scale(0.75); }
+      35% { opacity: 1; transform: translateY(-6px) scale(1.12); }
+      75% { opacity: 1; transform: translateY(-14px) scale(1); }
+      100% { opacity: 0; transform: translateY(-22px) scale(0.95); }
+    }
+    @keyframes badgePulse {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+    @keyframes centelhaRise {
+      0% { opacity: 0; transform: translateY(20px) scale(0.6) rotate(-18deg); }
+      45% { opacity: 1; transform: translateY(-4px) scale(1.15) rotate(8deg); }
+      80% { opacity: 1; transform: translateY(-12px) scale(1.02) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(-22px) scale(0.9) rotate(12deg); }
+    }
+    .animate-ouro-pop { animation: ouroPop 1.1s ease-out forwards; }
+    .animate-badge-pulse { animation: badgePulse 0.45s ease-out; }
+    .animate-centelha-rise { animation: centelhaRise 1.25s ease-out forwards; }
+  </style>
+</head>
+<body class="bg-roxo-profundo text-papel-quente font-body antialiased p-gutter-lg md:p-section">
+  <div class="max-w-[1220px] mx-auto flex flex-col gap-gutter-xl">
+
+    <!-- Cabeçalho da Prancha -->
+    <header class="bg-papel-quente text-roxo-profundo border-2 border-roxo-profundo rounded-xl p-gutter-xl ink-card flex flex-col lg:flex-row lg:items-center lg:justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-roxo-profundo text-papel-quente uppercase">CADERNO DE CAMPO • ECONOMIA VISUAL</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-papel-neutro text-roxo-profundo border border-roxo-profundo uppercase">SEM LOJA • SEM SÍMBOLO ₽</span>
+        </div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-roxo-profundo">Identidade das Moedas: Ouro e Centelhas</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-texto-suave max-w-3xl">Separação visual e funcional entre a moeda tática temporária da partida (<strong class="text-roxo-profundo">Ouro</strong>) e a moeda permanente de progresso entre fases (<strong class="text-roxo-profundo">Centelhas</strong>). Todos os saldos numéricos desta prancha são exemplos ilustrativos de layout.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+        <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-papel-neutro border-2 border-roxo-profundo ink-card-sm">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true">
+            <polygon points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8" fill="#E8A317" stroke="#30204E" stroke-width="2" stroke-linejoin="round"></polygon>
+            <polygon points="9,5 15,5 19,9 15,11 9,11 5,9" fill="#F3E9D2"></polygon>
+            <polygon points="12,8 16,12 12,16 8,12" fill="#30204E"></polygon>
+          </svg>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-roxo-profundo whitespace-nowrap">Ouro = Partida</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-lg bg-roxo-profundo text-papel-quente border-2 border-roxo-profundo ink-card-sm">
+          <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true">
+            <path d="M12 1.5L14.9 9.1L22.5 12L14.9 14.9L12 22.5L9.1 14.9L1.5 12L9.1 9.1L12 1.5Z" fill="#E8A317" stroke="#F3E9D2" stroke-width="1.6" stroke-linejoin="round"></path>
+            <circle cx="12" cy="12" r="2.2" fill="#F3E9D2"></circle>
+          </svg>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-papel-quente whitespace-nowrap">Centelhas = Permanente</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Anatomia dos Ícones & Diferenciação Imediata -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+      <!-- Card Ouro -->
+      <article class="bg-papel-quente text-roxo-profundo border-2 border-roxo-profundo rounded-xl p-gutter-xl ink-card flex flex-col gap-gutter-lg">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-roxo-guardiao uppercase">MOEDA TEMPORÁRIA DE COMBATE</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-roxo-profundo">Ouro — Ficha Tática de Latão</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-ouro-farol text-roxo-profundo border border-roxo-profundo whitespace-nowrap">REINICIA NA PARTIDA</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center bg-papel-neutro border-2 border-roxo-profundo rounded-lg p-gutter-lg">
+          <div class="sm:col-span-4 flex flex-col items-center gap-gutter-sm">
+            <div class="w-20 h-20 rounded-xl bg-papel-quente border-2 border-roxo-profundo flex items-center justify-center ink-card-sm">
+              <svg viewBox="0 0 24 24" class="w-14 h-14" fill="none" aria-hidden="true">
+                <polygon points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8" fill="#E8A317" stroke="#30204E" stroke-width="1.8" stroke-linejoin="round"></polygon>
+                <polygon points="9,4.8 15,4.8 18.8,8.6 15,10.5 9,10.5 5.2,8.6" fill="#F3E9D2"></polygon>
+                <polygon points="12,8 16,12 12,16 8,12" fill="#30204E"></polygon>
+              </svg>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-texto-suave">SILHUETA OCTOGONAL</span>
+          </div>
+          <div class="sm:col-span-8 flex flex-col gap-gutter-sm">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-roxo-profundo">Ficha sólida e chanfrada de latão dourado com núcleo em losango escuro. Transmite peso físico e gasto rápido na trilha.</p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs border-t border-borda-papel">
+              <div class="flex items-center gap-gutter-xs">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+                  <polygon points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8" fill="#E8A317" stroke="#30204E" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                  <polygon points="12,8 16,12 12,16 8,12" fill="#30204E"></polygon>
+                </svg>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-texto-suave">16px (HUD Mobile)</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true">
+                  <polygon points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8" fill="#E8A317" stroke="#30204E" stroke-width="2" stroke-linejoin="round"></polygon>
+                  <polygon points="9,5 15,5 19,9 15,11 9,11 5,9" fill="#F3E9D2"></polygon>
+                  <polygon points="12,8 16,12 12,16 8,12" fill="#30204E"></polygon>
+                </svg>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-texto-suave">20px (Botões)</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <svg viewBox="0 0 24 24" class="w-7 h-7 shrink-0" fill="none" aria-hidden="true">
+                  <polygon points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8" fill="#E8A317" stroke="#30204E" stroke-width="1.8" stroke-linejoin="round"></polygon>
+                  <polygon points="9,5 15,5 19,9 15,11 9,11 5,9" fill="#F3E9D2"></polygon>
+                  <polygon points="12,8 16,12 12,16 8,12" fill="#30204E"></polygon>
+                </svg>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-texto-suave">28px (Card)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="flex flex-col gap-gutter-xs text-roxo-profundo">
+          <li data-design-text-token="body-md" class="font-body text-body-md flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-roxo-guardiao">check_circle</span>
+            <span>Exibida apenas na HUD de batalha e no resumo de encerramento da partida.</span>
+          </li>
+          <li data-design-text-token="body-md" class="font-body text-body-md flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-roxo-guardiao">block</span>
+            <span>Nunca aparece como saldo permanente no lobby ou no Acampamento.</span>
+          </li>
+        </ul>
+      </article>
+
+      <!-- Card Centelhas -->
+      <article class="bg-dark-surface-container text-papel-quente border-2 border-lavanda-trilha rounded-xl p-gutter-xl ink-card flex flex-col gap-gutter-lg">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lavanda-trilha uppercase">MOEDA PERMANENTE DO FAROL</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-papel-quente">Centelhas — Faísca Radiante</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-roxo-profundo text-ouro-farol border border-ouro-farol whitespace-nowrap">SALDO PERMANENTE</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center bg-roxo-profundo border-2 border-roxo-guardiao rounded-lg p-gutter-lg">
+          <div class="sm:col-span-4 flex flex-col items-center gap-gutter-sm">
+            <div class="w-20 h-20 rounded-xl bg-dark-surface-container border-2 border-ouro-farol flex items-center justify-center ink-card-sm">
+              <svg viewBox="0 0 24 24" class="w-14 h-14" fill="none" aria-hidden="true">
+                <path d="M12 1.5L14.9 9.1L22.5 12L14.9 14.9L12 22.5L9.1 14.9L1.5 12L9.1 9.1L12 1.5Z" fill="#E8A317" stroke="#F3E9D2" stroke-width="1.5" stroke-linejoin="round"></path>
+                <circle cx="12" cy="12" r="2.3" fill="#F3E9D2"></circle>
+              </svg>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lavanda-trilha">ESTRELA DE 4 PONTAS</span>
+          </div>
+          <div class="sm:col-span-8 flex flex-col gap-gutter-sm">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-papel-quente">Faísca luminosa ligada à luz do Farol de Altaluz. Silhueta pontiaguda e radiante, impossível de confundir com a ficha octogonal.</p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs border-t border-roxo-guardiao">
+              <div class="flex items-center gap-gutter-xs">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+                  <path d="M12 1.5L14.9 9.1L22.5 12L14.9 14.9L12 22.5L9.1 14.9L1.5 12L9.1 9.1L12 1.5Z" fill="#E8A317" stroke="#F3E9D2" stroke-width="1.8" stroke-linejoin="round"></path>
+                </svg>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lavanda-trilha">16px (Badge)</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" aria-hidden="true">
+                  <path d="M12 1.5L14.9 9.1L22.5 12L14.9 14.9L12 22.5L9.1 14.9L1.5 12L9.1 9.1L12 1.5Z" fill="#E8A317" stroke="#F3E9D2" stroke-width="1.6" stroke-linejoin="round"></path>
+                  <circle cx="12" cy="12" r="2.2" fill="#F3E9D2"></circle>
+                </svg>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lavanda-trilha">20px (Custo 400 / 1.200)</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <svg viewBox="0 0 24 24" class="w-7 h-7 shrink-0" fill="none" aria-hidden="true">
+                  <path d="M12 1.5L14.9 9.1L22.5 12L14.9 14.9L12 22.5L9.1 14.9L1.5 12L9.1 9.1L12 1.5Z" fill="#E8A317" stroke="#F3E9D2" stroke-width="1.5" stroke-linejoin="round"></path>
+                  <circle cx="12" cy="12" r="2.2" fill="#F3E9D2"></circle>
+                </svg>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lavanda-trilha">28px (Acampamento)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="flex flex-col gap-gutter-xs text-papel-quente">
+          <li data-design-text-token="body-md" class="font-body text-body-md flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-ouro-farol">auto_awesome</span>
+            <span>Custos de referência no Acampamento: <strong>400 Centelhas (2★)</strong> e <strong>1.200 Centelhas (3★)</strong>.</span>
+          </li>
+          <li data-design-text-token="body-md" class="font-body text-body-md flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-lavanda-trilha">block</span>
+            <span>Nunca é exibida como recurso de compra dentro da HUD de batalha.</span>
+          </li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- 2. Estados de Saldo, Ganho, Gasto e Saldo Insuficiente -->
+    <section class="bg-papel-quente text-roxo-profundo border-2 border-roxo-profundo rounded-xl p-gutter-xl ink-card flex flex-col gap-gutter-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-sm">
+        <div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-roxo-guardiao uppercase">ESTADOS DE LEITURA E MOVIMENTAÇÃO</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-roxo-profundo">Saldo com Contexto, Ganho, Gasto e Bloqueio</h2>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-papel-neutro text-texto-suave border border-roxo-profundo">VALORES ILUSTRATIVOS DE DEMONSTRAÇÃO</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <!-- Estado: Saldo & Ganho -->
+        <div class="bg-papel-neutro border-2 border-roxo-profundo rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-roxo-guardiao uppercase">1. GANHO NA PARTIDA E RESULTADO</span>
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-lg bg-papel-quente border-2 border-roxo-profundo">
+            <div class="flex items-center gap-gutter-sm">
+              <svg viewBox="0 0 24 24" class="w-6 h-6 shrink-0" fill="none" aria-hidden="true">
+                <polygon points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8" fill="#E8A317" stroke="#30204E" stroke-width="2" stroke-linejoin="round"></polygon>
+                <polygon points="9,5 15,5 19,9 15,11 9,11 5,9" fill="#F3E9D2"></polygon>
+                <polygon points="12,8 16,12 12,16 8,12" fill="#30204E"></polygon>
+              </svg>
+              <div>
+                <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-texto-suave">OURO DA PARTIDA (EXEMPLO)</span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-roxo-profundo whitespace-nowrap">240 Ouro</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-roxo-profundo text-ouro-farol whitespace-nowrap">+25 Ouro</span>
+          </div>
+
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded-lg bg-roxo-profundo text-papel-quente border-2 border-roxo-profundo">
+            <div class="flex items-center gap-gutter-sm">
+              <svg viewBox="0 0 24 24" class="w-6 h-6 shrink-0" fill="none" aria-hidden="true">
+                <path d="M12 1.5L14.9 9.1L22.5 12L14.9 14.9L12 22.5L9.1 14.9L1.5 12L9.1 9.1L12 1.5Z" fill="#E8A317" stroke="#F3E9D2" stroke-width="1.6" stroke-linejoin="round"></path>
+                <circle cx="12" cy="12" r="2.2" fill="#F3E9D2"></circle>
+              </svg>
+              <div>
+                <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-lavanda-trilha">CENTELHAS PERMANENTES</span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-papel-quente whitespace-nowrap">680 (exemplo)</span>
+              </div>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container text-ouro-farol border border-ouro-farol whitespace-nowrap">+ A definir</span>
+          </div>
+        </div>
+
+        <!-- Estado: Gasto -->
+        <div class="bg-papel-neutro border-2 border-roxo-profundo rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-roxo-guardiao uppercase">2. GASTO (DISPONÍVEL)</span>
+          <button type="button" class="w-full flex items-center justify-between gap-gutter-sm p-gutter-md rounded-lg bg-roxo-guardiao text-papel-quente border-2 border-roxo-profundo ink-card-sm text-left">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-papel-quente">Invocar Cipoalho</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lavanda-trilha">CUSTO DE PARTIDA</span>
+            </div>
+            <span class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-papel-quente text-roxo-profundo border border-roxo-profundo shrink-0">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+                <polygon points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8" fill="#E8A317" stroke="#30204E" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                <polygon points="12,8 16,12 12,16 8,12" fill="#30204E"></polygon>
+              </svg>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-roxo-profundo whitespace-nowrap">-100</span>
+            </span>
+          </button>
+
+          <button type="button" class="w-full flex items-center justify-between gap-gutter-sm p-gutter-md rounded-lg bg-ouro-farol text-roxo-profundo border-2 border-roxo-profundo ink-card-sm text-left">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-roxo-profundo">Desbloquear Forma 2★</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-roxo-profundo">ACAMPAMENTO</span>
+            </div>
+            <span class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-roxo-profundo text-papel-quente shrink-0">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+                <path d="M12 1.5L14.9 9.1L22.5 12L14.9 14.9L12 22.5L9.1 14.9L1.5 12L9.1 9.1L12 1.5Z" fill="#E8A317" stroke="#F3E9D2" stroke-width="1.8" stroke-linejoin="round"></path>
+              </svg>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-papel-quente whitespace-nowrap">400</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Estado: Saldo Insuficiente -->
+        <div class="bg-papel-neutro border-2 border-roxo-profundo rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-roxo-guardiao uppercase">3. SALDO INSUFICIENTE</span>
+          <div class="w-full flex items-center justify-between gap-gutter-sm p-gutter-md rounded-lg bg-papel-quente text-texto-suave border-2 border-dashed border-roxo-profundo">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-roxo-profundo">Promover Guardião</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-texto-suave">FALTAM 60 OURO (EXEMPLO)</span>
+            </div>
+            <span class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-borda-papel text-roxo-profundo border border-roxo-profundo shrink-0">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+                <polygon points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8" fill="#E5E0D5" stroke="#30204E" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                <polygon points="12,8 16,12 12,16 8,12" fill="#30204E"></polygon>
+              </svg>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-roxo-profundo whitespace-nowrap">300</span>
+            </span>
+          </div>
+
+          <div class="w-full flex items-center justify-between gap-gutter-sm p-gutter-md rounded-lg bg-papel-quente text-texto-suave border-2 border-dashed border-roxo-profundo">
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-roxo-profundo">Desbloquear Forma 3★</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-texto-suave">CENTELHAS INSUFICIENTES</span>
+            </div>
+            <span class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-borda-papel text-roxo-profundo border border-roxo-profundo shrink-0">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+                <path d="M12 1.5L14.9 9.1L22.5 12L14.9 14.9L12 22.5L9.1 14.9L1.5 12L9.1 9.1L12 1.5Z" fill="#E5E0D5" stroke="#30204E" stroke-width="1.8" stroke-linejoin="round"></path>
+              </svg>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-roxo-profundo whitespace-nowrap">1.200</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Micro-animações Interativas + Confirmação de Desbloqueio -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+      <!-- Animação 1: Ganho de Ouro na Partida -->
+      <div class="lg:col-span-4 bg-papel-quente text-roxo-profundo border-2 border-roxo-profundo rounded-xl p-gutter-xl ink-card flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-roxo-guardiao uppercase">ANIMAÇÃO BREVE 1 • COMBATE</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-roxo-profundo">Ganho de Ouro na Partida</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-texto-suave">Salto curto e seco da ficha octogonal até o contador da HUD ao derrotar ou capturar uma criatura.</p>
+        </div>
+
+        <div class="relative h-36 rounded-lg bg-roxo-profundo border-2 border-roxo-profundo p-gutter-md flex flex-col justify-between overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lavanda-trilha">EXEMPLO NA HUD</span>
+            <div id="demo-ouro-badge" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-papel-quente text-roxo-profundo border-2 border-roxo-profundo">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+                <polygon points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8" fill="#E8A317" stroke="#30204E" stroke-width="2.2" stroke-linejoin="round"></polygon>
+                <polygon points="12,8 16,12 12,16 8,12" fill="#30204E"></polygon>
+              </svg>
+              <span id="demo-ouro-val" data-design-text-token="mono-md" class="font-mono text-mono-md text-roxo-profundo whitespace-nowrap">240 Ouro</span>
+            </div>
+          </div>
+
+          <div id="demo-ouro-float" class="self-center flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-ouro-farol text-roxo-profundo border-2 border-roxo-profundo opacity-0">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+              <polygon points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8" fill="#E8A317" stroke="#30204E" stroke-width="2.2" stroke-linejoin="round"></polygon>
+              <polygon points="12,8 16,12 12,16 8,12" fill="#30204E"></polygon>
+            </svg>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-roxo-profundo whitespace-nowrap">+25 Ouro</span>
+          </div>
+        </div>
+
+        <button id="btn-play-ouro" type="button" class="w-full py-gutter-sm px-gutter-md rounded-md bg-roxo-guardiao text-papel-quente border-2 border-roxo-profundo ink-card-sm font-label text-label-lg flex items-center justify-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md">play_arrow</span>
+          <span data-design-text-token="label-lg">Simular Ganho de Ouro</span>
+        </button>
+      </div>
+
+      <!-- Animação 2: Ganho de Centelhas no Resultado -->
+      <div class="lg:col-span-4 bg-dark-surface-container text-papel-quente border-2 border-lavanda-trilha rounded-xl p-gutter-xl ink-card flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lavanda-trilha uppercase">ANIMAÇÃO BREVE 2 • RESULTADO</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-papel-quente">Ganho de Centelhas na Vitória</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-lavanda-trilha">Ascensão suave da faísca do Farol até o saldo permanente. Recompensa exata a definir.</p>
+        </div>
+
+        <div class="relative h-36 rounded-lg bg-roxo-profundo border-2 border-ouro-farol p-gutter-md flex flex-col justify-between overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lavanda-trilha">EXEMPLO ILUSTRATIVO</span>
+            <div id="demo-centelha-badge" class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container text-papel-quente border border-ouro-farol">
+              <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+                <path d="M12 1.5L14.9 9.1L22.5 12L14.9 14.9L12 22.5L9.1 14.9L1.5 12L9.1 9.1L12 1.5Z" fill="#E8A317" stroke="#F3E9D2" stroke-width="1.6" stroke-linejoin="round"></path>
+              </svg>
+              <span id="demo-centelha-val" data-design-text-token="mono-md" class="font-mono text-mono-md text-papel-quente whitespace-nowrap">680 Centelhas</span>
+            </div>
+          </div>
+
+          <div id="demo-centelha-float" class="self-center flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-roxo-guardiao text-papel-quente border border-ouro-farol opacity-0">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+              <path d="M12 1.5L14.9 9.1L22.5 12L14.9 14.9L12 22.5L9.1 14.9L1.5 12L9.1 9.1L12 1.5Z" fill="#E8A317" stroke="#F3E9D2" stroke-width="1.6" stroke-linejoin="round"></path>
+            </svg>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ouro-farol whitespace-nowrap">+ Centelhas (a definir)</span>
+          </div>
+        </div>
+
+        <button id="btn-play-centelha" type="button" class="w-full py-gutter-sm px-gutter-md rounded-md bg-ouro-farol text-roxo-profundo border-2 border-roxo-profundo ink-card-sm font-label text-label-lg flex items-center justify-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-title-md">auto_awesome</span>
+          <span data-design-text-token="label-lg">Simular Ganho de Centelhas</span>
+        </button>
+      </div>
+
+      <!-- Estado de Confirmação ao Gastar Centelhas -->
+      <div class="lg:col-span-4 bg-papel-quente text-roxo-profundo border-2 border-roxo-profundo rounded-xl p-gutter-xl ink-card flex flex-col justify-between gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-xs">
+          <div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-roxo-guardiao uppercase">CONFIRMAÇÃO DE DESBLOQUEIO</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-roxo-profundo">Gasto de Centelhas</h3>
+          </div>
+          <div class="flex items-center gap-gutter-xs">
+            <button id="tab-2star" type="button" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-md bg-roxo-profundo text-papel-quente border border-roxo-profundo">2★ (400)</button>
+            <button id="tab-3star" type="button" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-md bg-papel-neutro text-roxo-profundo border border-roxo-profundo">3★ (1.200)</button>
+          </div>
+        </div>
+
+        <div class="bg-papel-neutro border-2 border-roxo-profundo rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-texto-suave">Evolução</span>
+            <span id="confirm-forma" data-design-text-token="label-lg" class="font-label text-label-lg text-roxo-profundo">Cipoalho 1★ → 2★</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-texto-suave">Custo fixo</span>
+            <span id="confirm-custo" data-design-text-token="mono-md" class="font-mono text-mono-md text-roxo-profundo">400 Centelhas</span>
+          </div>
+          <div class="flex items-center justify-between border-t border-borda-papel pt-gutter-xs">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-texto-suave">Saldo após (exemplo)</span>
+            <span id="confirm-saldo" data-design-text-token="mono-md" class="font-mono text-mono-md text-roxo-guardiao">680 → 280</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" data-design-text-token="label-lg" class="py-gutter-sm px-gutter-md rounded-md bg-papel-neutro text-roxo-profundo border-2 border-roxo-profundo font-label text-label-lg">Voltar</button>
+          <button type="button" data-design-text-token="label-lg" class="py-gutter-sm px-gutter-md rounded-md bg-ouro-farol text-roxo-profundo border-2 border-roxo-profundo ink-card-sm font-label text-label-lg">Confirmar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const btnOuro = document.getElementById('btn-play-ouro');
+      const ouroFloat = document.getElementById('demo-ouro-float');
+      const ouroBadge = document.getElementById('demo-ouro-badge');
+      const ouroVal = document.getElementById('demo-ouro-val');
+      let ouroTotal = 240;
+
+      btnOuro.addEventListener('click', () => {
+        ouroFloat.classList.remove('animate-ouro-pop');
+        ouroBadge.classList.remove('animate-badge-pulse');
+        void ouroFloat.offsetWidth;
+        ouroFloat.classList.add('animate-ouro-pop');
+        setTimeout(() => {
+          ouroTotal = ouroTotal >= 340 ? 240 : ouroTotal + 25;
+          ouroVal.textContent = ouroTotal + ' Ouro';
+          ouroBadge.classList.add('animate-badge-pulse');
+        }, 480);
+      });
+
+      const btnCentelha = document.getElementById('btn-play-centelha');
+      const centelhaFloat = document.getElementById('demo-centelha-float');
+      const centelhaBadge = document.getElementById('demo-centelha-badge');
+
+      btnCentelha.addEventListener('click', () => {
+        centelhaFloat.classList.remove('animate-centelha-rise');
+        centelhaBadge.classList.remove('animate-badge-pulse');
+        void centelhaFloat.offsetWidth;
+        centelhaFloat.classList.add('animate-centelha-rise');
+        setTimeout(() => {
+          centelhaBadge.classList.add('animate-badge-pulse');
+        }, 550);
+      });
+
+      const tab2 = document.getElementById('tab-2star');
+      const tab3 = document.getElementById('tab-3star');
+      const cForma = document.getElementById('confirm-forma');
+      const cCusto = document.getElementById('confirm-custo');
+      const cSaldo = document.getElementById('confirm-saldo');
+
+      tab2.addEventListener('click', () => {
+        tab2.className = 'font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-md bg-roxo-profundo text-papel-quente border border-roxo-profundo';
+        tab3.className = 'font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-md bg-papel-neutro text-roxo-profundo border border-roxo-profundo';
+        cForma.textContent = 'Cipoalho 1★ → 2★';
+        cCusto.textContent = '400 Centelhas';
+        cSaldo.textContent = '680 → 280';
+      });
+
+      tab3.addEventListener('click', () => {
+        tab3.className = 'font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-md bg-roxo-profundo text-papel-quente border border-roxo-profundo';
+        tab2.className = 'font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-md bg-papel-neutro text-roxo-profundo border border-roxo-profundo';
+        cForma.textContent = 'Cipoalho 2★ → 3★';
+        cCusto.textContent = '1.200 Centelhas';
+        cSaldo.textContent = '1.450 → 250';
+      });
+    })();
+  </script>
+
+
+</body></html>

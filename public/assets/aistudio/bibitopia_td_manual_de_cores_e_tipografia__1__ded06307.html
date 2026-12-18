@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bibitopia TD — Manual de Cores e Tipografia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,100,1,700..900;1,9..144,100,1,700..900&family=Recursive:wght@400;500;600;700&family=Spline+Sans+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --deep-purple: #30204E;
+      --purple: #5B3A92;
+      --lavender: #B9A5E8;
+      --warm-paper: #F3E9D2;
+      --gold: #E8A317;
+      --neutral-bg: #F6F4EF;
+      --neutral-card: #FFFFFF;
+      --neutral-border: #E5E0D5;
+      --neutral-muted: #6A6178;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Recursive', system-ui, -apple-system, sans-serif;
+      background-color: var(--neutral-bg);
+      color: var(--deep-purple);
+      padding: 36px;
+      line-height: 1.45;
+    }
+
+    .manual {
+      max-width: 1008px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Header */
+    .manual-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--neutral-border);
+      gap: 20px;
+    }
+
+    .kicker {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--neutral-muted);
+      margin-bottom: 4px;
+    }
+
+    .title {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: "SOFT" 100, "WONK" 1;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--deep-purple);
+      letter-spacing: -0.02em;
+    }
+
+    .badge-version {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 11px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--warm-paper);
+      border: 1.5px solid var(--deep-purple);
+      color: var(--deep-purple);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Section Card */
+    .section {
+      background: var(--neutral-card);
+      border: 1.5px solid var(--neutral-border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 22px;
+      border-bottom: 1px solid var(--neutral-border);
+      background: #FAF9F6;
+    }
+
+    .section-num {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--purple);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .section-note {
+      font-size: 12px;
+      color: var(--neutral-muted);
+    }
+
+    .section-body {
+      padding: 24px;
+    }
+
+    /* Color Grid */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .color-card {
+      border: 1.5px solid var(--neutral-border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .color-swatch {
+      height: 104px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(48, 32, 78, 0.12);
+    }
+
+    .color-role-pill {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--deep-purple);
+    }
+
+    .color-info {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .color-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--deep-purple);
+    }
+
+    .color-hex {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--purple);
+    }
+
+    .color-rgb {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 10.5px;
+      color: var(--neutral-muted);
+    }
+
+    .color-usage {
+      font-size: 11.5px;
+      color: var(--neutral-muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    /* Contrast Pairings */
+    .contrast-row {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px dashed var(--neutral-border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .contrast-box {
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1.5px solid rgba(48, 32, 78, 0.16);
+    }
+
+    .contrast-sample {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .contrast-meta {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 10.5px;
+      opacity: 0.85;
+    }
+
+    /* Typography Grid */
+    .type-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 24px;
+      padding: 20px;
+      border: 1.5px solid var(--neutral-border);
+      border-radius: 12px;
+      background: #FAF9F6;
+      align-items: center;
+    }
+
+    .type-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-right: 1px solid var(--neutral-border);
+      padding-right: 20px;
+    }
+
+    .type-role {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--purple);
+      font-weight: 600;
+    }
+
+    .type-family {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--deep-purple);
+    }
+
+    .type-specs {
+      font-family: 'Spline Sans Mono', monospace;
+      font-size: 11px;
+      color: var(--neutral-muted);
+    }
+
+    .type-desc {
+      font-size: 12px;
+      color: var(--neutral-muted);
+      margin-top: 2px;
+    }
+
+    .type-specimen-display {
+      font-family: 'Fraunces', serif;
+      font-variation-settings: "SOFT" 100, "WONK" 1;
+      font-weight: 800;
+      font-size: 38px;
+      color: var(--deep-purple);
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .type-specimen-ui {
+      font-family: 'Recursive', sans-serif;
+      font-weight: 600;
+      font-size: 20px;
+      color: var(--deep-purple);
+      line-height: 1.35;
+    }
+
+    .type-specimen-mono {
+      font-family: 'Spline Sans Mono', monospace;
+      font-weight: 500;
+      font-size: 16px;
+      color: var(--deep-purple);
+      line-height: 1.45;
+    }
+
+    .type-charset {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--neutral-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* Rules Strip */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .rule-card {
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--warm-paper);
+      border: 1.5px solid var(--deep-purple);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rule-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--deep-purple);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rule-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 1.5px solid var(--deep-purple);
+      flex-shrink: 0;
+    }
+
+    .rule-text {
+      font-size: 12px;
+      color: var(--deep-purple);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="manual">
+    <!-- Header -->
+    <header class="manual-header">
+      <div>
+        <div class="kicker">Bibitopia TD &bull; Guia Rápido de Marca</div>
+        <h1 class="title">Manual de Cores e Tipografia</h1>
+      </div>
+      <span class="badge-version">Caderno de Campo &bull; v1.0</span>
+    </header>
+
+    <!-- 01 Paleta de Cores -->
+    <section class="section">
+      <div class="section-head">
+        <span class="section-num">01 &mdash; Paleta Cromática Autoral</span>
+        <span class="section-note">Alto contraste para fundos claros e escuros</span>
+      </div>
+      <div class="section-body">
+        <div class="color-grid">
+          <div class="color-card">
+            <div class="color-swatch" style="background:#30204E;">
+              <span class="color-role-pill">Base / Tinta</span>
+            </div>
+            <div class="color-info">
+              <div class="color-name">Roxo Profundo</div>
+              <div class="color-hex">#30204E</div>
+              <div class="color-rgb">RGB 48, 32, 78</div>
+              <div class="color-usage">Contornos de tinta, títulos principais e fundo escuro.</div>
+            </div>
+          </div>
+
+          <div class="color-card">
+            <div class="color-swatch" style="background:#5B3A92;">
+              <span class="color-role-pill">Primária</span>
+            </div>
+            <div class="color-info">
+              <div class="color-name">Roxo Guardião</div>
+              <div class="color-hex">#5B3A92</div>
+              <div class="color-rgb">RGB 91, 58, 146</div>
+              <div class="color-usage">Corpo do mascote, selo TD em fundo claro e destaques.</div>
+            </div>
+          </div>
+
+          <div class="color-card">
+            <div class="color-swatch" style="background:#B9A5E8;">
+              <span class="color-role-pill">Secundária</span>
+            </div>
+            <div class="color-info">
+              <div class="color-name">Lavanda Trilha</div>
+              <div class="color-hex">#B9A5E8</div>
+              <div class="color-rgb">RGB 185, 165, 232</div>
+              <div class="color-usage">Trilha sinuosa do mapa, folha e selo TD em fundo escuro.</div>
+            </div>
+          </div>
+
+          <div class="color-card">
+            <div class="color-swatch" style="background:#F3E9D2;">
+              <span class="color-role-pill">Superfície</span>
+            </div>
+            <div class="color-info">
+              <div class="color-name">Papel Quente</div>
+              <div class="color-hex">#F3E9D2</div>
+              <div class="color-rgb">RGB 243, 233, 210</div>
+              <div class="color-usage">Base de caderno de campo, olhos do mascote e texto no escuro.</div>
+            </div>
+          </div>
+
+          <div class="color-card">
+            <div class="color-swatch" style="background:#E8A317;">
+              <span class="color-role-pill">Acento Pontual</span>
+            </div>
+            <div class="color-info">
+              <div class="color-name">Ouro Farol</div>
+              <div class="color-hex">#E8A317</div>
+              <div class="color-rgb">RGB 232, 163, 23</div>
+              <div class="color-usage">Apenas pequenos acentos: broto-farol e marcadores de rota.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contrast Checks -->
+        <div class="contrast-row">
+          <div class="contrast-box" style="background:#F3E9D2; color:#30204E;">
+            <span class="contrast-sample">Texto em Papel Quente</span>
+            <span class="contrast-meta">#30204E / #F3E9D2 &bull; AAA</span>
+          </div>
+          <div class="contrast-box" style="background:#30204E; color:#F3E9D2;">
+            <span class="contrast-sample">Texto em Roxo Profundo</span>
+            <span class="contrast-meta">#F3E9D2 / #30204E &bull; AAA</span>
+          </div>
+          <div class="contrast-box" style="background:#5B3A92; color:#F3E9D2;">
+            <span class="contrast-sample">Selo TD e Botões</span>
+            <span class="contrast-meta">#F3E9D2 / #5B3A92 &bull; AA+</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Sistema Tipográfico -->
+    <section class="section">
+      <div class="section-head">
+        <span class="section-num">02 &mdash; Sistema Tipográfico</span>
+        <span class="section-note">Contraste entre expressão artesanal e clareza de interface</span>
+      </div>
+      <div class="section-body">
+        <div class="type-list">
+          <!-- Display -->
+          <div class="type-row">
+            <div class="type-meta">
+              <span class="type-role">Display / Logotipo</span>
+              <span class="type-family">Fraunces</span>
+              <span class="type-specs">Peso 800 &bull; SOFT 100 &bull; WONK 1</span>
+              <span class="type-desc">Uso exclusivo para “Bibitopia” e títulos principais do jogo.</span>
+            </div>
+            <div>
+              <div class="type-specimen-display">Bibitopia</div>
+              <div class="type-charset" style="font-family:'Fraunces',serif; font-variation-settings:'SOFT' 100,'WONK' 1; font-weight:700;">
+                Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz &bull; 0123456789
+              </div>
+            </div>
+          </div>
+
+          <!-- UI / Selo TD -->
+          <div class="type-row">
+            <div class="type-meta">
+              <span class="type-role">Selo “TD” &amp; Interface</span>
+              <span class="type-family">Recursive</span>
+              <span class="type-specs">Pesos 500 / 600 / 700</span>
+              <span class="type-desc">Legível em tamanhos pequenos, menus, cartas de torre e descrições.</span>
+            </div>
+            <div>
+              <div class="type-specimen-ui">TD &mdash; Guie os guardiões pela trilha encantada.</div>
+              <div class="type-charset" style="font-family:'Recursive',sans-serif;">
+                Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz &bull; 0123456789
+              </div>
+            </div>
+          </div>
+
+          <!-- Mono -->
+          <div class="type-row">
+            <div class="type-meta">
+              <span class="type-role">Dados &amp; Anotações</span>
+              <span class="type-family">Spline Sans Mono</span>
+              <span class="type-specs">Pesos 500 / 600</span>
+              <span class="type-desc">Rótulos de mapa, contadores de onda, coordenadas e notas de campo.</span>
+            </div>
+            <div>
+              <div class="type-specimen-mono">ONDA 04/12 &bull; ROTA NORTE &bull; FAROL ATIVO</div>
+              <div class="type-charset" style="font-family:'Spline Sans Mono',monospace;">
+                0123456789 &bull; #30204E &bull; #5B3A92 &bull; #B9A5E8 &bull; #F3E9D2 &bull; #E8A317
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Regras de Uso -->
+    <section class="section">
+      <div class="section-head">
+        <span class="section-num">03 &mdash; Diretrizes de Aplicação</span>
+        <span class="section-note">Consistência visual sem excesso de ornamentos</span>
+      </div>
+      <div class="section-body">
+        <div class="rules-grid">
+          <div class="rule-card">
+            <div class="rule-title"><span class="rule-dot"></span>Ouro apenas em acentos</div>
+            <div class="rule-text">Mantenha #E8A317 restrito ao broto-farol, pontos de rota e alertas pontuais, evitando grandes áreas preenchidas em amarelo.</div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-title"><span class="rule-dot"></span>Contorno de tinta limpo</div>
+            <div class="rule-text">Use traço contínuo em #30204E (ou #F3E9D2 no fundo escuro) com cantos arredondados, sem gradientes 3D ou sombras pesadas.</div>
+          </div>
+          <div class="rule-card">
+            <div class="rule-title"><span class="rule-dot"></span>Hierarquia do nome</div>
+            <div class="rule-text">“Bibitopia” sempre lidera em Fraunces; “TD” acompanha menor e equilibrado no selo em Recursive, sem competir pela atenção.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

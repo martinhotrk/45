@@ -1,0 +1,8 @@
+{
+  "name": "Remix dia 18 versão 05h31 Bibitopia TD — Tower defense 3D mobile-first e responsivo para PC com sinergias de equipe, captura em batalha, evolução por estrelas e estúdio de modelos",
+  "description": "Defenda o Farol ao longo de 50 fases em Bibitopia TD, um tower defense 3D mobile-first com sinergias entre classes e facções, captura contextual de criaturas enfraquecidas em batalha, progressão por estrelas e Estúdio .GLB integrado.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

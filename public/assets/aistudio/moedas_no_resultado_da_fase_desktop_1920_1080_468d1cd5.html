@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Moedas no Resultado da Fase — Desktop (1920×1080)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'roxo-profundo': '#30204E',
+        'roxo-guardiao': '#5B3A92',
+        'lavanda-trilha': '#B9A5E8',
+        'papel-quente': '#F3E9D2',
+        'ouro-farol': '#E8A317',
+        'papel-neutro': '#F6F4EF',
+        'borda-papel': '#E5E0D5',
+        'texto-suave': '#5E5370',
+        'light-primary': '#5B3A92',
+        'light-on-primary': '#F3E9D2',
+        'light-secondary': '#30204E',
+        'light-on-secondary': '#F3E9D2',
+        'light-surface': '#F6F4EF',
+        'light-on-surface': '#30204E',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#30204E',
+        'light-surface-warm': '#F3E9D2',
+        'light-on-surface-warm': '#30204E',
+        'light-outline': '#30204E',
+        'light-outline-subtle': '#E5E0D5',
+        'dark-primary': '#B9A5E8',
+        'dark-on-primary': '#30204E',
+        'dark-secondary': '#5B3A92',
+        'dark-on-secondary': '#F3E9D2',
+        'dark-surface': '#30204E',
+        'dark-on-surface': '#F3E9D2',
+        'dark-surface-container': '#3E2B63',
+        'dark-on-surface-container': '#F3E9D2',
+        'dark-outline': '#F3E9D2',
+        'dark-outline-subtle': '#5B3A92',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,100,1,700..900&amp;family=Recursive:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .ink-card { box-shadow: 0 3px 0 #30204E; }
+    .ink-card-sm { box-shadow: 0 2px 0 #30204E; }
+    @keyframes sparkAscend {
+      0% { opacity: 0; transform: translateY(18px) scale(0.7) rotate(-15deg); }
+      40% { opacity: 1; transform: translateY(-4px) scale(1.15) rotate(8deg); }
+      80% { opacity: 1; transform: translateY(-12px) scale(1) rotate(0deg); }
+      100% { opacity: 0; transform: translateY(-20px) scale(0.9) rotate(12deg); }
+    }
+    @keyframes cardGlow {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    .animate-spark-ascend { animation: sparkAscend 1.2s ease-out forwards; }
+    .animate-card-glow { animation: cardGlow 0.45s ease-out; }
+  </style>
+</head>
+<body class="bg-roxo-profundo text-papel-quente font-body antialiased">
+  <div class="min-h-[1024px] relative flex items-center justify-center p-gutter-lg lg:p-section" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div role="dialog" aria-labelledby="res-title-d" class="w-full max-w-2xl bg-papel-quente text-roxo-profundo border-2 border-roxo-profundo rounded-xl p-gutter-xl ink-card flex flex-col gap-gutter-lg">
+      <header class="text-center flex flex-col items-center gap-gutter-xs">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-roxo-profundo text-ouro-farol uppercase">FAROL PROTEGIDO • EXEMPLO ILUSTRATIVO</span>
+        <h1 id="res-title-d" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-roxo-profundo">Rota Protegida!</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-texto-suave">O Ouro usado na partida foi encerrado; a recompensa permanente da conta aparece em Centelhas.</p>
+      </header>
+
+      <!-- Separação clara: Centelhas (Permanente) vs Ouro (Encerrado na Partida) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <!-- Bloco Centelhas (Permanente) -->
+        <div id="res-centelha-card" class="relative bg-roxo-profundo text-papel-quente border-2 border-roxo-profundo rounded-xl p-gutter-lg ink-card-sm flex flex-col justify-between gap-gutter-md overflow-hidden">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ouro-farol uppercase">MOEDA PERMANENTE</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-dark-surface-container text-lavanda-trilha">CONTA</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-14 h-14 rounded-xl bg-dark-surface-container border-2 border-ouro-farol flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" class="w-9 h-9" fill="none" aria-hidden="true">
+                <path d="M12 1.5L14.9 9.1L22.5 12L14.9 14.9L12 22.5L9.1 14.9L1.5 12L9.1 9.1L12 1.5Z" fill="#E8A317" stroke="#F3E9D2" stroke-width="1.5" stroke-linejoin="round"></path>
+                <circle cx="12" cy="12" r="2.2" fill="#F3E9D2"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-papel-quente">Centelhas Ganhas</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-ouro-farol">+ Recompensa a definir</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lavanda-trilha">Saldo de exemplo: 680 Centelhas</span>
+            </div>
+          </div>
+
+          <div id="res-spark-float" class="opacity-0 self-center flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-roxo-guardiao border border-ouro-farol">
+            <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" fill="none" aria-hidden="true">
+              <path d="M12 1.5L14.9 9.1L22.5 12L14.9 14.9L12 22.5L9.1 14.9L1.5 12L9.1 9.1L12 1.5Z" fill="#E8A317" stroke="#F3E9D2" stroke-width="1.6" stroke-linejoin="round"></path>
+            </svg>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ouro-farol whitespace-nowrap">+ Centelhas guardadas</span>
+          </div>
+
+          <button id="btn-replay-centelha" type="button" data-design-text-token="label-sm" class="w-full py-gutter-xs px-gutter-sm rounded-md bg-ouro-farol text-roxo-profundo border border-roxo-profundo font-label text-label-sm flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-label-lg">auto_awesome</span>
+            <span>Rever Animação de Centelhas</span>
+          </button>
+        </div>
+
+        <!-- Bloco Ouro (Encerrado com a Partida) -->
+        <div class="bg-papel-neutro text-roxo-profundo border-2 border-roxo-profundo rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-texto-suave uppercase">RESUMO DA PARTIDA</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-full bg-borda-papel text-roxo-profundo">ENCERRADO</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-14 h-14 rounded-xl bg-papel-quente border-2 border-roxo-profundo flex items-center justify-center shrink-0">
+              <svg viewBox="0 0 24 24" class="w-9 h-9" fill="none" aria-hidden="true">
+                <polygon points="8,2 16,2 22,8 22,16 16,22 8,22 2,16 2,8" fill="#E8A317" stroke="#30204E" stroke-width="2" stroke-linejoin="round"></polygon>
+                <polygon points="9,5 15,5 19,9 15,11 9,11 5,9" fill="#F3E9D2"></polygon>
+                <polygon points="12,8 16,12 12,16 8,12" fill="#30204E"></polygon>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-roxo-profundo">260 Ouro (Exemplo)</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-texto-suave">Restante na arena. Não é levado para o Acampamento.</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-sm rounded-lg bg-papel-quente border border-roxo-profundo">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-roxo-guardiao">Ouro reinicia a cada nova fase.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ações -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+        <button type="button" data-design-text-token="label-lg" class="flex-1 py-gutter-md px-gutter-lg rounded-md bg-papel-neutro text-roxo-profundo border-2 border-roxo-profundo font-label text-label-lg">Ir ao Acampamento</button>
+        <button type="button" data-design-text-token="label-lg" class="flex-1 py-gutter-md px-gutter-lg rounded-md bg-roxo-guardiao text-papel-quente border-2 border-roxo-profundo ink-card-sm font-label text-label-lg">Próxima Fase</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('btn-replay-centelha');
+      const flt = document.getElementById('res-spark-float');
+      const card = document.getElementById('res-centelha-card');
+
+      btn.addEventListener('click', () => {
+        flt.classList.remove('animate-spark-ascend');
+        card.classList.remove('animate-card-glow');
+        void flt.offsetWidth;
+        flt.classList.add('animate-spark-ascend');
+        setTimeout(() => card.classList.add('animate-card-glow'), 520);
+      });
+    })();
+  </script>
+
+
+</body></html>

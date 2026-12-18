@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01. Tela Inicial (Desktop) — Bibitopia TD</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'roxo-profundo': '#30204E',
+        'roxo-guardiao': '#5B3A92',
+        'lavanda-trilha': '#B9A5E8',
+        'papel-quente': '#F3E9D2',
+        'ouro-farol': '#E8A317',
+        'papel-neutro': '#F6F4EF',
+        'borda-papel': '#E5E0D5',
+        'texto-suave': '#5E5370',
+        'light-primary': '#5B3A92',
+        'light-on-primary': '#F3E9D2',
+        'light-secondary': '#30204E',
+        'light-on-secondary': '#F3E9D2',
+        'light-surface': '#F6F4EF',
+        'light-on-surface': '#30204E',
+        'light-surface-container': '#FFFFFF',
+        'light-on-surface-container': '#30204E',
+        'light-surface-warm': '#F3E9D2',
+        'light-on-surface-warm': '#30204E',
+        'light-outline': '#30204E',
+        'light-outline-subtle': '#E5E0D5',
+        'dark-primary': '#B9A5E8',
+        'dark-on-primary': '#30204E',
+        'dark-secondary': '#5B3A92',
+        'dark-on-secondary': '#F3E9D2',
+        'dark-surface': '#30204E',
+        'dark-on-surface': '#F3E9D2',
+        'dark-surface-container': '#3E2B63',
+        'dark-on-surface-container': '#F3E9D2',
+        'dark-outline': '#F3E9D2',
+        'dark-outline-subtle': '#5B3A92',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,SOFT,WONK,wght@9..144,100,1,700..900&amp;family=Recursive:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between p-section max-w-[1920px] mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="flex items-center justify-between border-b-2 border-light-outline-subtle pb-gutter-lg">
+      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-texto-suave">BIBITOPIA TD • CADERNO DE CAMPO</span>
+      <div class="flex items-center gap-gutter-md">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-md py-gutter-xs rounded-full bg-light-surface-warm border border-light-outline">5 CAPÍTULOS • 50 FASES</span>
+      </div>
+    </header>
+
+    <!-- Main Asymmetric Split -->
+    <main class="grid grid-cols-12 gap-section items-center my-auto py-section">
+      <!-- Left: Brand & Actions -->
+      <div class="col-span-5 flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-lg">
+          <svg width="116" height="116" viewBox="0 0 136 136" fill="none" aria-label="Mascote Bibitopia TD">
+            <path d="M 16 120 C 38 130, 56 108, 82 116 C 100 122, 114 110, 120 100" stroke="#30204E" stroke-width="11" stroke-linecap="round" fill="none"></path>
+            <path d="M 16 120 C 38 130, 56 108, 82 116 C 100 122, 114 110, 120 100" stroke="#B9A5E8" stroke-width="5.5" stroke-linecap="round" fill="none"></path>
+            <circle cx="96" cy="116" r="2.4" fill="#E8A317"></circle>
+            <path d="M 68 30 C 67 18, 76 10, 88 12" stroke="#30204E" stroke-width="3.6" stroke-linecap="round" fill="none"></path>
+            <path d="M 68 20 C 57 17, 52 9, 59 5 C 66 7, 69 14, 68 20 Z" fill="#B9A5E8" stroke="#30204E" stroke-width="2.8" stroke-linejoin="round"></path>
+            <line x1="88" y1="12" x2="88" y2="17" stroke="#30204E" stroke-width="2.8" stroke-linecap="round"></line>
+            <path d="M 88 17 C 94 19, 95 27, 88 30 C 81 27, 82 19, 88 17 Z" fill="#E8A317" stroke="#30204E" stroke-width="2.8" stroke-linejoin="round"></path>
+            <path d="M 68 30 C 90 30, 108 48, 107 70 C 106 90, 92 104, 72 108 C 62 110, 54 116, 46 112 C 50 105, 47 99, 42 92 C 36 82, 37 66, 44 50 C 50 37, 58 30, 68 30 Z" fill="#5B3A92" stroke="#30204E" stroke-width="3.8" stroke-linejoin="round"></path>
+            <ellipse cx="60" cy="64" rx="7" ry="8.6" fill="#F3E9D2" stroke="#30204E" stroke-width="2.8"></ellipse>
+            <circle cx="62" cy="65" r="3.5" fill="#30204E"></circle>
+            <ellipse cx="83" cy="63" rx="8" ry="9.6" fill="#F3E9D2" stroke="#30204E" stroke-width="2.8"></ellipse>
+            <circle cx="85" cy="64" r="3.9" fill="#30204E"></circle>
+            <path d="M 67 78 Q 73 83 79 78" stroke="#30204E" stroke-width="2.8" stroke-linecap="round" fill="none"></path>
+          </svg>
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-md">
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface">Bibitopia</h1>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary border-2 border-light-outline">TD</span>
+            </div>
+            <p data-design-text-token="body-md" class="text-body-md text-texto-suave max-w-prose">
+              Defenda o Farol posicionando guardiões ao longo da rota e recrute criaturas elegíveis em combate.
+            </p>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Actions -->
+        <nav class="flex flex-col gap-gutter-md max-w-md" aria-label="Ações principais">
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-lg rounded-md bg-light-primary text-light-on-primary border-2 border-light-outline font-label hover:bg-roxo-profundo transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg">Começar Partida</span>
+          </button>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-surface-warm text-light-on-surface-warm border-2 border-light-outline font-label">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">map</span>
+              <span data-design-text-token="label-lg">Fases</span>
+            </button>
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-surface-container text-light-on-surface-container border-2 border-light-outline font-label">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">view_in_ar</span>
+              <span data-design-text-token="label-lg">Estúdio .GLB</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Right: 3D Scene Context Preview -->
+      <div class="col-span-7">
+        <div class="rounded-xl border-2 border-light-outline bg-dark-surface p-gutter-xl flex flex-col gap-gutter-lg min-h-[480px] justify-between">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-lavanda-trilha">CENA DO TABULEIRO 3D • VALE CLÁSSICO</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container text-papel-quente border border-ouro-farol">FAROL ATIVO</span>
+          </div>
+
+          <svg viewBox="0 0 800 320" class="w-full h-auto" fill="none" aria-label="Vista esquemática do tabuleiro 3D">
+            <path d="M 40 240 C 160 240, 200 90, 360 100 C 520 110, 520 240, 740 210" stroke="#5B3A92" stroke-width="38" stroke-linecap="round"></path>
+            <path d="M 40 240 C 160 240, 200 90, 360 100 C 520 110, 520 240, 740 210" stroke="#B9A5E8" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"></path>
+            <circle cx="240" cy="185" r="22" fill="#3E2B63" stroke="#F3E9D2" stroke-width="2.5" stroke-dasharray="5 5"></circle>
+            <circle cx="445" cy="120" r="22" fill="#3E2B63" stroke="#F3E9D2" stroke-width="2.5" stroke-dasharray="5 5"></circle>
+            <circle cx="585" cy="245" r="22" fill="#3E2B63" stroke="#F3E9D2" stroke-width="2.5" stroke-dasharray="5 5"></circle>
+            <!-- Farol -->
+            <circle cx="740" cy="210" r="28" fill="#E8A317" stroke="#F3E9D2" stroke-width="4"></circle>
+            <circle cx="740" cy="210" r="10" fill="#30204E"></circle>
+          </svg>
+
+          <div class="flex items-center justify-between border-t border-dark-outline-subtle pt-gutter-md text-papel-quente">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Fase 01 — Marcador inicial</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-lavanda-trilha">20 VIDAS • 260 OURO • 3 CAPTURAS</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="flex items-center justify-between border-t border-light-outline-subtle pt-gutter-md text-texto-suave">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">8 GUARDIÕES ALIADOS • 4 INIMIGOS</span>
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm">PROGRESSÃO 1★ A 3★</span>
+    </footer>
+  </div>
+
+
+</body></html>
